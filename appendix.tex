@@ -78,6 +78,15 @@ creates the environment, with the package versions fixed in
 every script and compare its output with the claims of the text. All
 random choices use fixed seeds, so the output is the same on every run.
 
+You can also work without \texttt{uv}, with Python~3.12 or later and \texttt{pip}. In the folder of the repository, type
+\begin{lstlisting}[language={}]
+python3 -m venv .venv
+.venv/bin/python -m pip install sympy numpy more-itertools
+.venv/bin/python code/check_ch8.py
+\end{lstlisting}
+On Windows, write \texttt{py} for \texttt{python3} and \texttt{.venv\textbackslash Scripts\textbackslash python} for
+\texttt{.venv/bin/python}. This installs the newest versions of the packages, not the ones fixed in \texttt{uv.lock}.
+
 Keep in mind what such a check shows. An exact computation in SymPy or
 over $\F_p$, such as an elimination or an exhaustive count, is a proof
 of the particular statement it checks. A floating-point computation,

@@ -95,6 +95,19 @@ uv run code/check_ch8.py         # or run a single script
 uv run pyright                   # checks the type hints
 ```
 
+Without uv, use Python 3.12 or later and `pip`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install sympy numpy more-itertools
+.venv/bin/python code/check_ch8.py
+```
+
+On Windows, write `py` for `python3` and `.venv\Scripts\python` for
+`.venv/bin/python`. This installs the newest versions of the packages, not
+the ones fixed in `uv.lock`. To run the tests as well, install `pytest` in
+the same way and run `.venv/bin/python -m pytest`.
+
 | Script | What it checks |
 |---|---|
 | `brute.py` | rank distribution of $2\times2\times2$ tensors over $\mathbb F_p$ (Ch. 5) |
