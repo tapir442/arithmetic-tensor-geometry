@@ -407,6 +407,40 @@ which is symmetric, and its cubic form is $x^3-3xy^2$. So Example~\ref{ex:realcu
 Example~\ref{ex:rotation}: it is the same tensor in other coordinates. Its two linear forms $x\pm iy$ are the two terms of
 \eqref{eq:galoispair}, and $x^2+y^2$ is the quadratic equation behind both.
 
+\subsection*{Two decompositions side by side}\index{rotation tensor!decompositions}\index{Waring rank!and tensor rank}
+Write $S$ for the symmetric tensor above. A term $\lambda\,v^{\ot3}$ of $S$ corresponds to the term $\lambda\ell^3$ of the cubic form, where
+$\ell=v_1x+v_2y$. To return to $(I\mid J)$, change the sign of the second coordinate in the second factor.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term of $x^3-3xy^2$ & Term of $S$ & Term of $(I\mid J)$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Two terms, over $\C$}}\\
+$\frac12(x+iy)^3$ & $\frac12\,(1,i)\ot(1,i)\ot(1,i)$ & $\frac12\,(1,i)\ot(1,-i)\ot(1,i)$\\
+$\frac12(x-iy)^3$ & $\frac12\,(1,-i)\ot(1,-i)\ot(1,-i)$ & $\frac12\,(1,-i)\ot(1,i)\ot(1,-i)$\\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Three terms, over $\Q$ and $\R$}}\\
+$2x^3$ & $2\,(1,0)\ot(1,0)\ot(1,0)$ & $2\,(1,0)\ot(1,0)\ot(1,0)$\\
+$-\frac12(x+y)^3$ & $-\frac12\,(1,1)\ot(1,1)\ot(1,1)$ & $-\frac12\,(1,1)\ot(1,-1)\ot(1,1)$\\
+$-\frac12(x-y)^3$ & $-\frac12\,(1,-1)\ot(1,-1)\ot(1,-1)$ & $-\frac12\,(1,-1)\ot(1,1)\ot(1,-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows of the last column are exactly \eqref{eq:galoispair}. There was no choice: by Kruskal's theorem
+(Theorem~\ref{thm:kruskal}) a decomposition of $S$ into two terms is unique up to order, so the ordinary decomposition has to be the Waring decomposition.
+
+With three terms there is a choice. The last three rows differ from the decomposition \eqref{eq:rotation3} of the same tensor. If we change the sign in
+\eqref{eq:rotation3}, its first term becomes $(1,1)\ot(1,0)\ot(1,0)$, which is not a multiple of any $v^{\ot3}$. So
+\eqref{eq:rotation3} gives a decomposition of $S$ of minimal length over $\Q$ that is not a Waring decomposition. It has integer entries
+and holds over every field, while the Waring decomposition needs $\frac12$.
+
+A Waring decomposition is a decomposition into symmetric terms, so $\rk_kS\le\rk^{\mathrm W}_kf$ for every symmetric tensor $S$ with
+cubic form $f$. Here the two ranks agree over every field in which $6\ne0$: both are $2$ if $-1$ is a square in $k$, and both are $3$ if not.
+Whether they always agree over $\C$ is Comon's conjecture, the subject of the last exercise for \S3. (The table is checked by
+\texttt{code/check\_examples.py}.)
+
 \section*{Summary}
 \begin{itemize}
 \item Symmetric tensors correspond to forms, and symmetric rank to Waring rank: the

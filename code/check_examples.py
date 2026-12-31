@@ -106,6 +106,11 @@ check('form of W is 3x^2y', (form(W) - 3*X**2*Y).expand() == 0)
 sym = np.einsum('jl,ilk->ijk', np.diag([1, -1]), rot)
 check('rotation tensor is symmetric in other coordinates', all((sym == sym.transpose(s)).all()
       for s in ((0, 2, 1), (1, 0, 2), (2, 1, 0))) and (form(sym) - (X**3 - 3*X*Y**2)).expand() == 0)
+# Side by side: each Waring term c*l^3 of x^3-3xy^2 gives a term of sym and, with a sign change, one of rot
+for name, terms in (('two terms', ((.5, (1, 1j)), (.5, (1, -1j)))),
+                    ('three terms', ((2, (1, 0)), (-.5, (1, 1)), (-.5, (1, -1))))):
+    check(f'side by side: {name}', np.array_equal(sum(c*out(v, v, v) for c, v in terms), sym)
+          and np.array_equal(sum(c*out(v, (v[0], -v[1]), v) for c, v in terms), rot))
 H = lambda a, r: Matrix(len(a)-r, r+1, lambda m, j: a[m+j])
 check('Hankel ranks', H([1]*4, 1).rank() == 1 and H([1, 3, 3, 1], 1).rank() == 2
       and H([0, 1, 0, 0], 1).rank() == H([0, 1, 0, 0], 2).rank() == 2)
