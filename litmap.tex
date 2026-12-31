@@ -21,8 +21,8 @@ threads of this book:
 \item \emph{Asymptotic spectrum}: Strassen's theory, the quantum
   functionals and moment polytopes, Chapter~8, \S\S2--4.
 \item \emph{The 2026 framework}: Chapter~8, \S\S5--8.
-\item \emph{Combinatorics}: progression-free sets, Shannon capacity, sunflowers and
-  cap sets, Chapter~8, \S4.
+\item \emph{Combinatorics}: progression-free sets, Shannon capacity, sunflowers,
+  cap sets and slice rank, Chapter~8, \S\S4 and~8.
 \end{itemize}
 
 An arrow from $A$ to $B$ means that $B$ builds on $A$: it uses its methods
@@ -41,9 +41,12 @@ Shitov's counterexample to Comon's conjecture (2017, journal 2018), and Croot, L
 Ellenberg and Gijswijt (2016, journal 2017). Shitov's box is shown although an erratum (2024)
 reports an error in it that is not known to be correctable, so that Comon's conjecture is open again. The four textbooks (Cox,
 Little and O'Shea; Landsberg 2012; Sturmfels; B\"urgisser, Clausen and
-Shokrollahi) are not shown, and neither is the Wikipedia article. ``EG'', ``ATG'', ``AC'' and ``SAC'' are the 2026 preprints attributed
+Shokrollahi) are not shown, and neither is the Wikipedia article. We have also left out
+works on applications and numerical methods, on the physics of the GHZ state, those cited for a single fact or
+exercise, such as Pellegrino's on caps, and preprints that apply the 2026 claims to questions outside these threads. ``EG'', ``ATG'', ``AC'' and ``SAC'' are the 2026 preprints attributed
 to OpenAI, as in Chapter~8, \S8. They form a chain, each building on the one above it:
 EG, then ATG, then AC, then SAC.
+``OpenAI (H10)'' is the preprint on Hilbert's tenth problem.
 
 Three paths through the map correspond to the three histories told in this
 book.
@@ -109,12 +112,14 @@ book.
   \draw[black!25] (1.00,-12.00)--(21.90,-12.00);
   \node[w] (cayley) at (1.95,-0.67) {Cayley\\1845};
   \node[w] (sylv) at (1.95,-1.33) {Sylvester\\1851};
+  \node[w] (str83) at (7.65,-1.66) {Strassen\\1983};
   \node[w] (gkz) at (11.45,-0.34) {Gelfand et al.\\1994};
   \node[w] (cglm) at (11.45,-1.00) {Comon et al.\\2008};
   \node[w] (co) at (11.45,-1.66) {Comon--Ottaviani\\2009};
   \node[w] (cr) at (13.35,-0.67) {Causa--Re\\2011};
   \node[w] (blek) at (13.35,-1.33) {Blekherman\\2015};
   \node[w] (shic) at (15.25,-1.00) {Shitov 2017 (erratum 2024)};
+  \node[w] (hars) at (5.75,-2.40) {Harshman\\1970};
   \node[w] (krus) at (5.75,-3.00) {Kruskal\\1977};
   \node[w] (hast) at (9.55,-3.66) {H\aa stad\\1990};
   \node[w] (lra) at (11.45,-2.34) {Leurgans--Ross--Abel 1993};
@@ -127,8 +132,9 @@ book.
   \node[w] (der16) at (15.25,-3.00) {Derksen\\2016};
   \node[w] (ss) at (15.25,-3.66) {Schaefer--\v Stefankovi\v c 2018};
   \node[w] (lp) at (17.15,-3.00) {Lovitz--Petrov\\2023};
-  \node[w] (pv) at (19.05,-2.67) {Pasten--Vidaux\\2026};
-  \node[w] (bb) at (19.05,-3.33) {Bhargava--Burungale 2026};
+  \node[w] (htp) at (19.05,-2.34) {OpenAI (H10)\\2026};
+  \node[w] (pv) at (19.05,-3.66) {Pasten--Vidaux\\2026};
+  \node[w] (bb) at (19.05,-3.00) {Bhargava--Burungale 2026};
   \node[w] (str69) at (5.75,-4.31) {Strassen 1969};
   \node[w] (win) at (5.75,-4.77) {Winograd 1971};
   \node[w] (lad) at (5.75,-5.23) {Laderman 1976};
@@ -146,7 +152,8 @@ book.
   \node[w] (zad) at (19.05,-5.33) {Zadeh\\2026};
   \node[w] (str73) at (5.75,-7.00) {Strassen\\1973};
   \node[w] (jt) at (7.65,-6.34) {Ja'Ja'--Takche\\1986};
-  \node[w] (chit) at (11.45,-6.34) {Chitambar et al.\\2008--10};
+  \node[w] (chit) at (11.45,-6.34) {Chitambar et al.; Yu et al.\\2008--10};
+  \node[w] (dvc) at (11.45,-7.50) {D\"ur--Vidal--Cirac 2000};
   \node[w] (cjz) at (15.25,-6.34) {Chen--Friedland; Christandl et al.\\2017--18};
   \node[w] (shi19) at (15.25,-7.00) {Shitov\\2019};
   \node[w] (bpr) at (15.25,-7.66) {Buczy\'nski et al.\\2019};
@@ -183,7 +190,7 @@ book.
   \node[w] (tao) at (15.25,-13.66) {Tao\\2016};
   \node[w] (tyr) at (17.15,-12.67) {Tyrrell\\2023};
   \node[w] (frp) at (17.15,-13.33) {Romera-Paredes et al.\\2024};
-  \node[w] (lu) at (19.05,-13.00) {Lu\\2026};
+  \node[w] (lu) at (19.05,-13.33) {Lu\\2026};
   \node[w] (han) at (20.95,-0.67) {Han et al.\\2026};
   \node[w] (jzli) at (20.95,-1.33) {Jianze Li\\2026};
   \node[w] (jzli2) at (20.95,-7.00) {Jianze Li\\(sums) 2026};
@@ -192,7 +199,10 @@ book.
   \node[w,minimum height=0.36cm] (eto) at (20.95,-10.78) {Eto 2026};
   \node[w,minimum height=0.36cm] (gao) at (20.95,-11.20) {Gao 2026};
   \node[w] (bt26) at (20.95,-11.71) {Bryant--Tupper 2026};
-  \node[w] (cdf) at (20.95,-13.00) {Costa--Della Fiore 2026};
+  \node[w] (cdf) at (20.95,-12.32) {Costa--Della Fiore 2026};
+  \node[w] (meth) at (20.95,-12.82) {Methawisal 2026};
+  \node[w] (yan) at (20.95,-13.25) {Yan--Gan 2026};
+  \node[w] (zhu) at (20.95,-13.68) {Zhu et al. 2026};
   \node[w] (liou) at (1.95,-11.00) {Liouville\\1844};
   \node[w] (oeg) at (19.05,-10.31) {EG, Nov.~2026};
   \node[w] (oatg) at (19.05,-10.77) {ATG, Dec.~2026};
@@ -250,7 +260,13 @@ book.
   \draw[e] (edel) to[bend left=12.0] (tyr);
   \draw[e] (tyr) -- (frp);
   \draw[e] (frp) -- (lu);
+  \draw[e] (hars) -- (krus);
+  \draw[e] (htp) -- (bb);
   \draw[e] (bb) -- (pv);
+  \draw[e] (dvc) -- (chit);
+  \draw[e] (gow.east) -- (18.10,-6.74) -- (18.10,-12.82) -- (meth.west);
+  \draw[e] (sdw.east) -- (20.03,-9.76) -- (20.03,-13.15) -- (yan.west);
+  \draw[e] (oeg.east) -- (19.97,-10.41) -- (19.97,-13.58) -- (zhu.west);
   \draw[e] (str69) -- (lad);
   \draw[e] (lad) to[bend left=12.0] (bla);
   \draw[e] (win) to[bend left=12.0] (bla);
