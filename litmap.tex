@@ -16,7 +16,8 @@ threads of this book:
   algorithm, approximation and NP-hardness, Chapters 4 and~7.
 \item \emph{Matrix multiplication}: Chapter~2, \S3 and Chapter~8, \S4.
 \item \emph{Direct sums and products}: Strassen's direct sum question and
-  the rank of tensor products, Chapter~8, \S\S1--3.
+  the rank of tensor products, Chapter~8, \S\S1--3, and the slice rank of
+  direct sums, Appendix~A.
 \item \emph{Asymptotic spectrum}: Strassen's theory, the quantum
   functionals and moment polytopes, Chapter~8, \S\S2--4.
 \item \emph{The 2026 framework}: Chapter~8, \S\S5--8.
@@ -149,7 +150,8 @@ book.
   \node[w] (cjz) at (15.25,-6.34) {Chen--Friedland; Christandl et al.\\2017--18};
   \node[w] (shi19) at (15.25,-7.00) {Shitov\\2019};
   \node[w] (bpr) at (15.25,-7.66) {Buczy\'nski et al.\\2019};
-  \node[w] (rup) at (17.15,-7.00) {Rupniewski\\2022};
+  \node[w] (gow) at (17.15,-6.67) {Gowers\\2021};
+  \node[w] (rup) at (17.15,-7.33) {Rupniewski\\2022};
   \node[w] (dbr) at (3.85,-9.00) {de Bruijn et al.\\1951};
   \node[w] (nm) at (7.65,-8.67) {Ness--Mumford\\1984};
   \node[w] (str86) at (7.65,-9.33) {Strassen\\1986};
@@ -244,6 +246,7 @@ book.
   \draw[e] (shan) to[bend left=9.0] (al);
   \draw[e] (clp) -- (eg);
   \draw[e] (eg) -- (tao);
+  \draw[e] (tao.east) -- (16.20,-13.60) -- (16.20,-7.14) -- ([xshift=-0.55cm]gow.south);
   \draw[e] (edel) to[bend left=12.0] (tyr);
   \draw[e] (tyr) -- (frp);
   \draw[e] (frp) -- (lu);
@@ -273,7 +276,7 @@ book.
   \draw[e] (str94) to[bend left=17.7] (cglvw);
   \draw[e] (cglvw) to[bend left=12.0] (nie);
   \draw[e] (oeg) -- (nie);
-  \draw[e] (shi19) to[bend left=12.0] (jzli2);
+  \draw[e] (shi19) -- (jzli2);
   \end{scope}
 \end{tikzpicture}
 \end{center}
