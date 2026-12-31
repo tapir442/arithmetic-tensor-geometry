@@ -1,0 +1,280 @@
+\chapter{A Map of the Literature}\label{app:litmap}
+
+The works listed under Further Reading did not appear in isolation. The
+map on the next page arranges most of them by date and by thread, so that
+one can follow how the subject grew. Each box is a paper or a book. The
+columns are periods of time, of unequal length, because the subject grew
+slowly for a century and very quickly after 2010. The last column holds work
+from the second half of December 2026, most of it a response to the 2026
+preprints. Alp\"oge's development was announced on 7 December, but its box
+stands there because its proofs became public in mid-December, in
+Sutherland's edition. The rows are the main
+threads of this book:
+\begin{itemize}
+\item \emph{Forms and hyperdeterminants}: Chapters 4 and~6.
+\item \emph{Uniqueness and hardness}: Kruskal's theorem, Jennrich's
+  algorithm, approximation and NP-hardness, Chapters 4 and~7.
+\item \emph{Matrix multiplication}: Chapter~2, \S3 and Chapter~8, \S4.
+\item \emph{Direct sums and products}: Strassen's direct sum question and
+  the rank of tensor products, Chapter~8, \S\S1--3.
+\item \emph{Asymptotic spectrum}: Strassen's theory, the quantum
+  functionals and moment polytopes, Chapter~8, \S\S2--4.
+\item \emph{The 2026 framework}: Chapter~8, \S\S5--8.
+\item \emph{Combinatorics}: progression-free sets, Shannon capacity, sunflowers and
+  cap sets, Chapter~8, \S4.
+\end{itemize}
+
+An arrow from $A$ to $B$ means that $B$ builds on $A$: it uses its methods
+or results, improves its bounds, or answers its question. We have drawn
+only connections that the text of this book or the works themselves make
+explicit, so the absence of an arrow says nothing. In particular, almost
+everything on the map after 1988 uses Strassen's theory or Gaussian
+elimination in some form, and we have not drawn these arrows.
+
+Dates are those of first appearance. Where a conference version or a
+preprint came well before the journal version, the map gives the earlier
+date, so that the order of the boxes is the order in which the ideas
+became known: Coppersmith and Winograd (1987, journal 1990),
+Comon and Ottaviani (2009, journal 2012), Conner et al.\ (2018, journal 2021), Landsberg (2004, journal 2006),
+Shitov's counterexample to Comon's conjecture (2017, journal 2018), and Croot, Lev and Pach and
+Ellenberg and Gijswijt (2016, journal 2017). Shitov's box is shown although an erratum (2024)
+reports an error in it that is not known to be correctable, so that Comon's conjecture is open again. The four textbooks (Cox,
+Little and O'Shea; Landsberg 2012; Sturmfels; B\"urgisser, Clausen and
+Shokrollahi) are not shown, and neither is the Wikipedia article. ``EG'', ``ATG'', ``AC'' and ``SAC'' are the 2026 preprints attributed
+to OpenAI, as in Chapter~8, \S8. They form a chain, each building on the one above it:
+EG, then ATG, then AC, then SAC.
+
+Three paths through the map correspond to the three histories told in this
+book.
+\begin{enumerate}
+\item \emph{The exponent of matrix multiplication.} Strassen (1969) breaks
+  the cubic barrier; Bini and his coauthors (1979) introduce border rank;
+  Sch\"onhage (1981) turns it into the tau theorem; Strassen's laser method
+  (1986, journal 1987) and the progression-free sets of Salem and Spencer (1942) meet in
+  Coppersmith and Winograd (1987). Their method, much refined, still gives
+  the best bounds (Alman et al.\ 2025, and the 2026 preprints), and
+  Christandl, Vrana and Zuiddam (2021) explain why it cannot reach
+  $\omega=2$. A side branch studies small formats: Laderman (1976) multiplies
+  $3\times3$ matrices with $23$ products, Bl\"aser (2003) and Landsberg (2004) prove lower
+  bounds for rank and border rank, and Fawzi et al.\ (2022) search for decompositions by machine.
+\item \emph{From one tensor to many copies.} Strassen's papers of
+  1986--1991 create the asymptotic spectrum. Moment maps, from Ness and
+  Mumford (1984) through Brion (1987) to the entanglement polytopes of
+  Walter et al.\ (2013), lead to the quantum functionals of Christandl,
+  Vrana and Zuiddam (2018), the first explicit spectral points beyond
+  Strassen's own. Wigderson and Zuiddam (2026) survey the result.
+\item \emph{Rank and the field.} Kruskal (1977) and H\aa stad (1990) frame
+  uniqueness and complexity; Shitov (2016) and Schaefer and
+  \v Stefankovi\v c (2018) show that rank over a field is as hard as
+  solving polynomial equations over it, which ties the computability of
+  rank over $\Q$ to Hilbert's tenth problem. Preprints of 2026, by OpenAI and by Bhargava and
+  Burungale, answer that problem negatively; none is refereed. Pasten and Vidaux (2026) describe the state of the question.
+\end{enumerate}
+
+\begin{landscape}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  w/.style={draw=black!55,fill=white,rounded corners=1.5pt,font=\tiny,align=center,text width=1.68cm,inner sep=1.2pt,minimum height=0.42cm},
+  e/.style={-{Stealth[length=3pt,width=2.4pt]},black!60,line width=0.4pt}]
+  \begin{scope}[on background layer]\fill[black!5] (1.00,0) rectangle (2.90,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (1.95,0.3) {1844--51};
+  \node[font=\scriptsize\bfseries] at (3.85,0.3) {1942--56};
+  \begin{scope}[on background layer]\fill[black!5] (4.80,0) rectangle (6.70,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (5.75,0.3) {1969--79};
+  \node[font=\scriptsize\bfseries] at (7.65,0.3) {1981--86};
+  \begin{scope}[on background layer]\fill[black!5] (8.60,0) rectangle (10.50,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (9.55,0.3) {1987--91};
+  \node[font=\scriptsize\bfseries] at (11.45,0.3) {1993--2009};
+  \begin{scope}[on background layer]\fill[black!5] (12.40,0) rectangle (14.30,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (13.35,0.3) {2010--15};
+  \node[font=\scriptsize\bfseries] at (15.25,0.3) {2016--19};
+  \begin{scope}[on background layer]\fill[black!5] (16.20,0) rectangle (18.10,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (17.15,0.3) {2021--25};
+  \node[font=\scriptsize\bfseries] at (19.05,0.3) {2026};
+  \begin{scope}[on background layer]\fill[black!5] (20.00,0) rectangle (21.90,-14.00);\end{scope}
+  \node[font=\scriptsize\bfseries] at (20.95,0.3) {late Dec.\ 2026};
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-1.00) {Forms and\\hyperdeterminants};
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-3.00) {Uniqueness\\and hardness};
+  \draw[black!25] (1.00,-2.00)--(21.90,-2.00);
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-5.00) {Matrix\\multiplication};
+  \draw[black!25] (1.00,-4.00)--(21.90,-4.00);
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-7.00) {Direct sums\\and products};
+  \draw[black!25] (1.00,-6.00)--(21.90,-6.00);
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-9.00) {Asymptotic\\spectrum};
+  \draw[black!25] (1.00,-8.00)--(21.90,-8.00);
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-11.00) {The 2026\\framework};
+  \draw[black!25] (1.00,-10.00)--(21.90,-10.00);
+  \node[font=\scriptsize,align=right,anchor=east] at (0.95,-13.00) {Combinatorics};
+  \draw[black!25] (1.00,-12.00)--(21.90,-12.00);
+  \node[w] (cayley) at (1.95,-0.67) {Cayley\\1845};
+  \node[w] (sylv) at (1.95,-1.33) {Sylvester\\1851};
+  \node[w] (gkz) at (11.45,-0.34) {Gelfand et al.\\1994};
+  \node[w] (cglm) at (11.45,-1.00) {Comon et al.\\2008};
+  \node[w] (co) at (11.45,-1.66) {Comon--Ottaviani\\2009};
+  \node[w] (cr) at (13.35,-0.67) {Causa--Re\\2011};
+  \node[w] (blek) at (13.35,-1.33) {Blekherman\\2015};
+  \node[w] (shic) at (15.25,-1.00) {Shitov 2017 (erratum 2024)};
+  \node[w] (krus) at (5.75,-3.00) {Kruskal\\1977};
+  \node[w] (hast) at (9.55,-3.66) {H\aa stad\\1990};
+  \node[w] (lra) at (11.45,-2.34) {Leurgans--Ross--Abel 1993};
+  \node[w] (dsl) at (11.45,-3.00) {de Silva--Lim\\2008};
+  \node[w] (kb) at (11.45,-3.66) {Kolda--Bader\\2009};
+  \node[w] (der13) at (13.35,-2.34) {Derksen\\2013};
+  \node[w] (hl) at (13.35,-3.00) {Hillar--Lim\\2013};
+  \node[w] (berg) at (13.35,-3.66) {Bergqvist\\2013};
+  \node[w] (shi16) at (15.25,-2.34) {Shitov\\2016};
+  \node[w] (der16) at (15.25,-3.00) {Derksen\\2016};
+  \node[w] (ss) at (15.25,-3.66) {Schaefer--\v Stefankovi\v c 2018};
+  \node[w] (lp) at (17.15,-3.00) {Lovitz--Petrov\\2023};
+  \node[w] (pv) at (19.05,-2.67) {Pasten--Vidaux\\2026};
+  \node[w] (bb) at (19.05,-3.33) {Bhargava--Burungale 2026};
+  \node[w] (str69) at (5.75,-4.31) {Strassen 1969};
+  \node[w] (win) at (5.75,-4.77) {Winograd 1971};
+  \node[w] (lad) at (5.75,-5.23) {Laderman 1976};
+  \node[w] (bini) at (5.75,-5.69) {Bini et al. 1979};
+  \node[w] (bla) at (11.45,-4.67) {Bl\"aser\\2003};
+  \node[w] (land) at (11.45,-5.33) {Landsberg\\2004};
+  \node[w] (faw) at (17.15,-4.34) {Fawzi et al.\\2022};
+  \node[w] (as) at (7.65,-4.67) {Alder--Strassen\\1981};
+  \node[w] (sch) at (7.65,-5.33) {Sch\"onhage\\1981};
+  \node[w] (str87) at (9.55,-4.67) {Strassen\\1987};
+  \node[w] (cw) at (9.55,-5.33) {Coppersmith--Winograd 1987};
+  \node[w] (cvz21) at (17.15,-5.00) {Christandl--Vrana--Zuiddam 2021};
+  \node[w] (alman) at (17.15,-5.66) {Alman et al.\\2025};
+  \node[w] (dup) at (19.05,-4.67) {Dupont et al.\\2026};
+  \node[w] (zad) at (19.05,-5.33) {Zadeh\\2026};
+  \node[w] (str73) at (5.75,-7.00) {Strassen\\1973};
+  \node[w] (jt) at (7.65,-6.34) {Ja'Ja'--Takche\\1986};
+  \node[w] (chit) at (11.45,-6.34) {Chitambar et al.\\2008--10};
+  \node[w] (cjz) at (15.25,-6.34) {Chen--Friedland; Christandl et al.\\2017--18};
+  \node[w] (shi19) at (15.25,-7.00) {Shitov\\2019};
+  \node[w] (bpr) at (15.25,-7.66) {Buczy\'nski et al.\\2019};
+  \node[w] (rup) at (17.15,-7.00) {Rupniewski\\2022};
+  \node[w] (dbr) at (3.85,-9.00) {de Bruijn et al.\\1951};
+  \node[w] (nm) at (7.65,-8.67) {Ness--Mumford\\1984};
+  \node[w] (str86) at (7.65,-9.33) {Strassen\\1986};
+  \node[w] (str88) at (9.55,-8.34) {Strassen\\1988};
+  \node[w] (str91) at (9.55,-9.00) {Strassen\\1991};
+  \node[w] (brion) at (9.55,-9.66) {Brion\\1987};
+  \node[w] (hss) at (11.45,-8.67) {Higuchi--Sudbery--Szulc 2003};
+  \node[w] (wdgc) at (13.35,-9.00) {Walter et al.\\2013};
+  \node[w] (str94) at (11.45,-9.33) {Strassen\\1994};
+  \node[w] (cglvw) at (15.25,-8.67) {Conner et al.\\2018};
+  \node[w] (cvz18) at (15.25,-9.33) {Christandl--Vrana--Zuiddam 2018};
+  \node[w] (cgz) at (17.15,-8.34) {Christandl--Gesmundo--Zuiddam 2023};
+  \node[w] (gz) at (17.15,-9.00) {Gesmundo--Zuiddam 2025};
+  \node[w] (chnvz) at (17.15,-9.66) {Christandl et al.\\2025};
+  \node[w] (wz) at (19.05,-8.34) {Wigderson--Zuiddam 2026};
+  \node[w] (vz) at (19.05,-9.00) {Vrana--Zuiddam\\2026};
+  \node[w] (sdw) at (19.05,-9.66) {Sakabe--Do\u{g}an--Walter 2026};
+  \node[w] (ss42) at (3.85,-12.34) {Salem--Spencer\\1942};
+  \node[w] (beh) at (3.85,-13.00) {Behrend\\1946};
+  \node[w] (shan) at (3.85,-13.66) {Shannon\\1956};
+  \node[w] (lov) at (5.75,-12.67) {Lov\'asz\\1979};
+  \node[w] (hae) at (5.75,-13.33) {Haemers\\1979};
+  \node[w] (alon) at (11.45,-12.34) {Alon\\1998};
+  \node[w] (edel) at (11.45,-13.00) {Edel\\2004};
+  \node[w] (al) at (11.45,-13.66) {Alon--Lubetzky\\2006};
+  \node[w] (bt) at (13.35,-13.66) {Bryant--Tupper\\2014};
+  \node[w] (clp) at (15.25,-12.34) {Croot--Lev--Pach\\2016};
+  \node[w] (eg) at (15.25,-13.00) {Ellenberg--Gijswijt 2016};
+  \node[w] (tao) at (15.25,-13.66) {Tao\\2016};
+  \node[w] (tyr) at (17.15,-12.67) {Tyrrell\\2023};
+  \node[w] (frp) at (17.15,-13.33) {Romera-Paredes et al.\\2024};
+  \node[w] (lu) at (19.05,-13.00) {Lu\\2026};
+  \node[w] (han) at (20.95,-0.67) {Han et al.\\2026};
+  \node[w] (jzli) at (20.95,-1.33) {Jianze Li\\2026};
+  \node[w] (jzli2) at (20.95,-7.00) {Jianze Li\\(sums) 2026};
+  \node[w] (nie) at (20.95,-9.00) {Nie\\2026};
+  \node[w] (alp) at (20.95,-10.31) {Alp\"oge et al.\\(Lean), 2026};
+  \node[w] (eto) at (20.95,-10.77) {Eto\\2026};
+  \node[w] (gao) at (20.95,-11.23) {Gao\\2026};
+  \node[w] (bt26) at (20.95,-11.69) {Bryant--Tupper 2026};
+  \node[w] (cdf) at (20.95,-13.00) {Costa--Della Fiore 2026};
+  \node[w] (liou) at (1.95,-11.00) {Liouville\\1844};
+  \node[w] (oeg) at (19.05,-10.31) {EG, Nov.~2026};
+  \node[w] (oatg) at (19.05,-10.77) {ATG, Dec.~2026};
+  \node[w] (oac) at (19.05,-11.23) {AC, Dec.~2026};
+  \node[w] (osac) at (19.05,-11.69) {SAC, Dec.~2026};
+  \begin{scope}[on background layer]
+  \draw[e] (cayley) to[bend left=7.2] (gkz);
+  \draw[e] (sylv) to[bend left=7.2] (cglm);
+  \draw[e] (co) -- (cr);
+  \draw[e] (co) -- (blek);
+  \draw[e] (krus) to[bend left=9.0] (der13);
+  \draw[e] (krus) to[bend left=6.0] (lp);
+  \draw[e] (krus) to[bend left=11.9] (kb);
+  \draw[e] (lra) -- (kb);
+  \draw[e] (hast) to[bend left=17.7] (hl);
+  \draw[e] (hast) to[bend left=11.7] (shi16);
+  \draw[e] (hast) to[bend left=12.0] (ss);
+  \draw[e] (bini) to[bend left=10.9] (dsl);
+  \draw[e] (str69) -- (win);
+  \draw[e] (str69) -- (bini);
+  \draw[e] (win) -- (as);
+  \draw[e] (bini) -- (sch);
+  \draw[e] (sch) -- (cw);
+  \draw[e] (str87) -- (cw);
+  \draw[e] (ss42) to[bend left=7.6] (cw);
+  \draw[e] (cw) to[bend left=9.0] (alman);
+  \draw[e] (alman) -- (dup);
+  \draw[e] (alman) -- (zad);
+  \draw[e] (cvz18) -- (cvz21);
+  \draw[e] (str73) -- (jt);
+  \draw[e] (str73) to[bend left=7.2] (shi19);
+  \draw[e] (str73) to[bend left=7.2] (bpr);
+  \draw[e] (as) to[bend left=7.0] (rup);
+  \draw[e] (str86) -- (str88);
+  \draw[e] (str88) -- (str91);
+  \draw[e] (str91) to[bend left=12.0] (cvz18);
+  \draw[e] (nm) -- (brion);
+  \draw[e] (brion) to[bend left=17.7] (wdgc);
+  \draw[e] (hss) -- (wdgc);
+  \draw[e] (wdgc) -- (cvz18);
+  \draw[e] (cvz18) to[bend left=17.9] (sdw);
+  \draw[e] (str91) to[bend left=7.2] (sdw);
+  \draw[e] (cgz) -- (gz);
+  \draw[e] (str88) to[bend left=8.9] (chnvz);
+  \draw[e] (str88) to[bend left=7.2] (vz);
+  \draw[e] (str88) to[bend left=7.2] (wz);
+  \draw[e] (ss42) -- (beh);
+  \draw[e] (shan) -- (lov);
+  \draw[e] (lov) -- (hae);
+  \draw[e] (shan) to[bend left=8.9] (alon);
+  \draw[e] (shan) to[bend left=9.0] (al);
+  \draw[e] (clp) -- (eg);
+  \draw[e] (eg) -- (tao);
+  \draw[e] (edel) to[bend left=12.0] (tyr);
+  \draw[e] (tyr) -- (frp);
+  \draw[e] (frp) -- (lu);
+  \draw[e] (bb) -- (pv);
+  \draw[e] (str69) -- (lad);
+  \draw[e] (lad) to[bend left=12.0] (bla);
+  \draw[e] (win) to[bend left=12.0] (bla);
+  \draw[e] (bini) to[bend left=12.0] (land);
+  \draw[e] (win) to[bend left=12.0] (land);
+  \draw[e] (str69) to[bend left=6.0] (faw);
+  \draw[e] (cglm) to[bend left=17.9] (shic);
+  \draw[e] (liou) to[bend left=4.0] (oatg);
+  \draw[e] (oeg) -- (oatg);
+  \draw[e] (oatg) -- (oac);
+  \draw[e] (oac) -- (osac);
+  \draw[e] (str88) to[bend left=7.1] (oeg);
+  \draw[e] (str91) to[bend left=7.2] (oeg);
+  \draw[e] (cglm) to[bend left=7.2] (han);
+  \draw[e] (cglm) to[bend left=7.2] (jzli);
+  \draw[e] (alp) -- (eto);
+  \draw[e] (oatg) -- (eto);
+  \draw[e] (oatg) -- (gao);
+  \draw[e] (oeg) -- (bt26);
+  \draw[e] (bt) to[bend left=8.7] (bt26);
+  \draw[e] (str91) to[bend left=5.7] (cdf);
+  \draw[e] (str91) -- (str94);
+  \draw[e] (str94) to[bend left=17.7] (cglvw);
+  \draw[e] (cglvw) to[bend left=12.0] (nie);
+  \draw[e] (oeg) -- (nie);
+  \draw[e] (shi19) to[bend left=12.0] (jzli2);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{landscape}

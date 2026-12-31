@@ -1,0 +1,423 @@
+\chapter{Symmetric Tensors and Waring Rank}
+
+A symmetric tensor is the same thing as a homogeneous polynomial, so for
+symmetric tensors the rank question becomes a classical one: how few
+powers of linear forms add up to a given form? This chapter answers it
+for binary forms. Sylvester's theorem of 1851 turns the question into
+linear algebra through apolarity, and so gives an algorithm. As in
+Chapter~2, the answer depends on the field, and the last section
+compares the ranks of the same forms over $\Q$, $\R$, $\C$ and $\F_p$.
+
+\begin{objectives}
+\begin{itemize}
+\item why symmetric tensors are the same as homogeneous polynomials;
+\item Sylvester's apolarity method, which computes the Waring rank of a binary form by linear algebra and root finding;
+\item how the Waring rank of one form changes between $\Q$, $\R$, $\C$ and $\F_p$.
+\end{itemize}
+\end{objectives}
+
+\section{Symmetric Tensors and Binary Forms}
+
+A tensor $T\in k^{n\times n\times n}$ is \emph{symmetric}\index{symmetric tensor}\label{gl:symmetric-tensor} if
+$t_{ijk}$ is unchanged under every permutation of $(i,j,k)$. The W
+tensor and the GHZ tensor are symmetric; $(I\mid J)$ is not. The
+trilinear form of a symmetric tensor, restricted to the diagonal
+$x=y=z$, is a homogeneous cubic polynomial
+\[
+  f(x)=T(x,x,x)=\sum_{i,j,k}t_{ijk}x_ix_jx_k,
+\]
+and if $2$ and $3$ are invertible in $k$, $T$ can be recovered from $f$
+by polarization (Exercise~1). So in characteristic $0$, or in
+characteristic $p>3$, symmetric $n\times n\times n$ tensors are the same
+thing as cubic forms in $n$ variables. More generally, symmetric tensors
+with $d$ indices correspond to forms of degree $d$, provided
+$\operatorname{char}k=0$ or $\operatorname{char}k>d$. We assume this
+throughout the chapter.
+
+\begin{egs}
+\yes The product array and the sum array of format $n\times n\times n$ are
+  symmetric. Their forms are $(x_1+2x_2+\cdots+nx_n)^3$ and
+  $3(x_1+\cdots+x_n)^2(x_1+2x_2+\cdots+nx_n)$.
+\no $e_1\ot e_1\ot e_2$ is not symmetric: $t_{112}=1$ but $t_{121}=0$.
+\no It is not enough that every slice is a symmetric matrix. For
+  $e_1\ot e_2\ot e_2=\left(\begin{pmatrix}0&0\\0&1\end{pmatrix}\,\middle|
+  \,0\right)$ both slices are symmetric, but $t_{122}=1\ne t_{212}=0$.
+\no The hypothesis on the characteristic is needed. Over $\F_3$ the form
+  of $W\neq0$ is $3x_1^2x_2=0$, so $f$ does not determine the tensor.
+\end{egs}
+
+The symmetric analogue of a rank-one tensor is $v\ot v\ot\cdots\ot v$,
+whose form is $\ell^d$ for the linear form $\ell=v\cdot x$.
+
+\begin{definition}
+The \emph{Waring rank}\index{Waring rank}\label{gl:waring-rank} of a form $f\in k[x_1,\dots,x_n]_d$ over $k$ is
+the smallest $r$ such that
+\[
+  f=\sum_{s=1}^r\lambda_s\ell_s^d
+\]
+with $\lambda_s\in k$ and $\ell_s$ linear forms with coefficients in
+$k$. We write $\rk^{\mathrm W}_k f$.
+\end{definition}
+
+\begin{egs}
+\yes $(x+y)^d$ has Waring rank $1$.
+\yes For $d=2$ and $\operatorname{char}k\ne2$, diagonalizing a quadratic
+  form shows that its Waring rank is the rank of its symmetric matrix.
+  For example, $xy=\frac14(x+y)^2-\frac14(x-y)^2$ has Waring rank $2$.
+\no Waring rank does not count monomials. $(x+y)^3$ has four monomials and
+  rank $1$; $x^2y$ is one monomial and has rank $3$, as we show below.
+\no The coefficients cannot be dropped over $\R$: $-x^2$ has Waring rank
+  $1$, with $\lambda_1=-1$, but it is not a sum of squares.
+\no $xy=x\cdot y$ is a product of linear forms, and that is not a
+  decomposition: each term must be a $d$-th \emph{power} of one form.
+\end{egs}
+
+The coefficients $\lambda_s$ are needed: over $\Q$ or $\R$ not every
+element is a $d$-th power, and over $\R$ with $d$ even the sign matters.
+Over $\C$ they can be absorbed into the $\ell_s$.
+
+This chapter treats \emph{binary forms}\index{binary form}\label{gl:binary-form}, $n=2$, where a complete
+algorithm is due to Sylvester (1851). We write
+\begin{equation}\label{eq:binaryform}
+  f(x,y)=\sum_{i=0}^d\binom di a_i\,x^{d-i}y^i .
+\end{equation}
+The binomial coefficients make the formulas below cleaner.
+
+\begin{example}
+$6x^2y=(x+y)^3-(x-y)^3-2y^3$, so $\rk^{\mathrm W}_\Q(x^2y)\le3$. We will
+show that equality holds over every field of characteristic $0$ or
+$>3$. The form $x^2y$ corresponds to the W tensor, up to a factor $3$.
+\end{example}
+
+\begin{exercises}
+\item\sol{ch6-polar}Show that a symmetric tensor $T$ is determined by $f(x)=T(x,x,x)$
+  when $6$ is invertible in $k$. (\emph{Hint:} expand $f(x+y+z)$.)
+\item Write down the symmetric $2\times2\times2$ tensor corresponding to
+  $x^3-3xy^2$, and compute its hyperdeterminant.
+\item Show that the Waring rank of a form is unchanged by an invertible
+  linear change of the variables. Deduce that every product
+  $\ell_1\ell_2\ell_3$ of three pairwise non-proportional linear forms in $x,y$
+  has the same Waring rank over $\C$ as $xy(x+y)$. (\emph{Hint:} an
+  invertible linear substitution maps powers of linear forms to powers
+  of linear forms, and its inverse does too. For the second part, choose
+  a substitution taking $\ell_1$ and $\ell_2$ to multiples of $x$ and
+  $y$, then rescale $x$ and $y$.)
+\end{exercises}
+
+\section{Apolarity}
+
+The key idea is to let polynomials act on polynomials by
+differentiation. For $g(x,y)=\sum_jc_jx^{r-j}y^j$, define the operator
+$g(\partial)=\sum_jc_j\,\partial_x^{r-j}\partial_y^j$.
+
+\begin{lemma}\label{lem:apolar}
+Let $\ell=\alpha x+\beta y$ and $g=\beta x-\alpha y$. Then
+$g(\partial)\,\ell^d=0$. Conversely, if $h$ is a form of degree
+$r\le d$ with $h(\partial)\ell^d=0$, then $g$ divides $h$.
+\end{lemma}
+
+\begin{proof}
+$(\beta\partial_x-\alpha\partial_y)(\alpha x+\beta y)^d=d(\beta\alpha
+-\alpha\beta)\ell^{d-1}=0$. For the converse, change coordinates so that
+$\ell=x$ and $g=-y$ (up to a scalar). Then $h(\partial)x^d$ is a nonzero
+multiple of $x^{d-r}$ times the coefficient of $x^r$ in $h$, so
+$h(\partial)x^d=0$ forces this coefficient to vanish, i.e.\ $y\mid h$.
+\end{proof}
+
+\begin{theorem}[Sylvester]\label{thm:sylvester}\index{Sylvester's theorem}\label{gl:sylvester-s-theorem}
+Let $\operatorname{char}k=0$ or $\operatorname{char}k>d$. Let $f$ be a binary form of degree $d$ over $k$, and let $g$ be a form of degree
+$r\le d$ over $k$ that factors over $\overline k$ as a product of $r$ pairwise
+non-proportional linear forms $g=\prod_{s=1}^r(\beta_sx-\alpha_sy)$.
+Then
+\[
+  g(\partial)f=0\iff f=\sum_{s=1}^r\lambda_s(\alpha_sx+\beta_sy)^d
+  \text{ for some }\lambda_s\in\overline k.
+\]
+\end{theorem}
+
+\begin{proof}
+``$\Leftarrow$'' follows from Lemma~\ref{lem:apolar}, since each factor
+of $g$ kills the corresponding power. For ``$\Rightarrow$'', note that
+the forms $\ell_s^d$, $\ell_s=\alpha_sx+\beta_sy$, are linearly
+independent (Exercise~2) and lie in the kernel of $g(\partial)$ on
+degree-$d$ forms. That kernel has dimension at most $r$: the map
+$g(\partial)$ from forms of degree $d$ to forms of degree $d-r$ is
+surjective (Exercise~3), so its kernel has dimension $(d+1)-(d-r+1)=r$.
+So the $\ell_s^d$ span the kernel, and $f$ is in it.
+\end{proof}
+
+\subsection*{The catalecticant}
+To use Theorem~\ref{thm:sylvester} we need to compute the forms $g$ of
+degree $r$ with $g(\partial)f=0$. With $f$ as in
+\eqref{eq:binaryform} and $g=\sum_{j=0}^rc_jx^{r-j}y^j$, a direct
+computation gives
+\[
+  g(\partial)f=\frac{d!}{(d-r)!}\sum_{m=0}^{d-r}\binom{d-r}m
+  \Bigl(\sum_{j=0}^ra_{m+j}c_j\Bigr)x^{d-r-m}y^m.
+\]
+So $g(\partial)f=0$ if and only if $H_r(f)\,c=0$, where
+\[
+  H_r(f)=\begin{pmatrix}a_0&a_1&\cdots&a_r\\a_1&a_2&\cdots&a_{r+1}\\
+  \vdots&&&\vdots\\a_{d-r}&a_{d-r+1}&\cdots&a_d\end{pmatrix}
+\]
+is the $(d-r+1)\times(r+1)$ \emph{catalecticant}\index{catalecticant}\label{gl:catalecticant} or \emph{Hankel}
+matrix of $f$, and $c=(c_0,\dots,c_r)^{\mathsf T}$.
+
+\begin{egs}
+\yes For $f=(x+y)^d$ all $a_i=1$, so every $H_r(f)$ is an all-ones matrix,
+  of rank $1$. The kernel of $H_1$ is spanned by $c=(1,-1)$, that is,
+  $g=x-y$, which kills $(x+y)^d$ as Lemma~\ref{lem:apolar} says.
+\yes For $f=x^4+y^4$, $H_2(f)=\operatorname{diag}(1,0,1)$, with kernel
+  spanned by $(0,1,0)$, that is, $g=xy$. Its factors return the two terms
+  $x^4$ and $y^4$.
+\no The binomial coefficients in \eqref{eq:binaryform} must be divided
+  out. Using the raw coefficients $1,3,3,1$ of $(x+y)^3$ in $H_1$ gives
+  \[
+    \begin{pmatrix}1&3\\3&3\\3&1\end{pmatrix}
+  \]
+  of rank $2$, which wrongly suggests that $(x+y)^3$ is not a cube.
+\no The rank of $H_r(f)$ is not the Waring rank. For $f=3x^2y$, both $H_1$
+  and $H_2$ have rank $2$, but $\rk^{\mathrm W}f=3$.
+\end{egs}
+
+\begin{algorithm}[Sylvester]\label{alg:sylvester}
+\emph{Input:} a binary form $f$ of degree $d$ over $k$, with
+$\operatorname{char}k=0$ or $>d$. \emph{Output:} $\rk^{\mathrm W}_kf$
+and a decomposition.
+\begin{enumerate}
+\item For $r=1,2,\dots,d+1$:
+  \begin{enumerate}
+  \item Compute the kernel $K_r$ of $H_r(f)$ (for $r=d+1$, take all
+    forms of degree $d+1$).
+  \item If $K_r$ contains a form $g$ that is a product of $r$ pairwise
+    non-proportional linear forms $\beta_sx-\alpha_sy$ \emph{with
+    coefficients in $k$}, solve the linear system
+    $f=\sum_s\lambda_s(\alpha_sx+\beta_sy)^d$ for the $\lambda_s$, and
+    return $r$ and the decomposition.
+  \end{enumerate}
+\end{enumerate}
+\end{algorithm}
+
+The words ``with coefficients in $k$'' are the arithmetic part. Drop
+them and you get the rank over $\overline k$. When $K_r$ has dimension
+one, the test in step (b) is a single question: does the polynomial
+$g(x,1)$ have $r$ distinct roots in $k$ (allowing one root at infinity,
+when $\deg g(x,1)=r-1$)? When $K_r$ is larger, one needs to search
+the family for a suitable member. Two conditions must be kept apart. That $g$ has $r$ \emph{distinct} linear factors over $\overline k$ is an
+open condition: it says that the discriminant of $g$, a polynomial in the coordinates of $K_r$, is not zero. So if one member of
+$K_r$ over $\overline k$ satisfies it, then so does every member outside a proper Zariski-closed subset, and for infinite $k$
+some of these have coefficients in $k$. This is what ``a general member works'' means; special members may still fail. That the factors have
+\emph{coefficients in $k$} is not an open condition in this sense, and the search for such a $g$ can be genuinely hard.
+
+\begin{exercises}
+\item Verify the formula for $g(\partial)f$ in the case $d=3$, $r=2$.
+\item\sol{ch6-vandermonde}Show that the forms $\ell_1^d,\dots,\ell_r^d$ are linearly
+  independent when $r\le d+1$ and the $\ell_s$ are pairwise
+  non-proportional. (\emph{Hint:} Vandermonde.)
+\item Show that $g(\partial)$ maps the forms of degree $d$ onto the
+  forms of degree $d-r$ whenever $g\ne0$. (\emph{Hint:} for forms $h$ of
+  degree $d-r$, $h(\partial)\bigl(g(\partial)f\bigr)=(hg)(\partial)f$.
+  Multiplication by $g$ is injective, and under the standing assumption
+  on the characteristic the pairing $(h,f)\mapsto h(\partial)f$ between
+  forms of the same degree is nondegenerate.)
+\item Explain why Algorithm~\ref{alg:sylvester} stops at $r\le d+1$
+  at the latest.
+\item \textbf{(C)} For $p=5$ and $p=7$, compute the Waring rank over $\F_p$ of every binary cubic
+  by listing all sums $\sum_s\lambda_s(\alpha_sx+\beta_sy)^3$ with few terms. What is the largest
+  rank, and which cubics attain it? Compare with $x^2y$ in \S3.
+  (Checked by \texttt{code/check\_exercises.py}.)
+\end{exercises}
+
+\section{Examples: \texorpdfstring{Rank over $\Q$, $\R$, $\C$ and $\F_p$}{Rank over ℚ, ℝ, ℂ and 𝔽ₚ}}
+
+\begin{example}[$x^2y$]
+Write $3x^2y$ in the form \eqref{eq:binaryform}: $d=3$, $a_1=1$, and
+$a_0=a_2=a_3=0$.
+
+For $r=2$: $H_2=\begin{pmatrix}0&1&0\\1&0&0\end{pmatrix}$, whose
+kernel is spanned by $c=(0,0,1)$, i.e.\ $g=y^2$. This has a repeated
+factor, so there is no decomposition of length $2$, over any field.
+
+For $r=3$: $H_3=(0\ 1\ 0\ 0)$, with kernel $\{c_1=0\}$: all
+$g=c_0x^3+c_2xy^2+c_3y^3$. Take $g=x^3-xy^2=x(x-y)(x+y)$. Its factors
+correspond to $\ell=y$, $x+y$, $x-y$, and solving for the coefficients
+gives the decomposition $6x^2y=(x+y)^3-(x-y)^3-2y^3$ we started with.
+So $\rk^{\mathrm W}(x^2y)=3$ over every field of characteristic $0$ or
+$>3$. More generally $\rk^{\mathrm W}_\C(x^{d-1}y)=d$, the maximal
+Waring rank of a binary form of degree $d$.
+\end{example}
+
+\begin{example}[$x^3-3xy^2$]\label{ex:realcubic}
+Here $a_0=1$, $a_1=0$, $a_2=-1$, $a_3=0$.
+
+For $r=2$: $H_2=\begin{pmatrix}1&0&-1\\0&-1&0\end{pmatrix}$, with
+kernel spanned by $c=(1,0,1)$, i.e.\ $g=x^2+y^2$. Its factors are
+$x\pm iy$, which correspond to $\ell=x\pm iy$ (up to scalars). Over
+$\C$ the rank is therefore $2$, and indeed
+\[
+  x^3-3xy^2=\tfrac12(x+iy)^3+\tfrac12(x-iy)^3=\operatorname{Re}
+  \bigl((x+iy)^3\bigr).
+\]
+Over $\Q$ and $\R$, $x^2+y^2$ does not factor, so the rank is at least
+$3$. For $r=3$ the kernel is $\{c_0=c_2\}$, which contains
+$g=y(x-y)(x+y)=x^2y-y^3$. The factors give $\ell=x$, $x+y$, $x-y$, and
+\[
+  x^3-3xy^2=2x^3-\tfrac12(x+y)^3-\tfrac12(x-y)^3.
+\]
+So $\rk^{\mathrm W}_\Q=\rk^{\mathrm W}_\R=3$ and $\rk^{\mathrm W}_\C=2$.
+Over $\F_p$ with $p>3$, $x^2+y^2$ splits into distinct factors exactly
+when $-1$ is a square, so
+\[
+  \rk^{\mathrm W}_{\F_p}(x^3-3xy^2)=\begin{cases}2,&p\equiv1\pmod4,\\
+  3,&p\equiv3\pmod4.\end{cases}
+\]
+This is the symmetric counterpart of the rotation tensor in
+Example~\ref{ex:rotation}: the obstruction is again the equation
+$x^2+1=0$.
+\end{example}
+
+\begin{example}[Cubics of rank $3$ over $\F_5$ and $\F_7$]\label{ex:cubicsF5F7}\index{Waring rank!over finite fields}\index{cubes in a finite field}
+Over $\F_5$ and over $\F_7$ every binary cubic has Waring rank at most $3$, but the cubics of
+rank $3$ are not the same kind. Sort the nonzero cubics by how they factor; $\ell,\ell_i$ are
+distinct linear forms up to scalars, and $q$ is an irreducible quadratic form. The rank depends only on the type. An exact
+computation that runs through all cubics (\texttt{code/check\_exercises.py}) proves this, and Exercise~\ref{ex:ch6-cubictable} gives a
+proof without a computer:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Type & rank over $\F_5$ & rank over $\F_7$\\
+\midrule
+$\ell^3$ & $1$ & $1$\\
+$\ell_1\ell_2^2$ & $3$ & $3$\\
+$\ell_1\ell_2\ell_3$ & $3$ & $2$\\
+$\ell q$ & $2$ & $3$\\
+irreducible & $3$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cubic $x^3-3xy^2=x(x^2-3y^2)$ of Example~\ref{ex:realcubic} has type $\ell q$ for both
+primes, so its rank is $2$ over $\F_5$ and $3$ over $\F_7$, as found there. The cubic $x^2y$
+has type $\ell_1\ell_2^2$ and rank $3$ over both. So the largest rank is the same over the two
+fields, but which cubics reach it depends on the field.
+\end{example}
+
+\subsection*{Real binary forms}
+Example~\ref{ex:realcubic} illustrates a general phenomenon. The form $x^3-3xy^2=
+x(x-\sqrt3y)(x+\sqrt3y)$ has three distinct real roots. Comon and Ottaviani (2012) gave an argument, completed by a lemma of
+Causa and Re (2011), that shows that
+a real binary form of degree $d$ with $d$ distinct real roots has real
+Waring rank exactly $d$, the largest possible. In general the number of real roots does not determine the real rank. The quartics
+$x^4+y^4$ and $x^4+x^2y^2+y^4$ both have four distinct roots, none of them real. The first has rank $2$. The second has rank at least $3$, even over $\C$,
+because its catalecticant $H_2$ is invertible. Over $\C$, the generic
+rank of binary forms of degree $d$ is only $\lceil(d+1)/2\rceil$, by
+Sylvester's theorem and a dimension count (Exercise~4). Real forms can
+thus be much harder to decompose than complex ones. A real rank that
+occurs on a nonempty open set of forms is called \emph{typical}.
+Comon and Ottaviani conjectured that the typical real ranks of binary
+forms of degree $d$ are exactly the integers
+\[
+  \lfloor d/2\rfloor+1,\ \lfloor d/2\rfloor+2,\ \dots,\ d,
+\]
+and Blekherman (2015) proved it. For cubics this says that both $2$ and
+$3$ are typical: a cubic with one real root has real rank $2$, and one
+with three real roots has real rank $3$ (Exercise~6). Over $\C$ there is
+only one typical rank, the generic rank $\lceil(d+1)/2\rceil$. So the
+spread between the smallest and largest typical rank is a purely real,
+arithmetic phenomenon.
+
+The two kinds of real cubic are easy to tell apart on a graph. The form $x^3-3xy^2$ of
+Example~\ref{ex:realcubic} has three real roots and real rank $3$. The form
+$x^3+y^3$ has one real root and real rank $2$. Setting $y=1$:
+\begin{center}
+\begin{tikzpicture}[scale=0.75,lab/.style={font=\scriptsize}]
+  \begin{scope}
+    \draw[->,gray] (-2.4,0)--(2.6,0) node[lab,right,black] {$t$};
+    \draw[->,gray] (0,-3.2)--(0,3.4);
+    \draw[thick,domain=-2.15:2.15,smooth,samples=60,variable=\t] plot ({\t},{0.7*(\t*\t*\t-3*\t)});
+    \foreach \r in {-1.732,0,1.732} \fill (\r,0) circle (2pt);
+    \node[lab,below] at (0.1,-3.3) {$t^3-3t$: three real roots, real rank $3$};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \draw[->,gray] (-2.4,0)--(2.6,0) node[lab,right,black] {$t$};
+    \draw[->,gray] (0,-3.2)--(0,3.4);
+    \draw[thick,domain=-1.75:1.55,smooth,samples=60,variable=\t] plot ({\t},{0.7*(\t*\t*\t+1)});
+    \fill (-1,0) circle (2pt);
+    \node[lab,below] at (0.1,-3.3) {$t^3+1$: one real root, real rank $2$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Border rank for forms}
+The secant variety picture of Chapter~4 has a symmetric version. For
+$2r\le d$, the binary forms of degree $d$ and border rank at most $r$
+are exactly those whose catalecticant $H_r(f)$ has rank at most $r$, so
+its $(r+1)\times(r+1)$ minors are equations for the secant variety. For binary quartics, $d=4$,
+the forms of border rank at most $2$ are cut out by a single equation,
+the determinant of the $3\times3$ catalecticant
+\[
+  \det\begin{pmatrix}a_0&a_1&a_2\\a_1&a_2&a_3\\a_2&a_3&a_4
+  \end{pmatrix}=a_0a_2a_4-a_0a_3^2-a_1^2a_4+2a_1a_2a_3-a_2^3.
+\]
+In Chapter~7 we recover this cubic by elimination.
+
+\begin{exercises}
+\item Use Algorithm~\ref{alg:sylvester} to compute the Waring rank of
+  $x^2y+xy^2$, $x^3+xy^2$, and $x^4+6x^2y^2+y^4$ over $\Q$, $\R$, $\C$.
+\item\sol{ch6-primes}Find all primes $p>3$ for which $x^3+3xy^2$ has Waring rank $2$
+  over $\F_p$.
+\item Show that a binary cubic with three distinct roots in $\overline
+  k$ has Waring rank $2$ over $\overline k$, and that the decomposition
+  is unique. Relate the field of definition of the decomposition to the
+  discriminant of the Hessian of $f$. (\emph{Hint:} over $\overline k$,
+  a change of variables takes the three roots to $0$, $\infty$ and any
+  third point, so by Exercise~3 of \S1 you may take $f=x^3+y^3$. Compute
+  the kernel of the catalecticant and the Hessian of $f$ in that case.)
+\item Show that a general binary form of degree $d$ over $\C$ has
+  Waring rank $\lceil(d+1)/2\rceil$. (\emph{Hint:} for
+  $r=\lceil(d+1)/2\rceil$ the catalecticant $H_r$ has more columns
+  than rows.)
+\item \textbf{(C)} Implement Algorithm~\ref{alg:sylvester} in SymPy for
+  $k=\Q$ when the kernel $K_r$ is one-dimensional, using
+  \texttt{factor\_list} to decide whether $g$ splits into distinct
+  linear factors over $\Q$.
+\item \textbf{(C)} Write a real binary cubic as $f=\sum_{i=0}^3\binom3i
+  a_ix^{3-i}y^i$, let $(c_0,c_1,c_2)$ span the kernel of the
+  catalecticant $\begin{pmatrix}a_0&a_1&a_2\\a_1&a_2&a_3\end{pmatrix}$,
+  and put $g(t)=c_0+c_1t+c_2t^2$. For a few thousand random $f$, check
+  that $g$ has two distinct real roots exactly when $f$ has one real
+  root, that is, when $\operatorname{disc}(f)<0$. Then prove it. What
+  fraction of your samples had rank $3$? Does the answer depend on how
+  you sample? (See \texttt{code/check\_typical\_ranks.py}.)
+\item\sol{ch6-cubictable}Explain the table of Example~\ref{ex:cubicsF5F7}. (\emph{Hint:} up to a nonzero scalar
+  factor and a change of coordinates, a cubic of rank $2$ is $x^3+\lambda y^3$ with $\lambda\ne0$. It
+  has a linear factor over $\F_p$ exactly when $\lambda=c^3$ is a cube, and then $x^3+c^3y^3=(x+cy)(x^2-cxy+c^2y^2)$, whose
+  quadratic factor splits exactly when $-3$ is a square. Which elements of $\F_5$ and of $\F_7$ are
+  cubes, and is $-3$ a square there? Finally, count the cubics of each type.)
+\item \textbf{(E)} Apolarity turns the search for linear forms into a kernel computation followed by root finding. Explain which of the two steps depends on the field, and use this to explain the examples of \S3.
+\item \textbf{(R)} Comon's conjecture asks whether the rank of a symmetric tensor over $\C$ always equals its Waring rank. Shitov (2018) proposed a counterexample, but an erratum (2024) reports an error that Shitov found in the proof and that is not known to be correctable. Two preprints of 2026 settle special cases. Han, Ju, Kim, Kim and Sim prove the conjecture for the elementary symmetric polynomials, and find that the permanent tensor of $(\C^n)^{\ot n}$ has rank $2^{n-1}$. Jianze Li proves that for cubics the Waring rank equals the rank with summands $a\ot a\ot b$ on a dense open set. Find out the current status of the conjecture, and write a page on why lower bounds for the Waring rank are harder to prove than upper bounds.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+The rotation tensor\index{rotation tensor} $(I\mid J)$ is not symmetric, but it is a symmetric tensor in disguise. Change the sign of $e_2$ in
+the second factor, that is, multiply both slices from the left by $\operatorname{diag}(1,-1)$. The result is
+\[
+  \left(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\,\middle|\,\begin{pmatrix}0&-1\\-1&0\end{pmatrix}\right),
+\]
+which is symmetric, and its cubic form is $x^3-3xy^2$. So Example~\ref{ex:realcubic} did not only look like
+Example~\ref{ex:rotation}: it is the same tensor in other coordinates. Its two linear forms $x\pm iy$ are the two terms of
+\eqref{eq:galoispair}, and $x^2+y^2$ is the quadratic equation behind both.
+
+\section*{Summary}
+\begin{itemize}
+\item Symmetric tensors correspond to forms, and symmetric rank to Waring rank: the
+  least number of powers of linear forms.
+\item Sylvester's theorem (Theorem~\ref{thm:sylvester}) finds Waring decompositions of
+  a binary form from the kernel of its catalecticant matrices: a form $g$ with distinct
+  linear factors that annihilates $f$.
+\item The Waring rank depends on the field, as the examples over $\Q$, $\R$, $\C$ and $\F_p$ show.
+  Over $\R$ the real roots matter: a form of degree $d$ with $d$ distinct real roots has real
+  rank $d$, and a real cubic has rank $2$ or $3$ according to whether it has one or three real roots.
+\item Border rank of forms is read off from the ranks of catalecticants.
+\end{itemize}
+\noindent\emph{Next.} For binary forms, and for $2\times2\times2$ tensors, we can compute the rank over every field we have met. Does this
+continue? Chapter~7 asks how rank can be \emph{computed} in general, and why this is hard.

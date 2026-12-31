@@ -1,0 +1,13 @@
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+__pycache__/
+.venv/
+.pytest_cache/
+literature/*
+!literature/README.md

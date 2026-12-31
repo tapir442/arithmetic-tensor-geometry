@@ -1,0 +1,2895 @@
+\chapter{The Asymptotic Spectrum and Arithmetic Tensor Geometry}
+\label{ch:spectrum}
+\chaptermark{The Asymptotic Spectrum}
+
+Up to now we have asked about one tensor at a time: what is its rank, and
+over which field? Strassen's great insight of the 1980s was that the
+problem becomes much better behaved if we ask instead about \emph{many
+copies} of a tensor, $T^{\ot n}$ for large $n$, and measure growth rates.
+Rank becomes \emph{asymptotic rank}, and the messy combinatorics of rank is
+controlled by a compact space of ``spectral points'', the
+\emph{asymptotic spectrum}. This chapter introduces that theory, then
+explains how a 2026 line of work, which gave the name \emph{arithmetic
+tensor geometry} to a specific framework, places tensors at points of the
+Euclidean plane and combines spectral points with arithmetic over number
+fields.
+
+The chapter has two parts. \emph{Part~A} (\S\S1--4) is established
+theory: it follows the modern survey of
+Wigderson and Zuiddam, which the reader should consult for proofs we
+omit. \emph{Part~B} (\S\S5--8) is recent research. Sections 5--7 are based on the preprints \emph{Euclidean geometry in the
+asymptotic spectrum of tensors} (OpenAI, November 2026) and \emph{Arithmetic tensor
+geometry} (OpenAI, December 2026). Their results have not been refereed, and
+Section~8 explains what that means for the reader. Throughout we prove
+what can be proved with the tools of this book, and we state the rest
+with references.
+
+\begin{objectives}
+\begin{itemize}
+\item restriction, asymptotic rank and asymptotic subrank;
+\item Strassen's asymptotic spectrum and his duality theorem, with the support and quantum functionals;
+\item what the spectrum says about matrix multiplication, the laser method and its barriers, and the cap set problem;
+\item in Part~B, how the 2026 framework places tensors in the plane, and which of its results are proved and which are only claimed.
+\end{itemize}
+\end{objectives}
+
+\begin{prerequisites}
+\begin{itemize}
+\item From Chapter~1: the three flattenings, the action $(A,B,C)\cdot T$, and rank-one tensors.
+\item From Chapter~2: rank, the lower bound from flattenings, and the matrix multiplication tensor
+  $M_{\langle n\rangle}$ with its exponent $\omega$.
+\item From Chapter~4: border rank, and why $\brk W=2$ but $\rk W=3$.
+\item From analysis: limits of sequences, and logarithms.
+\end{itemize}
+Chapters 3, 5, 6 and~7 are not needed, apart from single remarks and exercises. Restriction, semiring, asymptotic rank and subrank
+(\S\S1--2) and spectral point (\S3) are new words, defined where they first matter.
+\end{prerequisites}
+
+\subsection*{How sure can you be? Status labels}\index{status labels}\index{research claim}\label{gl:research-claim}
+This chapter mixes results of very different standing, so every cited
+result carries one of the following labels. The labels describe the
+state of the literature as of December 2026.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Label & Meaning\\
+\midrule
+\classical & Published before 2020 and part of the established theory.\\
+\recent & Published, or accepted for publication, since 2020.\\
+\claim & A preprint, or otherwise not refereed. Do not build on it\\
+ & without checking it yourself.\\
+\provedhere & Proved completely in this chapter, whatever its source.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Research claims stated as theorems, and the paragraph on the transfer theorems in \S7, are set
+on a grey background with a dark rule on the left and no frame. This marks a result that has not
+been refereed. Elementary statements with a complete proof (most propositions of
+\S\S1--5) carry no label. Section~8 lists the sources of the research
+claims, with versions and theorem numbers.
+
+\subsection*{A map of the chapter}\index{status labels!map of Chapter 8}
+The table shows, section by section, what is established, what is
+proved here, and what is only claimed.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.42\textwidth}p{0.47\textwidth}@{}}
+\toprule
+\S & Topic & Standing\\
+\midrule
+1 & Restriction and the semiring of tensors & Elementary, with complete proofs.\\
+2 & Asymptotic rank and subrank & Classical and recent theorems; two claims in a remark
+  (Rupniewski; Jianze Li).\\
+3 & Strassen's asymptotic spectrum & Classical and recent theorems; one claim
+  (Theorem~\ref{thm:connected}).\\
+4 & The spectrum at work & Classical and recent theorems, several proved here; claims in passing (Lu's
+  cap set bound; $\omega=9/4$ and Nie's exponent for tight tensors).\\
+\midrule
+5 & Tensors in the plane & Elementary, with complete proofs.\\
+6 & Planar functionals and the two-error bound & Two claims (Theorems~\ref{thm:planar}
+  and~\ref{thm:twoerror}) and Eto's value in Example~\ref{ex:square};
+  Theorem~\ref{thm:tworank} proved here.\\
+7 & Field traces & Liouville's theorem classical; the matrix case proved here; the transfer
+  theorems claimed.\\
+8 & A guide for the reader & No new results: sources, versions and what remains to check.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What depends on what}
+In the picture, grey boxes with dashed borders are research claims, and white boxes are proved here or refereed. An arrow means ``is used for''.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ok/.style={draw=black!70,fill=white,rounded corners=1.5pt,font=\scriptsize,align=center,text width=3.3cm,inner sep=3pt},
+  cl/.style={ok,fill=black!10,dashed},
+  e/.style={-{Stealth[length=4pt,width=3pt]},black!70,line width=0.5pt}]
+  \node[ok] (dual) at (0,0) {Strassen's duality\\(Theorem~\ref{thm:duality})};
+  \node[ok] (est) at (0,-1.45) {Theorems \ref{thm:addmult}, \ref{thm:barrier}, \ref{thm:tau}, \ref{thm:laser}};
+  \node[cl] (path) at (4.3,0) {$\Delta(\C)$ is connected\\(Theorem~\ref{thm:connected}(a))};
+  \node[cl] (int) at (4.3,-1.45) {no gaps between values\\(Theorem~\ref{thm:connected}(b))};
+  \node[cl] (pl) at (8.6,0) {planar functionals\\(Theorem~\ref{thm:planar})};
+  \node[cl] (two) at (8.6,-1.45) {two-error bound\\(Theorem~\ref{thm:twoerror})};
+  \node[cl] (per) at (4.3,-2.9) {lower bound per copy\\(Corollary~\ref{cor:percopy})};
+  \node[cl] (tr) at (8.6,-2.9) {transfer theorems\\(\S7)};
+  \node[ok] (self) at (0,-2.9) {independent of all claims:\\Theorems \ref{thm:capset}, \ref{thm:tworank},\\Proposition~\ref{prop:smithcomparison}};
+  \draw[e] (dual)--(est); \draw[e] (dual)--(int.north west); \draw[e] (path)--(int);
+  \draw[e] (pl)--(two); \draw[e] (two)--(per); \draw[e] (two)--(tr);
+\end{tikzpicture}
+\end{center}
+No arrow leads from a grey box to a white one. The last two grey boxes also use the planar functionals directly. The adelic comparison theorems of \S7 are also claims, built on the same preprint
+as Theorem~\ref{thm:planar}.
+
+\subsection*{How the pieces fit together}
+The chapter moves through six ideas: rank and subrank, their asymptotic
+versions, Strassen's spectrum, the quantum functionals, tensors placed in
+the plane, and stability under two kinds of error. Here is why each step
+leads to the next. This is only an overview: it uses words such as restriction, semiring, spectral point and
+wire before they are defined, and \S\S1--5 explain them.
+
+\emph{Why asymptotic rank is described by spectral points.} Rank is
+hard to handle because it is neither additive nor multiplicative. Over
+many copies these defects average out, and what remains is the
+preorder ``$S$ is asymptotically a restriction of $T$''. It is compatible
+with $\oplus$ and $\ot$. A compatible preorder on a semiring is
+determined by its monotone homomorphisms to $\R_{\ge0}$. This is
+Strassen's duality theorem (Theorem~\ref{thm:duality}). The analogy to
+keep in mind is a ring of functions on a space: a function is
+nonnegative exactly when it is nonnegative at every point. The spectral
+points are the ``points'' of the semiring of tensors, and
+$\widetilde\rk(T)$ is the largest value of the ``function'' $T$.
+
+\emph{Why number fields enter.} The rank of a single tensor depends on
+the field: the rotation tensor has real rank $3$ because $x^2+1$ is
+irreducible over $\R$. Spectral points do not see this, because they are
+unchanged by field extension (\S2). Arithmetic therefore has to come
+back in another way, and it does so through \emph{approximation}. A
+nonzero integer has absolute value at least $1$. So if a tensor over a
+number field is extremely close to a given tensor at one embedding into
+$\C$, it cannot be small at all embeddings at once. This is Liouville's
+argument (\S7). Turning it into statements about tensors needs a way to
+measure cost that is stable under small errors and under errors
+divisible by large powers of $2$ (\S6).
+
+\emph{Why Euclidean geometry is relevant.} Spectral points are hard to
+construct, and flattening ranks see only one cut at a time. Placing the
+factors at points of the plane gives one cost for all cuts at once: a
+wire costs its length times the number of bits it carries. By
+Proposition~\ref{prop:width}, this cost is an average of logarithms of
+cut ranks over random lines. Geometry thus provides a consistent choice
+of weights for all cuts. For three points these weights are the tangent
+lengths of the incircle, and the costs are Strassen's support
+functionals with special parameters (\S6).
+
+\emph{What the planar framework adds.} An average of cut ranks is not a
+spectral point, because it is not additive on direct sums
+(Example~\ref{ex:line}). So it cannot bound the cost of a \emph{sum} of
+cheap tensors, and sums are exactly what approximation produces. The
+claim of the 2026 preprints (Theorem~\ref{thm:planar}) is that for every
+finite set in the plane, the geometric cost extends from products of
+wires to a genuine spectral point on all tensors with that many
+factors. With three points this adds nothing new. With four or more,
+it gives a family of spectral points with an explicit geometric
+formula, and the two-error bound (Theorem~\ref{thm:twoerror}) is built
+on it. On products of wires, these spectral points never beat the cut
+ranks (Proposition~\ref{prop:average}). Their value lies in sums of
+products of wires, such as the tensor of Example~\ref{ex:littleCW}.
+
+Throughout this chapter, $\ot$ applied to two tensors means the
+\emph{Kronecker product}\index{Kronecker product}\label{gl:kronecker-product}: if $T\in k^{a\times b\times c}$ and
+$T'\in k^{a'\times b'\times c'}$, then $T\ot T'\in
+k^{aa'\times bb'\times cc'}$ has entries
+$(T\ot T')_{(i,i'),(j,j'),(k,k')}=t_{ijk}t'_{i'j'k'}$. The three factors
+stay three factors; we group the first indices together, and likewise the
+second and third. For a tensor $T$, the power $T^{\ot n}$ is always this product of $n$ copies of $T$, again with three factors; for a vector, $v^{\ot3}$ still means $v\ot v\ot v$.
+The direct sum $T\oplus T'\in
+k^{(a+a')\times(b+b')\times(c+c')}$ puts $T$ and $T'$ in disjoint
+diagonal blocks. As in Chapter~1, $S\cong T$ means that $S=(A,B,C)\cdot T$ with invertible $A,B,C$; often a reordering of the basis vectors is enough.
+
+\begin{egs}
+\yes $G\ot G\cong\langle4\rangle:=\sum_{i=1}^4e_i\ot e_i\ot e_i$, a tensor
+  with three factors of dimension $4$.
+\yes $G=e_1^{\ot3}\oplus e_1^{\ot3}$, where each summand is the
+  $1\times1\times1$ tensor $1$.
+\no The direct sum is not the sum. $G+G=2G$ has format $2\times2\times2$
+  and rank $2$ over $\Q$; $G\oplus G\cong\langle4\rangle$ has format
+  $4\times4\times4$ and rank $4$.
+\no The Kronecker product is not the outer product. The outer product of
+  two tensors with three factors has \emph{six} factors, and grouping them
+  in pairs can lower the rank. For $W$ and $W$ the two ranks are $8$ and
+  $7$ (see the exercises for \S3).
+\end{egs}
+
+\phantomsection
+\begin{center}
+\rule{0.3\textwidth}{0.4pt}\\[4pt]
+\textsc{Part A. The established theory}\\[2pt]
+{\small Sections 1--4: published results, with a few labelled claims}\\
+\rule{0.3\textwidth}{0.4pt}
+\end{center}
+\addcontentsline{toc}{section}{Part A. The established theory}
+
+\section{Restriction and the Semiring of Tensors}
+
+\begin{definition}
+Let $S\in k^{a'\times b'\times c'}$ and $T\in k^{a\times b\times c}$. We
+say $S$ is a \emph{restriction}\index{restriction}\label{gl:restriction} of $T$, and write $S\le T$, if
+$S=(A,B,C)\cdot T$ for some matrices $A\in k^{a'\times a}$, $B\in
+k^{b'\times b}$, $C\in k^{c'\times c}$, with the action
+\eqref{eq:action} of Chapter~1. If $S\le T$ and $T\le S$ we call $S$ and
+$T$ \emph{equivalent}.
+\end{definition}
+
+\begin{egs}
+\yes $0\le T$ for every $T$, and the $1\times1\times1$ tensor $1$ is a
+  restriction of $T$ exactly when $T\ne0$.
+\yes Keeping only some slices is a restriction: use coordinate projections
+  for $A$, $B$, $C$. Adding slices of zeros gives an equivalent tensor, so
+  equivalent tensors may have different formats.
+\no Deleting \emph{entries} is not a restriction in general. $W$ arises
+  from the all-ones $2\times2\times2$ tensor by deleting five entries. But
+  every restriction of a tensor of rank one has rank at most one, so $W$
+  is not a restriction of it.
+\no Two tensors need not be comparable: $W\not\le G$, since restrictions
+  of $G$ have rank at most $2$, and $G\not\le W$ (Exercise~3).
+\end{egs}
+
+The matrices need not be square or invertible. Restriction is transitive,
+and it is compatible with both operations: if $S\le T$ and $S'\le T'$ then
+$S\oplus S'\le T\oplus T'$ and $S\ot S'\le T\ot T'$. Up to equivalence,
+tensors therefore form a commutative \emph{semiring}\index{semiring of tensors}\label{gl:semiring-of-tensors} (a ring without
+subtraction) with a compatible preorder. The natural numbers sit inside it
+as the \emph{unit tensors}\index{unit tensor}\label{gl:unit-tensor}
+\[
+  \langle r\rangle=\sum_{i=1}^re_i\ot e_i\ot e_i\in k^{r\times r\times r},
+\]
+since $\langle r\rangle\oplus\langle s\rangle\cong\langle r+s\rangle$ and
+$\langle r\rangle\ot\langle s\rangle\cong\langle rs\rangle$. The GHZ
+tensor of Example~\ref{ex:W} is $G=\langle 2\rangle$.
+
+\begin{proposition}\label{prop:rankrestriction}
+For every tensor $T$, $\rk_kT$ is the least $r$ with $T\le\langle
+r\rangle$.
+\end{proposition}
+
+\begin{proof}
+If $T=\sum_{s=1}^ru_s\ot v_s\ot w_s$, let $A$, $B$, $C$ be the matrices
+with columns $u_s$, $v_s$, $w_s$. Then $(A,B,C)\cdot\langle r\rangle=T$.
+Conversely, $(A,B,C)\cdot\langle r\rangle=\sum_s Ae_s\ot Be_s\ot Ce_s$ has
+rank at most $r$.
+\end{proof}
+
+This suggests a dual notion, which measures how large a diagonal can be
+\emph{extracted} from $T$.
+
+\begin{definition}
+The \emph{subrank}\index{subrank}\label{gl:subrank} $\operatorname{Q}_k(T)$ is the largest $r$ with
+$\langle r\rangle\le T$.
+\end{definition}
+
+\begin{egs}
+\yes $\operatorname Q(\langle r\rangle)=r$: flattening ranks do not grow
+  under restriction, so $\langle r+1\rangle\not\le\langle r\rangle$.
+\yes $T=e_1\ot\sum_{i=1}^ne_i\ot e_i$ has rank $n$ but subrank $1$, since
+  $\operatorname Q(T)\le\rk T_{(1)}=1$.
+\no Ones on the diagonal prove nothing. The all-ones $n\times n\times n$
+  tensor has $t_{iii}=1$ for all $i$, but subrank $1$.
+\no Subrank depends on the field. For the rotation tensor,
+  $\operatorname Q_\C(T)=2$, because $T$ is equivalent to $G$ over $\C$.
+  Over $\R$, $\operatorname Q_\R(T)=1$: if $G\le T$, then $G$ and $T$
+  would be in the same orbit, as in Exercise~3.
+\end{egs}
+
+For matrices, Gaussian elimination shows that rank equals subrank. For
+tensors they differ: $\operatorname{Q}(W)=1$ while $\rk W=3$
+(Exercise~3). Both are monotone under restriction. Rank is
+subadditive and submultiplicative, and subrank is superadditive and
+supermultiplicative.
+
+\begin{exercises}
+\item Show that restriction is compatible with $\oplus$ and $\ot$.
+\item\sol{ch8-mult}Show that $\rk(S\ot T)\le\rk S\cdot\rk T$ and
+  $\operatorname{Q}(S\ot T)\ge\operatorname{Q}(S)\operatorname{Q}(T)$.
+  (\emph{Hint:} take the Kronecker product of two decompositions. For
+  subrank, use $\langle r\rangle\ot\langle s\rangle\cong\langle
+  rs\rangle$ and Exercise~1.)
+\item\sol{ch8-QW}Show that $\operatorname{Q}(W)=1$. (\emph{Hint:} if
+  $\langle2\rangle=(A,B,C)\cdot W$ with $2\times2$ matrices, compare
+  flattening ranks to see that $A$, $B$, $C$ are invertible. Then
+  $\langle2\rangle=G$ and $W$ would be in the same orbit, contradicting
+  the behaviour of the hyperdeterminant in Chapter~4.)
+\item\sol{ch8-diag}Show that $\langle n\rangle\le M_{\langle n\rangle}$. (\emph{Hint:}
+  restrict to diagonal matrices $X$, $Y$, $Z$.)
+\end{exercises}
+
+\section{Asymptotic Rank and Subrank}
+
+\begin{definition}
+The \emph{asymptotic rank}\index{asymptotic rank}\label{gl:asymptotic-rank} and \emph{asymptotic subrank}\index{asymptotic subrank}\label{gl:asymptotic-subrank} of $T$ are
+\[
+  \widetilde\rk(T)=\lim_{n\to\infty}\rk(T^{\ot n})^{1/n},\qquad
+  \widetilde{\operatorname Q}(T)=\lim_{n\to\infty}
+    \operatorname Q(T^{\ot n})^{1/n}.
+\]
+\end{definition}
+
+The limits exist by \emph{Fekete's lemma}\index{Fekete's lemma}\label{gl:fekete-s-lemma}: if $a_{m+n}\le a_m+a_n$, then
+$\lim a_n/n=\inf a_n/n$. Apply it to $\log\rk(T^{\ot n})$, which is
+subadditive in $n$, and to $-\log\operatorname Q(T^{\ot n})$. Thus
+$\widetilde\rk(T)=\inf_n\rk(T^{\ot n})^{1/n}\le\rk T$ and
+$\widetilde{\operatorname Q}(T)=\sup_n\operatorname Q(T^{\ot n})^{1/n}
+\ge\operatorname Q(T)$.
+
+\begin{egs}
+\yes $\langle r\rangle^{\ot n}\cong\langle r^n\rangle$, so
+  $\widetilde\rk(\langle r\rangle)=\widetilde{\operatorname Q}(\langle
+  r\rangle)=r$.
+\yes For $T=e_1\ot\sum_{i=1}^me_i\ot e_i$, $T^{\ot n}$ is the same tensor
+  with $m$ replaced by $m^n$. So $\widetilde\rk(T)=m$ and
+  $\widetilde{\operatorname Q}(T)=1$.
+\no $\widetilde\rk(T)$ is not $\rk T$ in general, because $\rk(T^{\ot n})$
+  can be much smaller than $(\rk T)^n$. For $W$ the values are $2$ and
+  $3$ (Example~\ref{ex:Wasymp}).
+\no One power is not enough to find the limit.
+  $\operatorname Q(W)=1$, but $\widetilde{\operatorname Q}(W)\approx1.89$,
+  so $W^{\ot n}$ contains large diagonals for large $n$. This also shows
+  that the asymptotic subrank need not be an integer.
+\end{egs}
+
+\begin{example}[Matrix multiplication]
+The Kronecker product of matrix multiplication tensors is again one:
+$M_{\langle m\rangle}\ot M_{\langle n\rangle}\cong M_{\langle mn\rangle}$,
+because an $m\times m$ matrix of $n\times n$ blocks is an
+$mn\times mn$ matrix. One can show that
+$\widetilde\rk(M_{\langle n\rangle})=n^\omega$, where $\omega$ is the
+exponent of matrix multiplication from Chapter~2. Strassen's algorithm
+gives $\widetilde\rk(M_{\langle2\rangle})\le7$, that is,
+$\omega\le\log_27$. So the most famous open problem of algebraic
+complexity is the computation of a single asymptotic rank.
+\end{example}
+
+\begin{example}[The W tensor]\label{ex:Wasymp}
+Recall that $\rk W=3$ and $\brk W=2$. We claim $\widetilde\rk(W)=2$.
+For the lower bound, each flattening of $W^{\ot n}$ is the
+$n$-th Kronecker power of a flattening of $W$, which has rank $2$, so it
+has rank $2^n$; hence $\rk(W^{\ot n})\ge2^n$. For the upper bound, let
+$W_\varepsilon=(e_1+\varepsilon e_2)^{\ot3}-e_1^{\ot3}=\varepsilon W
++O(\varepsilon^2)$, as in Chapter~4. Then $W_\varepsilon^{\ot n}$ is a
+polynomial in $\varepsilon$ of degree at most $3n$, and its coefficient
+of $\varepsilon^n$ is $W^{\ot n}$. Each evaluation
+$W_\varepsilon^{\ot n}$ ($\varepsilon\in k$) has rank at most $2^n$, and
+when $k$ has at least $3n+1$ elements the coefficient of $\varepsilon^n$
+is a linear combination of $3n+1$ evaluations (Lagrange interpolation).
+So
+\[
+  2^n\le\rk(W^{\ot n})\le(3n+1)\,2^n,
+\]
+and $\widetilde\rk(W)=2$. The polynomial factor disappears in the
+$n$-th root. Border rank and asymptotic rank have the same flavour: both
+forget the ``last bit'' of exactness. In general
+$\widetilde\rk(T)\le\brk T$, by the same argument.
+\end{example}
+
+The subrank is more surprising. Strassen proved in 1991 \classical{} that
+\[
+  \widetilde{\operatorname Q}(W)=2^{h(1/3)}=\frac{3}{2^{2/3}}
+  \approx1.8899,\qquad h(p)=-p\log_2p-(1-p)\log_2(1-p),
+\]
+the binary entropy. So $W$ is asymptotically \emph{cheaper} than the GHZ
+tensor ($W^{\ot n}\le\langle2\rangle^{\ot(n+o(n))}$, since
+$\widetilde\rk(W)=2$) but also strictly \emph{less valuable}: it cannot
+produce GHZ tensors at rate one. We prove the upper bound in \S3 and
+the lower bound in \S4.
+
+\begin{remark}[Gaps in the asymptotic subrank]
+The number $2^{h(1/3)}$ is not an accident. Asymptotic subranks of
+$3$-tensors cannot take arbitrary values. Strassen showed that for every
+nonzero tensor, $\widetilde{\operatorname Q}(T)$ is either $1$ or at least
+$2^{2/3}$ \classical. Christandl, Gesmundo and Zuiddam (2023) \recent{} proved that for
+$3$-tensors, over any field, it equals $1$, equals $2^{h(1/3)}\approx
+1.89$, or is at least $2$. Their proof decides when $W$ lies in the orbit
+closure of a tensor. Gesmundo and Zuiddam (2025) \recent{} found the next gap: the
+value is $1$, $2^{h(1/3)}$, $2$, or at least $2.68$. So $W$ is, in a
+precise sense, the ``smallest'' interesting tensor.
+\end{remark}
+
+\subsection*{Asymptotic rank forgets the field}
+Asymptotic invariants are much less sensitive to the field than rank.
+Here is a striking example.
+
+\begin{example}[The rotation tensor over $\R$]\label{ex:rotasymp}
+Let $T=(I\mid J)$ be the rotation tensor of Example~\ref{ex:rotation},
+with $\rk_\R T=3$ and $\rk_\C T=2$. Since $\Det(T)<0$, $T$ lies in the
+open set of real rank-$3$ tensors (Chapter~4), so even its border rank
+over $\R$ is $3$. Nevertheless
+\[
+  \widetilde\rk_\R(T)=2=\widetilde\rk_\C(T).
+\]
+The reason is arithmetic. Up to a sign change of one basis vector, $T$ is
+the \emph{structure tensor}\index{structure tensor}\label{gl:structure-tensor} of the $\R$-algebra $\C$ in the basis $1,i$:
+its entry $t_{ijk}$ is the $k$-th coordinate of the product of the $i$-th
+and $j$-th basis vectors. The structure tensor of a tensor product of
+algebras is the Kronecker product of the structure tensors, and isomorphic
+algebras have equivalent structure tensors. Now
+\[
+  \C\ot_\R\C\;\cong\;\C\times\C,\qquad z\ot w\mapsto(zw,\,z\overline w),
+\]
+as $\R$-algebras. Why should the product of two copies of a field
+split into two pieces? Write $\C=\R[x]/(x^2+1)$, with $i$ the class of
+$x$. Tensoring with $\C$ over $\R$ only extends the coefficients, so
+\[
+  \C\ot_\R\C\;\cong\;\C\ot_\R\R[x]/(x^2+1)\;\cong\;\C[x]/(x^2+1).
+\]
+Over $\C$ the polynomial splits, $x^2+1=(x-i)(x+i)$, and the two factors
+are coprime, since $(x+i)-(x-i)=2i$ is a unit. By the Chinese remainder
+theorem
+\[
+  \C[x]/(x^2+1)\;\cong\;\C[x]/(x-i)\times\C[x]/(x+i)\;\cong\;\C\times\C,
+  \qquad p(x)\mapsto\bigl(p(i),\,p(-i)\bigr).
+\]
+Follow $z\ot(a+bi)$ through these maps. It becomes $z(a+bx)$, and then
+$(z(a+bi),z(a-bi))=(zw,z\overline w)$, which is the map above. Both
+sides have dimension $4$ over $\R$.
+
+So the polynomial $x^2+1$ plays both roles. Its irreducibility over $\R$
+is the obstruction to $\rk_\R T=2$ (Chapter~2). After one extension of
+scalars it splits, and then $T\ot T$ splits too. The same argument proves
+a general rule. If $K=k[x]/(f)$ is a field, and $f$ factors over a field
+$L\supseteq k$ into \emph{distinct} irreducible factors $f_1\cdots f_m$,
+then $K\ot_kL\cong\prod_{i=1}^mL[x]/(f_i)$. This is the tool for
+Exercise~3.
+
+Hence $T^{\ot2}\cong T\oplus T$, and by induction $T^{\ot n}\cong
+2^{n-1}T$, a direct sum of $2^{n-1}$ copies of $T$. Hence $2^n\le
+\rk_\R(T^{\ot n})\le3\cdot2^{n-1}$, where the lower bound again comes from
+a flattening. (The program \texttt{code/check\_ch8.py} verifies
+$T^{\ot2}\cong T\oplus T$ numerically.) In fact the upper bound is the
+truth: $\rk_\R(T^{\ot n})=3\cdot2^{n-1}$. This follows from a theorem of
+Ja'Ja' and Takche (1986) \classical. Over an infinite field, rank is additive on a
+direct sum $S\oplus S'$ as soon as one of the factor spaces of $S$ or
+$S'$ has dimension at most $2$, and every summand here is $2\times2\times2$.
+\end{example}
+
+\begin{remark}[Strassen's direct sum conjecture]
+Strassen asked whether $\rk(S\oplus S')=\rk S+\rk S'$ always
+holds. Asymptotic rank and the spectral points of the next section are
+additive by definition, so the question is natural. Shitov (2019) \classical{}
+showed that the answer is \emph{no} over every infinite field, including
+$\C$. His counterexamples come from a dimension count, are not explicit,
+and live in very large formats. In small formats additivity is often
+provable. Two copies of the $2\times2$ matrix multiplication tensor, for
+example, have rank $14=7+7$. This follows from the theorem of Alder and
+Strassen (1981) \classical, by which an algebra $A$ with $t$ maximal
+two-sided ideals has rank at least $2\dim A-t$. Here $A$ is a product of
+two matrix algebras, with $\dim A=8$ and $t=2$. Rupniewski (2022)
+\claim{} is devoted to the same statement. A preprint of Jianze Li (2026) \claim{} treats
+the typical case over $\C$: for all $m$ and $n$, rank is additive for a general pair of tensors of formats $m\times m\times m$ and
+$n\times n\times n$, and Waring rank for a general pair of cubic forms in $m$ and $n$ variables. Here ``general'' means outside the zero
+set of some nonzero polynomial. This does not contradict Shitov, whose examples are special.
+\end{remark}
+
+So the obstruction that made the real rank equal to $3$, the
+irreducibility of $x^2+1$, is a ``one-copy'' phenomenon. In the limit it
+costs only a factor of $3/2$ once. This is a general fact. Strassen showed
+that the spectral points of the next section are unchanged by extending
+the field. More precisely, for tensors defined over $k$, the joint values
+of spectral points over $k$ and over an extension $K$ are the same
+(Strassen 1988, Theorem~3.10 \classical; this is the form used in Proposition~3.1 of
+the preprint \emph{Arithmetic tensor geometry}). In particular $\widetilde\rk$ and
+$\widetilde{\operatorname Q}$ of a tensor over $k$ do not change when we
+pass to $K$. Asymptotic invariants can still depend on the
+\emph{characteristic}. Whether $\omega$ does is a famous open question.
+Arithmetic tensor geometry, in the sense of Sections 5--7, asks a
+finer question: what survives of the arithmetic when the tensors are only
+\emph{approximately} equal, at several places of a number field at once?
+
+\begin{exercises}
+\item Prove Fekete's lemma. (\emph{Hint:} fix $m$ and write $n=qm+s$
+  with $0\le s<m$. Then $a_n\le qa_m+a_s$. Divide by $n$ and let
+  $n\to\infty$.)
+\item Show that $\widetilde\rk(T)\le\brk T$ over any field with infinitely
+  many elements, generalizing Example~\ref{ex:Wasymp}. (\emph{Hint:} if
+  $\varepsilon^hT$ is approximated to order $h$, then $T^{\ot n}$ is the
+  coefficient of $\varepsilon^{hn}$ in a polynomial of degree $O(n)$.)
+\item Verify that $\C\ot_\R\C\to\C\times\C$, $z\ot w\mapsto(zw,z\overline
+  w)$, is an isomorphism of $\R$-algebras. What is the analogue for
+  $\Q(i)\ot_\Q\Q(i)$? For $\F_{p^2}\ot_{\F_p}\F_{p^2}$?
+\item Let $k=\F_p$ with $p\equiv3\pmod4$. Show that the rotation tensor
+  satisfies $T^{\ot2}\cong T\oplus T$ over $\F_p$, so
+  $\widetilde\rk_{\F_p}(T)=2$ although $\rk_{\F_p}T=3$. (\emph{Hint:}
+  since $-1$ is not a square in $\F_p$, $\F_p[x]/(x^2+1)$ is the field
+  $\F_{p^2}$, and $T$ is its multiplication tensor in the basis $1,x$.
+  Imitate Exercise~3:
+  $\F_{p^2}\ot_{\F_p}\F_{p^2}\cong\F_{p^2}\times\F_{p^2}$.)
+\item \textbf{(C)} Run \texttt{code/check\_ch8.py} and confirm that the
+  flattening ranks of $W^{\ot n}$ are $2^n$ for $n\le4$.
+\end{exercises}
+
+\section{Strassen's Asymptotic Spectrum}
+
+How can one prove lower bounds for $\widetilde\rk$, or upper bounds for
+$\widetilde{\operatorname Q}$? A good tool is a function on tensors that
+respects all the structure.
+
+\begin{definition}\label{def:spectrum}
+A \emph{spectral point}\index{spectral point}\label{gl:spectral-point} is a map $\varphi$ from tensors over $k$ to
+$\R_{\ge0}$ such that, for all tensors $S$, $T$,
+\begin{enumerate}[label=(\roman*)]
+\item $S\le T$ implies $\varphi(S)\le\varphi(T)$ (monotone);
+\item $\varphi(S\oplus T)=\varphi(S)+\varphi(T)$ and
+  $\varphi(S\ot T)=\varphi(S)\varphi(T)$ (a semiring homomorphism);
+\item $\varphi(\langle r\rangle)=r$ for all integers $r\ge0$ (normalized).
+  Here $\langle0\rangle=0$, the zero tensor.
+\end{enumerate}
+The set $\Delta(k)$ of spectral points is the \emph{asymptotic spectrum}\index{asymptotic spectrum}\label{gl:asymptotic-spectrum}
+of tensors over $k$.
+\end{definition}
+
+\begin{egs}
+\yes $\varphi(T)=\rk T_{(1)}$, the rank of a flattening, is a spectral
+  point (Exercise~1).
+\no Rank satisfies (i) and (iii) but is not multiplicative:
+  $\rk(W\ot W)=7\ne9$.
+\no Subrank satisfies (i) and (iii) but is not multiplicative. If it were,
+  $\operatorname Q(W)=1$ would force $\operatorname Q(W^{\ot n})=1$ for
+  all $n$.
+\no The geometric mean $\psi(T)=\sqrt{\rk T_{(1)}\,\rk T_{(2)}}$ is
+  monotone, multiplicative and normalized, but not additive. Take
+  $S=e_1\ot\sum_{i=1}^4e_i\ot e_i$ and $T=\sum_{i=1}^4e_i\ot e_1\ot e_i$,
+  with flattening ranks $(1,4,4)$ and $(4,1,4)$. Then
+  $\psi(S)+\psi(T)=2+2=4$, but $\psi(S\oplus T)=\sqrt{5\cdot5}=5$.
+\no $\varphi(T)=(\rk T_{(1)})^2$ is monotone and multiplicative, but
+  $\varphi(\langle r\rangle)=r^2$.
+\end{egs}
+
+If $\varphi$ is a spectral point and $\langle r\rangle\le T\le\langle
+R\rangle$, then $r\le\varphi(T)\le R$, so $\operatorname
+Q(T)\le\varphi(T)\le\rk T$. Applying this to $T^{\ot n}$ and taking
+$n$-th roots,
+\begin{equation}\label{eq:spectralsandwich}
+  \widetilde{\operatorname Q}(T)\le\varphi(T)\le\widetilde\rk(T).
+\end{equation}
+So every spectral point gives a lower bound for asymptotic rank and an
+upper bound for asymptotic subrank. Strassen's theorem says that
+spectral points are \emph{the only} such obstructions.
+
+\begin{theorem}[Strassen's duality theorem, 1986--88; \classical]\label{thm:duality}\index{Strassen's duality theorem}\label{gl:strassen-s-duality-theorem}
+Write $S\lesssim T$ if $S^{\ot n}\le\langle 2^{o(n)}\rangle\ot T^{\ot n}$
+as $n\to\infty$ (\emph{asymptotic restriction}\index{asymptotic restriction}\label{gl:asymptotic-restriction}). Then
+\[
+  S\lesssim T\iff\varphi(S)\le\varphi(T)\text{ for every }
+  \varphi\in\Delta(k).
+\]
+Moreover $\Delta(k)$ is a compact space, and
+\[
+  \widetilde\rk(T)=\max_{\varphi\in\Delta(k)}\varphi(T),\qquad
+  \widetilde{\operatorname Q}(T)=\min_{\varphi\in\Delta(k)}\varphi(T).
+\]
+\end{theorem}
+
+The direction ``$\Rightarrow$'' and the inequalities ``$\ge$'' and
+``$\le$'' are \eqref{eq:spectralsandwich}. The converse is the deep
+part. It is a Positivstellensatz for preordered semirings, an
+ordered-algebra relative of the linear programming duality theorem. For
+a self-contained modern proof see Wigderson--Zuiddam, Theorem~3.22 and
+Corollaries~3.30--3.31. The statement about the subrank needs a mild
+condition that they call \emph{gapped}, and tensors satisfy it.
+
+\begin{egs}
+\yes $W\lesssim G$, because $\rk(W^{\ot n})\le(3n+1)2^n$, although
+  $W\not\le G$.
+\no $G\not\lesssim W$, because $\widetilde{\operatorname Q}(W)<2=
+  \widetilde{\operatorname Q}(G)$.
+\yes Over $\R$ the rotation tensor $T$ and $G$ satisfy both $T\lesssim G$
+  and $G\lesssim T$. Indeed $T^{\ot n}\cong2^{n-1}T$ by
+  Example~\ref{ex:rotasymp}, and $\langle1\rangle\le T\le\langle3\rangle$,
+  so $\langle2^{n-1}\rangle\le T^{\ot n}\le\langle3\cdot2^{n-1}\rangle$. No
+  spectral point separates $T$ from $G$, although $T\not\le G$ and
+  $G\not\le T$.
+\end{egs}
+
+The difficulty is that $\Delta(k)$ is not known. Here is what is known.
+
+\subsection*{Gauge points: flattening ranks}
+For $i=1,2,3$ let $\varphi_i(T)=\rk T_{(i)}$, the rank of the $i$-th
+flattening (Chapter~1). These are spectral points over every field
+(Exercise~1). They gave all the lower bounds of the previous section.
+
+\subsection*{Support functionals}\index{support functional}\label{gl:support-functional}
+For a tensor $T$ let $\operatorname{supp}T=\{(i,j,k):t_{ijk}\ne0\}$, and for
+a probability distribution $P$ on $\operatorname{supp}T$ let $P_1,P_2,P_3$
+be its three marginals, with Shannon entropies $H(P_\ell)=-\sum_x
+P_\ell(x)\log_2P_\ell(x)$. For $\theta=(\theta_1,\theta_2,\theta_3)$ in
+the probability simplex, Strassen (1991) \classical{} defined the \emph{upper support
+functional}
+\[
+  \zeta^\theta(T)=\min_{(A,B,C)}\ \max_{P}\
+  2^{\theta_1H(P_1)+\theta_2H(P_2)+\theta_3H(P_3)},
+\]
+where $(A,B,C)$ runs over triples of invertible matrices, and $P$ over
+probability distributions on the support of $(A,B,C)\cdot T$. He proved
+that $\zeta^\theta$ is a spectral point on the semiring of \emph{oblique}
+tensors, those having a basis in which the support is an antichain for
+the coordinatewise order. At the vertices of the simplex,
+$\zeta^\theta$ is a flattening rank. Over $\C$ much more is now true. By
+the theorem of Sakabe, Do\u{g}an and Walter discussed below, for every
+complex tensor and every $\theta$, $\zeta^\theta$ equals a quantum
+functional, so it is a spectral point on \emph{all} complex tensors and
+not only on oblique ones.
+
+\begin{egs}
+\yes $W$ is oblique in the standard basis, by the next example.
+\yes $G$ is oblique, but the standard basis does not show it: $(1,1,1)$ is
+  below $(2,2,2)$. Exchange $e_1$ and $e_2$ in the first factor. The
+  support becomes $\{(2,1,1),(1,2,2)\}$, an antichain.
+\no Not every tensor is oblique. An antichain in $\{1,\dots,n\}^3$ has at
+  most $\lceil\frac34n^2\rceil$ elements, the size of the middle level
+  $i+j+k=\lfloor3(n+1)/2\rfloor$ (de Bruijn, Tengbergen and Kruyswijk,
+  1951). For $n=4$ this is $12$. Basis changes add
+  at most $3n^2=48$ parameters. This gives at most $48+12=60<64$,
+  so a general $4\times4\times4$ tensor over $\C$ is not oblique.
+\no The minimum over bases in $\zeta^\theta$ cannot be dropped. The
+  all-ones $2\times2\times2$ tensor has full support in the standard
+  basis, and there the maximum over $P$ is $2$. In a basis containing
+  $(1,1)$ its support is one point, so $\zeta^\theta=1$, as it must be for
+  a tensor of rank one.
+\end{egs}
+
+\begin{example}\label{ex:Wsupport}
+In the basis of Example~\ref{ex:W}, $\operatorname{supp}W=
+\{(1,1,2),(1,2,1),(2,1,1)\}$, which is an antichain.
+\begin{center}
+\begin{tikzpicture}[scale=1.8,x={(1cm,0cm)},y={(-0.45cm,0.35cm)},z={(0cm,1cm)},
+    lab/.style={font=\scriptsize}]
+  \fill[gray!30] (1,0,0)--(0,1,0)--(0,0,1)--cycle;
+  \foreach \a in {0,1} \foreach \b in {0,1} {
+    \draw[gray] (0,\a,\b)--(1,\a,\b) (\a,0,\b)--(\a,1,\b) (\a,\b,0)--(\a,\b,1);}
+  \foreach \p in {(0,0,0),(1,1,0),(1,0,1),(0,1,1),(1,1,1)}
+    \draw[fill=white] \p circle (1.4pt);
+  \foreach \p in {(1,0,0),(0,1,0),(0,0,1)} \fill \p circle (1.8pt);
+  \node[lab,below left] at (0,0,0) {$111$};
+  \node[lab,above right] at (1,1,1) {$222$};
+  \node[lab,below right] at (1,0,0) {$211$};
+  \node[lab,left] at (0,1,0) {$121$};
+  \node[lab,below left] at (0,0,1) {$112$};
+  \node[lab] at (0.5,0,-0.4) {$\operatorname{supp}W$: one level, an antichain};
+  \begin{scope}[xshift=4.6cm]
+  \foreach \a in {0,1} \foreach \b in {0,1} {
+    \draw[gray] (0,\a,\b)--(1,\a,\b) (\a,0,\b)--(\a,1,\b) (\a,\b,0)--(\a,\b,1);}
+  \foreach \p in {(1,0,0),(0,1,0),(0,0,1),(1,1,0),(1,0,1),(0,1,1)}
+    \draw[fill=white] \p circle (1.4pt);
+  \draw[very thick,dashed] (0,0,0)--(1,1,1);
+  \foreach \p in {(0,0,0),(1,1,1)} \fill \p circle (1.8pt);
+  \node[lab,below left] at (0,0,0) {$111$};
+  \node[lab,above right] at (1,1,1) {$222$};
+  \node[lab] at (0.5,0,-0.4) {$\operatorname{supp}G$: a chain $111<222$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+The picture shows the eight index triples as the corners of a cube.
+Each edge raises one coordinate from $1$ to $2$, so $u\le v$ in the
+coordinatewise order exactly when one can walk from $u$ up to $v$. If
+$u\le v$ and $u\ne v$, then $v$ has the larger coordinate sum. So two
+distinct triples with the same sum $i+j+k$ are never comparable, and
+any set of triples with equal sums is an antichain. The support of $W$
+is the level $i+j+k=4$, the shaded triangle. Its three points even
+differ pairwise in two coordinates, which makes $W$ \emph{free} in the
+sense used below. In the standard basis the support of $G$ is the chain
+$(1,1,1)<(2,2,2)$ (right).
+
+A distribution
+$P=(p_1,p_2,p_3)$ on these three points has marginals with
+probabilities $p_3$, $p_2$, $p_1$ of the value $2$. With
+$\theta=(\frac13,\frac13,\frac13)$ and the standard basis,
+\[
+  \max_P2^{\frac13(h(p_1)+h(p_2)+h(p_3))}=2^{h(1/3)},
+\]
+since $h$ is concave and $p_1+p_2+p_3=1$ (Exercise~4). Therefore
+$\zeta^{(1/3,1/3,1/3)}(W)\le2^{h(1/3)}$, and by
+\eqref{eq:spectralsandwich}, $\widetilde{\operatorname
+Q}(W)\le2^{h(1/3)}<2$. Strassen proved that this is an equality, and
+we do so in Corollary~\ref{cor:Wsubrank}.
+\end{example}
+
+\subsection*{Quantum functionals}\index{quantum functional}\label{gl:quantum-functional}
+Over $\C$, Christandl, Vrana and Zuiddam (2018) \classical{} constructed a family
+$F^\theta$ of spectral points on \emph{all} tensors, the \emph{quantum
+functionals}. They replace the support by the \emph{moment polytope}\index{moment polytope}\label{gl:moment-polytope}
+(entanglement polytope) of $T$, which comes from the representation
+theory of $\GL_a\times\GL_b\times\GL_c$, and the classical entropy of
+marginals by the entropy of the spectra of the reduced density matrices.
+Christandl, Vrana and Zuiddam showed that the two families agree on
+\emph{free} tensors (oblique tensors whose support elements pairwise
+differ in at least two coordinates, such as $W$). Sakabe, Do\u{g}an and
+Walter (accepted at FOCS 2026) \recent{} settled the question left open since 1991
+and proved that $F^\theta(T)=\zeta^\theta(T)$ for every complex tensor
+$T$ and every $\theta$ in the simplex. Their proof uses a minimax
+formula for convex optimization over moment polytopes. The minimum
+over $\theta$ equals the asymptotic \emph{slice rank}, which we define at
+the end of \S4. Slice rank is the
+tensor parameter behind Tao's formulation of the Ellenberg--Gijswijt
+solution of the cap set problem. Whether the quantum functionals exhaust
+$\Delta(\C)$ is open (Wigderson--Zuiddam, Example~3.38 and \S9.3).
+
+\subsection*{The moment polytopes of $W$ and $G$}
+For $2\times2\times2$ tensors one can compute the quantum functionals by hand
+and draw the polytopes. Let $S\in\C^{2\times2\times2}$ be nonzero, scaled
+so that $\sum|s_{ijk}|^2=1$. The \emph{reduced density matrix}
+$\rho_\ell=S_{(\ell)}S_{(\ell)}^*$ is a positive semidefinite $2\times2$ matrix
+with trace $1$. Let $\mu_\ell(S)\in[0,\frac12]$ be its smaller eigenvalue. The
+other one is $1-\mu_\ell(S)$. So $\mu_\ell(S)=0$ means that $S_{(\ell)}$ has rank $1$, and
+$\mu_\ell(S)=\frac12$ means that its two rows are orthogonal and equally
+long. We write $\mu(S)=(\mu_1(S),\mu_2(S),\mu_3(S))$.
+
+For $T\ne0$ let $\Pi(T)$ be the set of all $\mu(S)$, where $S\ne0$ runs over the closure of
+the orbit of $T$ under $\GL_2(\C)^3$. This is the moment polytope in our
+coordinates. That it is a convex polytope is a deep general theorem (Ness and Mumford 1984, Brion
+1987 \classical), which we use without proof. The quantum functional is
+\begin{equation}\label{eq:quantumfunctional}
+  F^\theta(T)=\max_{\mu\in\Pi(T)}
+  2^{\theta_1h(\mu_1)+\theta_2h(\mu_2)+\theta_3h(\mu_3)} .
+\end{equation}
+
+\begin{proposition}\label{prop:polytopes}
+\begin{enumerate}[label=(\alph*)]
+\item If $\Det(T)\ne0$, for example for $T=G$, then $\Pi(T)$ is the set of all
+  $\mu\in[0,\frac12]^3$ with
+  \[
+    \mu_1\le\mu_2+\mu_3,\qquad\mu_2\le\mu_1+\mu_3,\qquad\mu_3\le\mu_1+\mu_2 .
+  \]
+\item $\Pi(W)$ is the part of this set in which also $\mu_1+\mu_2+\mu_3\le1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.1,x={(1cm,0cm)},y={(-0.45cm,0.35cm)},z={(0cm,1cm)},
+    lab/.style={font=\scriptsize}]
+  \foreach \s/\t in {0/W,2.5/G} {
+  \begin{scope}[xshift=\s cm]
+    \foreach \a in {0,1} \foreach \b in {0,1} {
+      \draw[gray!45] (0,\a,\b)--(1,\a,\b) (\a,0,\b)--(\a,1,\b) (\a,\b,0)--(\a,\b,1);}
+    \coordinate (O\t) at (0,0,0); \coordinate (A\t) at (1,1,0);
+    \coordinate (B\t) at (1,0,1); \coordinate (C\t) at (0,1,1);
+    \coordinate (D\t) at (1,1,1);
+  \end{scope}}
+  \fill[gray!30,opacity=.7] (AW)--(BW)--(CW)--cycle;
+  \draw[thick] (OW)--(AW)--(BW)--(CW)--(OW)--(BW);
+  \draw[dashed] (AW)--(CW);
+  \fill (0.667,0.667,0.667) circle (0.9pt);
+  \node[lab,right] at (0.667,0.667,0.667) {$c$};
+  \fill[gray!30,opacity=.7] (OG)--(AG)--(BG)--(DG)--(CG)--cycle;
+  \draw[thick] (OG)--(AG)--(BG)--(DG)--(CG)--(OG)--(BG)--(CG);
+  \draw[dashed] (AG)--(CG) (AG)--(DG);
+  \foreach \p in {OW,AW,BW,CW,OG,AG,BG,CG,DG} \fill (\p) circle (1pt);
+  \foreach \t in {W,G} {
+    \node[lab,below] at (O\t) {$(0,0,0)$};
+    \node[lab,below right] at (A\t) {$(\frac12,\frac12,0)$};
+    \node[lab,right] at (B\t) {$(\frac12,0,\frac12)$};
+    \node[lab,left] at (C\t) {$(0,\frac12,\frac12)$};}
+  \node[lab,above] at (DG) {$(\frac12,\frac12,\frac12)$};
+  \node at (0.3,0,-0.45) {$\Pi(W)$};
+  \node at (2.8,0,-0.45) {$\Pi(G)$};
+\end{tikzpicture}
+\end{center}
+
+$\Pi(W)$ is a tetrahedron, and $\Pi(G)$ is a double pyramid with one more
+corner. In the left picture the shaded triangle is the face
+$\mu_1+\mu_2+\mu_3=1$, with center $c=(\frac13,\frac13,\frac13)$.
+
+\begin{proof}
+\emph{The inequalities in (a) hold for every $S$.} By symmetry
+consider the first. Multiplying the three factors by unitary matrices does not change
+the $\mu_\ell$. So we may assume that $e_1$ is an eigenvector of
+$\rho_2$ and of $\rho_3$ for the larger eigenvalue. Then the entries of $S$ with $j=2$ have
+squared absolute values with sum $\mu_2$, and those with $k=2$ have sum $\mu_3$. The
+remaining entries form the vector $v=(s_{111},s_{211})$, and so
+$|v|^2\ge1-\mu_2-\mu_3$. On the other hand $v$ is a column of the
+flattening $S_{(1)}$, so $|v|^2$ is at most the largest eigenvalue $1-\mu_1$ of
+$\rho_1$. Hence $\mu_1\le\mu_2+\mu_3$.
+
+\emph{The inequality in (b) holds on the closure of the orbit of $W$.} By
+continuity it is enough to consider $S=(A,B,C)\cdot W$. Write $A=UR$ with $U$
+unitary and $R$ upper triangular, and similarly for $B$ and $C$. As the unitary matrices do not matter,
+we may assume that $A$, $B$, $C$ are upper triangular. Then they map $e_1$
+to a multiple of $e_1$, and therefore
+\[
+  S=x\,e_1\ot e_1\ot e_1+y_1\,e_2\ot e_1\ot e_1+y_2\,e_1\ot e_2\ot e_1
+  +y_3\,e_1\ot e_1\ot e_2 .
+\]
+The second diagonal entry of $\rho_\ell$ is $|y_\ell|^2$, and the smaller
+eigenvalue is at most each diagonal entry. So
+$\mu_1+\mu_2+\mu_3\le|y_1|^2+|y_2|^2+|y_3|^2\le1$.
+
+\emph{All points occur.} As $\Pi(T)$ is convex, the corners suffice. The closure of the orbit
+of $W$ contains $e_1^{\ot3}$, with $\mu=(0,0,0)$, and
+$(e_1\ot e_2+e_2\ot e_1)\ot e_1$, with $\mu=(\frac12,\frac12,0)$: in the formula for $S$ let the other
+coefficients tend to $0$. The other two corners are similar, and the four corners span the
+tetrahedron. If $\Det(T)\ne0$, then $T$ is in the orbit of $G$, whose closure is all of
+$\C^{2\times2\times2}$ (Chapter~4). So we get these four corners again and also
+$\mu(G)=(\frac12,\frac12,\frac12)$. These five points are the corners of the set
+in (a).
+\end{proof}
+
+\begin{corollary}\label{cor:FW}
+For every $\theta$ we have $F^\theta(G)=2$ and
+$2^{h(1/3)}\le F^\theta(W)\le2$. For $\theta=(\frac13,\frac13,\frac13)$ the lower
+bound is attained.
+\end{corollary}
+
+\begin{proof}
+All exponents are at most $1$, and $\Pi(G)$ contains $(\frac12,\frac12,\frac12)$. The point
+$c$ lies in $\Pi(W)$ and gives the value $2^{h(1/3)}$ for every $\theta$. If all $\theta_\ell=\frac13$, let
+$m\le\frac13$ be the mean of the $\mu_\ell$. Since $h$ is
+concave, and increasing on $[0,\frac12]$, the exponent is at most
+$h(m)\le h(\frac13)$.
+\end{proof}
+
+So the best bound that quantum functionals give for the asymptotic subrank of $W$ is
+$2^{h(1/3)}$, the same as in Example~\ref{ex:Wsupport}. There, the
+numbers $p_1,p_2,p_3$ with sum $1$ were probabilities on the
+support. Here they are eigenvalues on the shaded face.
+
+\begin{egs}
+\yes The polytope can recognize a family. If a tensor $S$ has $\mu(S)=(0.4,0.4,0.4)$, then the sum
+  is more than $1$, so $S$ is not in the closure of the orbit of $W$, and
+  $\Det(S)\ne0$. Physicists call this an \emph{entanglement
+  witness}: three measurements on single particles reveal a property of the whole
+  state (Walter, Doran, Gross and Christandl 2013).
+\yes For $T=(e_1\ot e_1+e_2\ot e_2)\ot e_1$ the polytope is the segment from
+  $(0,0,0)$ to $(\frac12,\frac12,0)$, and $F^\theta(T)=2^{\theta_1+\theta_2}$. For a
+  tensor of rank one it is the point $(0,0,0)$.
+\no The witness works in one direction only. If $\mu(S)=(0.1,0.1,0.1)$, then $S$ can be in the family of $W$ or of $G$.
+\no The polytope is not a set of possible $\mu(T)$ for one tensor $T$. It belongs to
+  the whole orbit. The tensor $W$ itself sits at $c$, and $G$ at $(\frac12,\frac12,\frac12)$.
+\end{egs}
+
+\subsection*{Three recent developments}
+Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam showed in 2025
+\recent{} that
+for every $r$ the set $\{T:\widetilde\rk(T)\le r\}$ is cut out by
+polynomial equations: \emph{asymptotic tensor rank is characterized by
+polynomials}. This is an algebro-geometric statement in the spirit of
+Chapter~4, where border rank was characterized by secant varieties.
+
+The second development concerns the shape of $\Delta(\C)$ as a space. We
+give $\Delta(\C)$ the topology of pointwise convergence, the one in
+which it is compact.
+
+\begin{claimshade}
+\begin{theorem}[Vrana--Zuiddam, November 2026; \claim]
+\label{thm:connected}
+Let $\Delta(\C)$ be the asymptotic spectrum of complex tensors.
+\begin{enumerate}[label=(\alph*)]
+\item Every spectral point is joined to each flattening rank
+  $\varphi_1,\varphi_2,\varphi_3$ by a path in $\Delta(\C)$. So
+  $\Delta(\C)$ is path-connected. It is even contractible.
+\item For every complex tensor $T$, the values of the spectral points at
+  $T$ fill a closed interval:
+  \[
+    \{\varphi(T):\varphi\in\Delta(\C)\}=
+    [\,\widetilde{\operatorname Q}(T),\ \widetilde\rk(T)\,].
+  \]
+\end{enumerate}
+\end{theorem}
+\end{claimshade}
+
+The same holds for tensors with any fixed number of factors. Part (b)
+answers a question of Strassen. It follows from (a) and
+Theorem~\ref{thm:duality}: the map $\varphi\mapsto\varphi(T)$ is
+continuous, so its image is a connected compact subset of $\R$, and its
+smallest and largest elements are $\widetilde{\operatorname Q}(T)$ and
+$\widetilde\rk(T)$. We do not prove (a), which rests on a method for
+interpolating between spectral points.
+
+\begin{statusbox}
+\stline{Source} P.~Vrana and J.~Zuiddam, \emph{The asymptotic spectrum of
+tensors is connected}, arXiv:2611.34664v1 (November 2026), Theorem~1.1
+($=$ Theorem~3.1).
+\stline{Status} Preprint by specialists in the field, not refereed at the time of writing.
+\stline{Assumptions} Complex tensors with a fixed number $k\ge3$ of factors,
+and the topology of pointwise convergence. Nothing is claimed for other
+fields.
+\stline{Evidence} The preprint gives a full proof, by interpolation between
+spectral points. We have not checked it. Part~(b) follows from part~(a) and
+Strassen's duality, as shown above. Part~(b) was known before for particular families of
+tensors, and agrees with all the values computed in this chapter.
+\end{statusbox}
+
+\begin{egs}
+\yes For $G$ the interval is the single point $\{2\}$. For $W$ it is
+  $[2^{h(1/3)},2]\approx[1.89,2]$.
+\yes For $M_{\langle2\rangle}$ it is $[4,2^\omega]$, which Strassen proved
+  long before (Theorem~\ref{thm:mminterval}). So $\omega=2$ if and
+  only if all spectral points agree on $M_{\langle2\rangle}$.
+\no Connected does not mean convex. The average of two spectral points is
+  monotone, additive and normalized, but in general not multiplicative.
+  For $S=e_1\ot\sum_{i=1}^4e_i\ot e_i$, $\varphi_1$ and $\varphi_2$ take
+  the values $1$ and $4$. Their average is $\frac52$ on $S$ but
+  $\frac{1+16}2$ on $S\ot S$, and $\frac{17}2\ne\frac{25}4$.
+\no The theorem does not tell us the interval. It says that there are no
+  gaps, not where the right end lies.
+\end{egs}
+
+\begin{example}[Using connectedness]\label{ex:nogaps}
+Suppose a complex tensor $T$ has $\rk T_{(1)}=2$ and satisfies
+\[
+  \langle5\rangle\ot T\ \lesssim\ T^{\ot2}\oplus\langle6\rangle.
+\]
+Applying a spectral point and writing $x=\varphi(T)$, we get
+$5x\le x^2+6$, that is, $(x-2)(x-3)\ge0$. So every value satisfies $x\le2$
+or $x\ge3$. Duality alone cannot exclude the values $x\ge3$. But by
+Theorem~\ref{thm:connected} the values form an interval, and that interval
+contains $\varphi_1(T)=2$. It cannot jump over the gap between $2$ and
+$3$, so $\widetilde\rk(T)=2$. In this way a relation between powers of $T$
+becomes an upper bound for its asymptotic rank.
+\end{example}
+
+The third development is the subject of \S\S5--7. It
+constructs new spectral points from Euclidean geometry, in which a
+tensor's legs are placed at points of the plane.
+
+\subsection*{Why duality holds}
+This subsection and the next follow Wigderson and Zuiddam. We
+begin with the idea of their proof of Theorem~\ref{thm:duality}
+(their \S\S3.1--3.4), which uses no theorem from outside. All tensors here are nonzero. We
+write $+$ for $\oplus$, $mS$ for $\langle m\rangle\ot S$, and $n$ for
+$\langle n\rangle$.
+
+Suppose $S\not\lesssim T$. We need a spectral point $\varphi$ with
+$\varphi(S)>\varphi(T)$.
+
+\emph{Step 1: cancellation.} Passing from $\le$ to $\lesssim$ gains three
+rules. If $A\ot C\lesssim B\ot C$, then $A\lesssim B$. If
+$A+C\lesssim B+C$, then $A\lesssim B$. And if $mA\lesssim mB+C$ for
+all $m\ge1$, then $A\lesssim B$. The first rule shows the mechanism:
+by induction $A^{\ot n}\ot C\lesssim B^{\ot n}\ot C$, and $C$ lies between
+$\langle1\rangle$ and some $\langle r\rangle$, a constant that
+disappears in the $n$-th root. The third rule gives room to move. Since
+$S\not\lesssim T$, there is an $m$ with $mS\not\lesssim mT+1$.
+
+\emph{Step 2: add the opposite relation.} Put $a=mS$ and $b=mT+1$, so
+$a\not\lesssim b$. Enlarge the preorder by declaring $b\preceq a$, together
+with everything this implies: $x\preceq y$ if $x\lesssim y$, or if
+$x+s\ot a\lesssim y+s\ot b$ for some $s$. The danger is that the
+integers collapse. But if $n+1\preceq n$, then
+$n+1+s\ot a\lesssim n+s\ot b$. Cancelling $n$ gives
+$1+s\ot a\lesssim s\ot b$, so $s\ot a\lesssim s\ot b$ and then
+$a\lesssim b$, a contradiction.
+
+\emph{Step 3: make the preorder total.} By Zorn's lemma there is a maximal
+preorder $\preceq$ that contains the one of Step~2, is compatible with
+$\oplus$ and $\ot$, and keeps the integers in their usual order. If two
+elements were not comparable, Step~2 could enlarge it. (Step~2 applies,
+because a maximal preorder also satisfies the rules of Step~1.) So it is
+total.
+
+\emph{Step 4: read off the spectral point.} For a tensor $A$ put
+\[
+  \rho(A)=\inf\Bigl\{\frac nm:\ mA\preceq n\Bigr\},\qquad
+  \kappa(A)=\sup\Bigl\{\frac nm:\ n\preceq mA\Bigr\}.
+\]
+Always $\kappa(A)\le\rho(A)$. If some $\frac nm$ lay strictly between
+them, then neither $mA\preceq n$ nor $n\preceq mA$ would hold, against
+totality. So $\kappa=\rho=:\varphi$. Upper bounds can be added and
+multiplied, so $\rho$ is subadditive and submultiplicative. Lower
+bounds likewise make $\kappa$ superadditive and supermultiplicative. Hence
+$\varphi$ is additive and multiplicative. It is monotone and normalized,
+so it is a spectral point. Finally $mT+1\preceq mS$ gives
+$m\varphi(T)+1\le m\varphi(S)$, that is, $\varphi(T)<\varphi(S)$.
+
+Step~3 explains why $\Delta(k)$ is so hard to describe. Zorn's lemma
+produces a spectral point without telling us anything about its values.
+The argument also used very little about tensors. We return to this
+in \S4, when we replace tensors by graphs.
+
+\subsection*{Additive exactly when multiplicative}
+Asymptotic rank is subadditive and submultiplicative. When is it additive,
+and when multiplicative? These look like two questions, but duality shows
+that they are one.
+
+\begin{theorem}[Wigderson--Zuiddam, Theorem~4.1; \provedhere{} from
+Theorem~\ref{thm:duality}]
+\label{thm:addmult}
+For nonzero tensors $S$, $T$ the following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+\item $\widetilde\rk(S\oplus T)=\widetilde\rk(S)+\widetilde\rk(T)$.
+\item $\widetilde\rk(S\ot T)=\widetilde\rk(S)\,\widetilde\rk(T)$.
+\item There is one spectral point $\varphi$ with
+  $\varphi(S)=\widetilde\rk(S)$ and $\varphi(T)=\widetilde\rk(T)$.
+\end{enumerate}
+The same holds with $\widetilde{\operatorname Q}$ in place of
+$\widetilde\rk$.
+\end{theorem}
+
+\begin{proof}
+By duality there is a $\varphi$ with $\varphi(S\oplus
+T)=\widetilde\rk(S\oplus T)$. If (a) holds, then
+$\varphi(S)+\varphi(T)=\widetilde\rk(S)+\widetilde\rk(T)$. Since
+$\varphi(S)\le\widetilde\rk(S)$ and $\varphi(T)\le\widetilde\rk(T)$, both
+are equalities, which is (c). Starting from $S\ot T$ and (b), the same
+argument with products of positive numbers gives (c). Conversely, let
+$\varphi$ be as in (c). Then
+$\widetilde\rk(S)+\widetilde\rk(T)=\varphi(S\oplus
+T)\le\widetilde\rk(S\oplus T)$. Every spectral point $\psi$ satisfies
+$\psi(S\oplus T)=\psi(S)+\psi(T)\le\widetilde\rk(S)+\widetilde\rk(T)$, so
+by duality the reverse inequality holds too. This is (a), and (b) follows
+in the same way. For $\widetilde{\operatorname Q}$ reverse all
+inequalities.
+\end{proof}
+
+The proof works for any finite number of tensors, and for any polynomial
+expression in them that involves all of them. With a single tensor, (c) is
+automatic, because the maximum in the duality theorem is attained:
+
+\begin{corollary}\label{cor:onetensor}
+Let $p$ be a polynomial with nonnegative integer coefficients, not zero, and let
+$p(T)$ be formed with $\oplus$, $\ot$ and $\langle c\rangle$. Then
+$\widetilde\rk(p(T))=p(\widetilde\rk(T))$ and
+$\widetilde{\operatorname Q}(p(T))=p(\widetilde{\operatorname Q}(T))$.
+\end{corollary}
+
+\begin{proof}
+For every spectral point, $\varphi(p(T))=p(\varphi(T))$. Since $p$ is
+nondecreasing on $[0,\infty)$, the maximum of $p(\varphi(T))$ over
+$\varphi$ is $p$ of the maximum of $\varphi(T)$, and likewise for the
+minimum.
+\end{proof}
+
+\begin{egs}
+\yes $\widetilde\rk(W\oplus W\oplus G)=2+2+2=6$. The first flattening
+  rank attains the asymptotic rank of $W$ and of $G$ at once.
+\no Let $A$, $B$, $C$ be the matrix multiplication tensors for the formats
+  $2\times1$ by $1\times1$, $1\times2$ by $2\times1$, and $1\times1$ by
+  $1\times2$. Each has asymptotic rank $2$, and $A\ot B\ot C\cong
+  M_{\langle2\rangle}$ has asymptotic rank at most $7<8$. So asymptotic
+  rank is not multiplicative on $A,B,C$. By the theorem it is not
+  additive either: $\widetilde\rk(A\oplus B\oplus C)<6$. Strassen's
+  algorithm for a product thus saves something on a \emph{sum}.
+\no The theorem is about asymptotic rank. Rank itself can be
+  additive on a pair without being multiplicative: $\rk(W\oplus W)=6$ by the theorem of Ja'Ja' and Takche, but
+  $\rk(W\ot W)=7<9$.
+\end{egs}
+
+\begin{exercises}
+\item Prove that the flattening ranks $\varphi_1,\varphi_2,\varphi_3$ are
+  spectral points. (\emph{Hint:} for multiplicativity, the rank of a
+  Kronecker product of matrices is the product of the ranks.)
+\item Show that tensor rank itself is \emph{not} a spectral point, by
+  finding $S$, $T$ with $\rk(S\ot T)<\rk S\cdot\rk T$. (\emph{Hint:} use
+  $\widetilde\rk(W)<\rk W$.) In fact the smallest example is already
+  non-multiplicative: the $4\times4\times4$ tensor $W\ot W$ has rank
+  $7<9$ (Chitambar, Duan and Shi; Yu, Chitambar, Guo and Duan). If instead
+  $W\ot W$ is regarded as a tensor with six factors, its rank is $8$
+  (Christandl, Jensen and Zuiddam for the upper bound; Chen and Friedland
+  for the lower bound). So tensor rank is not multiplicative even under
+  this coarser product.
+\item \textbf{(C)} Use alternating least squares (Chapter~7) over $\R$ to
+  find a decomposition of $W\ot W$ with $7$ terms and bounded factors.
+  What happens with $6$ terms? Explain the behaviour using
+  $\brk(W\ot W)\le4$. (A numerical decomposition is evidence, not a
+  proof. See \texttt{code/check\_ch8.py}.)
+\item Prove the claim of Example~\ref{ex:Wsupport}: the maximum of
+  $\frac13(h(p_1)+h(p_2)+h(p_3))$ on the simplex is $h(1/3)$.
+  (\emph{Hint:} the binary entropy $h$ is concave, and $p_1+p_2+p_3=1$
+  on the simplex. Use Jensen's inequality.)
+\item Compute $\zeta^\theta(\langle r\rangle)$ in the standard basis for
+  every $\theta$, and check normalization.
+\item Using only gauge points, show that $\widetilde{\operatorname
+  Q}(M_{\langle n\rangle})\le n^2$. (Strassen showed equality.)
+  (\emph{Hint:} every spectral point bounds $\widetilde{\operatorname
+  Q}$ from above. Compute the flattening ranks of $M_{\langle
+  n\rangle}$.)
+\item Generalize Example~\ref{ex:nogaps}. Let $p$, $q$ be polynomials with
+  nonnegative integer coefficients, and for a complex tensor $T$ let
+  $p(T)$ be the tensor obtained by using $\oplus$, $\ot$ and
+  $\langle c\rangle$ for sums, products and coefficients. Show that if
+  $p(T)\lesssim q(T)$, and $p(x)>q(x)$ for a single real number
+  $x>\rk T_{(1)}$, then $\widetilde\rk(T)<x$.
+\item Prove the additive cancellation rule of Step~1 in the proof of
+  duality from the third rule: if $A+C\lesssim B+C$, show by induction that
+  $mA+C\lesssim mB+C$ for all $m\ge1$, and conclude.
+\item Show without using convexity that $\Pi(W)$ contains $(m,m,m)$ for every
+  $m\in[0,\frac13]$. (\emph{Hint:} in the proof of
+  Proposition~\ref{prop:polytopes} take $|y_1|^2=|y_2|^2=|y_3|^2=t$ and show
+  that $\det\rho_\ell=2t^2$.)
+\item Compute $F^\theta(W)$ for $\theta=(\frac12,\frac12,0)$ and for
+  $\theta=(1,0,0)$. At which points of $\Pi(W)$ is the maximum attained?
+\item \textbf{(C)} Run \texttt{code/moment.py}. Then plot $\mu(S)$ for random $S$
+  in the orbits of $G$ and $W$, and compare with the picture.
+\end{exercises}
+
+\section{The Spectrum at Work}
+
+The spectrum is a tool. In this section we use it four times: to find fast
+algorithms for matrix multiplication, to see the limits of the known methods, to
+study the Shannon capacity of graphs, and to bound cap sets by slice rank. Much of the section follows Wigderson and Zuiddam.
+
+\subsection*{Matrix multiplication: the tau theorem}
+Recall that $\widetilde\rk(M_{\langle n\rangle})=n^\omega$. An algorithm for
+a single $M_{\langle n\rangle}$ with $r$ multiplications gives
+$n^\omega\le r$. In 1981 Schönhage found that algorithms for
+\emph{several independent} products can be used in the same way. Duality
+turns his intricate proof into a short one.
+
+\begin{lemma}\label{lem:powers}
+For every spectral point $\varphi$ and every $n\ge1$,
+$\varphi(M_{\langle n\rangle})=\varphi(M_{\langle2\rangle})^{\log_2n}$.
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$ choose $a$ with $2^a\le n^j<2^{a+1}$. If $m\le n$ then
+$M_{\langle m\rangle}\le M_{\langle n\rangle}$ (fill up with zeros), so
+$M_{\langle2\rangle}^{\ot a}\le M_{\langle n\rangle}^{\ot j}\le
+M_{\langle2\rangle}^{\ot(a+1)}$. Apply $\varphi$ and take $j$-th roots:
+$\varphi(M_{\langle2\rangle})^{a/j}\le\varphi(M_{\langle
+n\rangle})\le\varphi(M_{\langle2\rangle})^{(a+1)/j}$. As $j\to\infty$,
+$a/j\to\log_2n$.
+\end{proof}
+
+\begin{theorem}[Schönhage 1981, Strassen 1988; \classical, \provedhere{}
+from Theorem~\ref{thm:duality}]\label{thm:tau}\index{tau theorem}\label{gl:tau-theorem}
+For all $n_1,\dots,n_s\ge1$,
+\[
+  \widetilde\rk\bigl(M_{\langle n_1\rangle}\oplus\dots\oplus
+  M_{\langle n_s\rangle}\bigr)=n_1^\omega+\dots+n_s^\omega .
+\]
+In particular, if
+$\rk(M_{\langle n_1\rangle}\oplus\dots\oplus M_{\langle n_s\rangle})\le
+r$, then $n_1^\omega+\dots+n_s^\omega\le r$.
+\end{theorem}
+
+\begin{proof}
+Write $x=\varphi(M_{\langle2\rangle})$. By Lemma~\ref{lem:powers},
+$\varphi$ takes the value $\sum_ix^{\log_2n_i}$ on the direct sum. This is
+nondecreasing in $x$. By duality its maximum over all $\varphi$ is reached at
+$x=\widetilde\rk(M_{\langle2\rangle})=2^\omega$, where it equals
+$\sum_in_i^\omega$. The second statement follows from
+$\widetilde\rk\le\rk$.
+\end{proof}
+
+The inequality is Schönhage's tau theorem. The equality is due to
+Strassen, and shows that the method loses nothing. Schönhage's
+full version allows border rank and rectangular matrices: if
+$\brk(\bigoplus_iM_{\langle a_i,b_i,c_i\rangle})\le r$, then
+$\sum_i(a_ib_ic_i)^{\omega/3}\le r$. With it he proved $\omega<2.55$,
+using just two rectangular products.
+
+\subsection*{The laser method}
+How does one find good relations for matrix multiplication? The
+strongest established method is Strassen's \emph{laser method}\index{laser method}\label{gl:laser-method} of 1986 (journal version 1987). We explain it on the
+tensor that Coppersmith and Winograd used in 1987. For $q\ge1$ let
+\[
+  T_q=\sum_{i=1}^q\bigl(e_0\ot e_i\ot e_i+e_i\ot e_0\ot e_i+e_i\ot
+  e_i\ot e_0\bigr)\in k^{(q+1)\times(q+1)\times(q+1)}.
+\]
+The plan has three steps. The tensor $T_q$ is cheap. A high power of it
+contains many \emph{independent} matrix multiplications. The tau theorem
+converts them into a bound for $\omega$. Throughout, $k$ is infinite.
+
+\emph{Step 1: $T_q$ is cheap.} Expanding the cubes shows that
+\[
+  \sum_{i=1}^q\frac{(e_0+\varepsilon e_i)^{\ot3}}{\varepsilon^2}
+  -\frac{\bigl(e_0+\varepsilon^2\sum_ie_i\bigr)^{\ot3}}{\varepsilon^3}
+  +\Bigl(\frac1{\varepsilon^3}-\frac q{\varepsilon^2}\Bigr)e_0^{\ot3}
+  =T_q+O(\varepsilon).
+\]
+So $\brk T_q\le q+2$, although $T_q$ has $3q$ terms. It follows that $\widetilde\rk(T_q)\le q+2$, because
+$\widetilde\rk(T)\le\brk T$ for every tensor $T$ over an infinite field. To see this, let $r=\brk T$ and write
+$\varepsilon^hT+O(\varepsilon^{h+1})$ as a sum of $r$ rank-one terms with polynomial entries. Its $n$-th power
+$P(\varepsilon)=\varepsilon^{hn}T^{\ot n}+O(\varepsilon^{hn+1})$ is a sum of $r^n$ such terms, and its degree in $\varepsilon$ is at most $en$, where $e$
+does not depend on $n$. By interpolation, the coefficient $T^{\ot n}$ of $\varepsilon^{hn}$ is a linear combination of the values of $P$ at $en+1$
+different elements of $k$. Each value has rank at most $r^n$, so $\rk T^{\ot n}\le(en+1)r^n$. Take $n$-th roots and let $n\to\infty$.
+
+\emph{Step 2: look at $T_q$ from a distance.} Split each factor
+$k^{q+1}$ into two blocks, block $1$ spanned by $e_0$ and block $0$
+spanned by $e_1,\dots,e_q$. Then $T_q$ has three nonzero blocks, at the
+positions $(1,0,0)$, $(0,1,0)$, $(0,0,1)$. From a distance it looks like
+the tensor $W$. Inside, each block is a small matrix multiplication. For
+example, $e_0\ot\sum_ie_i\ot e_i$ is the product of a $1\times1$ matrix and
+a $1\times q$ matrix. The Kronecker product of the three blocks, in any order, is
+$M_{\langle q\rangle}$.
+
+Now take the power $T_q^{\ot3N}$. Its blocks in the first factor are
+labelled by words in $\{0,1\}^{3N}$, that is, by subsets
+$A\subseteq\{1,\dots,3N\}$, the positions of the $1$s. The same holds for
+subsets $B$ and $C$ in the other factors. The block $(A,B,C)$ is nonzero exactly when
+$A,B,C$ form a partition of $\{1,\dots,3N\}$. Keep only sets with $N$ elements. Then every nonzero block is
+a product of $N$ blocks of each kind, so it is $M_{\langle q^N\rangle}$.
+
+These blocks are not independent, because the same $A$ occurs with many
+$B$. The problem is purely combinatorial: discard some sets, so that each
+remaining set lies in exactly one remaining partition.
+
+\begin{lemma}[Coppersmith--Winograd 1987; \classical, \provedhere{}
+from the theorem of Salem and Spencer]\label{lem:diagonal}
+One can choose $K=2^{3N\,h(1/3)-o(N)}$ partitions
+$(A_j,B_j,C_j)$ of $\{1,\dots,3N\}$ into $N$-sets such that
+$(A_i,B_j,C_l)$ is a partition only for $i=j=l$.
+\end{lemma}
+
+\begin{proof}
+\emph{(This is one of the three proofs that the Preface singles out for an independent check.)} We use a theorem of Salem and Spencer (1942) \classical: for each $M$ there is a
+set $S\subseteq\{0,\dots,\lfloor(M-1)/2\rfloor\}$ with $M^{1-o(1)}$ elements that
+contains no three different numbers $x,y,z$ with $x+y=2z$
+(Exercise~2). Because the numbers are less than $M/2$, there are no such
+solutions modulo $M$ either.
+
+Let $D=\binom{2N}N$, the number of partitions that contain a given $A$,
+and $L=\binom{3N}N D$, the number of all partitions. Choose a prime $M$ between
+$6D$ and $12D$, and independent random $w_0,w_1,\dots,w_{3N}$ in $\Z/M$. For
+sets $A,B,C$ define the hash values
+\[
+  x_A=\sum_{i\in A}w_i,\quad y_B=w_0+\sum_{i\in B}w_i,\quad
+  z_C=\tfrac12\Bigl(w_0+\sum_{i\notin C}w_i\Bigr)\in\Z/M .
+\]
+For a partition, $x_A+y_B=2z_C$. Discard every set whose hash value is
+not in $S$. If a partition survives, then $x_A=y_B=z_C$, by the choice of
+$S$. As $x_A$ and $y_B$ are independent and uniform, a partition survives with
+probability $|S|/M^2$.
+
+Two different partitions that share a set both survive with probability
+only $|S|/M^3$. For if they share $A$, then $x_A,y_B,y_{B'}$ must be the same element
+of $S$, and these three are independent, because the corresponding linear
+forms in $w_0,\dots,w_{3N}$ are linearly independent. If they share $B$, use $x_A,x_{A'},y_B$ in the same way: only $y_B$
+contains $w_0$, and $A\ne A'$ have the same size. If they share $C$, use $x_A,x_{A'},z_C$, where only $z_C$ contains $w_0$; then
+$y_B$ and $y_{B'}$ are determined.
+There are at most $\frac32LD$ such pairs. Call a surviving partition
+\emph{isolated} if it shares no set with another surviving one. Each pair
+spoils at most two partitions, so the expected number of isolated ones is at least
+\[
+  \frac{L|S|}{M^2}-2\cdot\frac{3LD}2\cdot\frac{|S|}{M^3}
+  =\frac{L|S|}{M^2}\Bigl(1-\frac{3D}M\Bigr)\ge\frac{L|S|}{2M^2}
+  \ge\binom{3N}N\frac{|S|}{24M}.
+\]
+Some choice of the $w_i$ reaches this number. Keep only the sets that occur in isolated
+partitions. A partition formed by kept sets survives and shares a set with an
+isolated one, so it is that one. Finally $|S|/M=M^{-o(1)}=2^{-o(N)}$ and
+$\binom{3N}N=2^{3N\,h(1/3)-o(N)}$.
+\end{proof}
+
+The lemma has a consequence for $W$ itself, for which all blocks are
+$1\times1\times1$. The kept part of $W^{\ot3N}$ is the diagonal
+$\langle K\rangle$. This is the lower bound that was still missing in
+Example~\ref{ex:Wsupport}:
+
+\begin{corollary}[Strassen 1991; \classical]\label{cor:Wsubrank}
+$\widetilde{\operatorname Q}(W)=2^{h(1/3)}$.
+\end{corollary}
+
+The upper bound in Example~\ref{ex:Wsupport} used that $\zeta^\theta$ is a spectral
+point, which we did not prove. The lower bound is proved here.
+
+\emph{Step 3: apply the tau theorem.} For $T_q$ the kept part is a direct
+sum of $K$ copies of $M_{\langle q^N\rangle}$. Restricting to it and using
+Theorem~\ref{thm:tau},
+\[
+  K\,q^{N\omega}\le\widetilde\rk\bigl(T_q^{\ot3N}\bigr)
+  =\widetilde\rk(T_q)^{3N}.
+\]
+Take $N$-th roots and let $N\to\infty$. Since $2^{3h(1/3)}=\frac{27}4$,
+this proves:
+
+\begin{theorem}[Coppersmith--Winograd 1987; \classical, \provedhere{}
+from Theorem~\ref{thm:tau} and Lemma~\ref{lem:diagonal}]\label{thm:laser}
+For every $q\ge2$,
+\[
+  \tfrac{27}4\,q^\omega\le\widetilde\rk(T_q)^3,\qquad\text{so}\qquad
+  \omega\le\log_q\frac{4(q+2)^3}{27}.
+\]
+For $q=8$ this gives $\omega\le\log_8\frac{4000}{27}<2.404$.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$q$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$\\
+\midrule
+bound for $\omega$ & $3.246$ & $2.657$ & $2.500$ & $2.441$ & $2.416$ &
+ $2.407$ & $2.404$ & $2.405$ & $2.409$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(The bounds are rounded up.) The bound is smallest at $q=8$. For larger $q$ it rises
+again and tends to $3$, because $\log_q\frac4{27}$ tends to $0$ and $3\log_q(q+2)$ tends to $3$. Compare this with $\log_27\approx2.807$. No clever identity for small
+matrices was needed, only a cheap tensor and a counting argument. Coppersmith and
+Winograd then added three terms to $T_q$, which do not increase
+the border rank, and analysed the square of the new tensor. This gave
+$\omega<2.376$. The records of Chapter~2 come from higher powers and a
+finer analysis.
+
+\begin{remark}[A $3\times3\times3$ tensor that could decide everything]
+We used only $\widetilde\rk(T_q)\le q+2$. The flattenings give
+$\widetilde\rk(T_q)\ge q+1$. Suppose that $\widetilde\rk(T_2)=3$. Then
+Theorem~\ref{thm:laser} with $q=2$ gives $\frac{27}4\cdot2^\omega\le27$,
+that is, $\omega=2$. So the asymptotic rank of one explicit
+$3\times3\times3$ tensor with six nonzero entries could settle the exponent of
+matrix multiplication. Equivalently, if $\omega>2$, then
+$\widetilde\rk(T_2)>3$.
+\end{remark}
+
+\begin{remark}[Strassen's asymptotic rank conjecture]\index{asymptotic rank conjecture}\label{gl:asymptotic-rank-conjecture}
+The question about $T_2$ is a case of a general conjecture. Call $T\in\C^{n\times n\times n}$
+\emph{concise} if its three flattenings have rank $n$, the largest value possible. Then $\widetilde\rk(T)\ge n$. Call $T$
+\emph{tight}\index{tight tensor}\label{gl:tight-tensor} if in some bases one can give the basis vectors of each factor
+distinct integer labels such that the three labels add up to $0$ at every nonzero
+entry. Strassen (1994) conjectured, in a more general form, that $\widetilde\rk(T)=n$ for every concise tight tensor (Conner, Gesmundo, Landsberg,
+Ventura and Wang 2021, Conjecture~1.4).
+\begin{itemize}
+\item $W$ is tight: in each factor give $e_1$ the label $1$ and $e_2$ the label $-2$. Here the conjecture holds,
+  since $\widetilde\rk(W)=2$.
+\item $M_{\langle n\rangle}$ is tight: for $N>n$, give $x_{ij}$, $y_{jl}$, $z_{li}$ the labels $i-Nj$, $Nj-N^2l$, $N^2l-i$. The
+  conjecture says $\widetilde\rk(M_{\langle n\rangle})=n^2$, that is, $\omega=2$.
+\item $T_2$ is tight, but not in the standard basis. Put $f_\pm=e_1\pm ie_2$. Then
+  $e_1\ot e_1+e_2\ot e_2=\frac12(f_+\ot f_-+f_-\ot f_+)$, so in the basis $e_0,f_+,f_-$ the nonzero entries of $T_2$ are at the six
+  arrangements of the three basis vectors. The labels $0,1,-1$ work.
+\end{itemize}
+The value $\omega=9/4$ claimed in the 2026 preprints \claim{} would refute the conjecture, because then
+$\widetilde\rk(M_{\langle n\rangle})=n^{9/4}>n^2$. A preprint of Nie (2026) \claim, which builds on them, goes further: the
+largest asymptotic rank of a concise tight $n\times n\times n$ tensor grows like $n^{2/\sqrt3}$, up to a factor $n^{o(1)}$, with $2/\sqrt3\approx1.155$. We have not
+checked either claim.
+\end{remark}
+
+\subsection*{Matrix multiplication: the spectrum is an interval}
+For $M_{\langle2\rangle}$ part (b) of Theorem~\ref{thm:connected} is not
+a new claim. Strassen proved it in 1988, and also showed
+$\widetilde{\operatorname Q}(M_{\langle2\rangle})=4$.
+
+\begin{theorem}[Strassen 1987, 1988; \classical]\label{thm:mminterval}
+$\{\varphi(M_{\langle2\rangle}):\varphi\in\Delta(k)\}=[4,2^\omega]$.
+\end{theorem}
+
+Wigderson and Zuiddam extend this \recent{} to all \emph{tensor networks}\index{tensor network}\label{gl:tensor-network}
+(Theorem~12.22). Such a tensor is given by a graph with one factor at
+each vertex and one index of dimension $2$ along each edge, and
+$M_{\langle2\rangle}$ is the triangle. In the language of \S5 these are products
+of wires. We do not give the proof. Its heart is a compression theorem: an
+algorithm for $n\times n$ matrix multiplication that is correct only for
+$A$ in a sufficiently large subspace can be turned into a correct one, of
+the same cost, for $\frac n2\times\frac n2$ matrices.
+
+What is the theorem good for? The tau theorem uses relations whose right
+side is a number. Now there may be matrix multiplications on both sides.
+
+\begin{example}[A relation with two sides]\label{ex:twosided}
+Suppose someone proved
+\[
+  \langle11\rangle\ot M_{\langle2\rangle}\ \lesssim\
+  M_{\langle4\rangle}\oplus\langle30\rangle .
+\]
+(This is invented for illustration. No such relation is known.) With
+$x=\varphi(M_{\langle2\rangle})$ it says $11x\le x^2+30$, that is,
+$(x-5)(x-6)\ge0$.
+\begin{center}
+\begin{tikzpicture}[xscale=1.9,yscale=0.8]
+  \draw[->] (3.6,0)--(7.4,0) node[right] {$x$};
+  \draw[line width=3pt,gray!60] (4,0)--(5,0);
+  \draw[line width=3pt,gray!25] (6,0)--(7.2,0);
+  \draw[thick,domain=3.85:7.1,samples=60] plot (\x,{(\x-5)*(\x-6)});
+  \foreach \x in {4,5,6} \draw (\x,0.1)--(\x,-0.1);
+  \node[below] at (4,-0.1) {$4$};
+  \node[below] at (4.93,-0.1) {$5$};
+  \node[below] at (6.07,-0.1) {$6$};
+  \node[above,font=\scriptsize] at (4.45,0.05) {allowed};
+  \node[above,font=\scriptsize] at (6.75,0.02) {excluded};
+  \node[font=\scriptsize] at (5.5,-1.15) {forbidden by the relation};
+\end{tikzpicture}
+\end{center}
+Every value lies in $[4,5]$ or in $[6,\infty)$. Duality alone gives no
+upper bound for $\omega$, because the second region is unbounded. But the
+values form an interval that contains $4$, so they cannot jump to the
+second region. Hence $2^\omega\le5$ and $\omega\le\log_25\approx2.32$. In
+this example a separate proof of $\omega<\log_26\approx2.58$ would serve
+as well. The point of connectedness is that none is needed.
+\end{example}
+
+The same theorem closes a door. If one could show that the values of the
+spectral points at $M_{\langle2\rangle}$ have a gap, then $\omega>2$
+would follow. There is no gap to be found.
+
+\subsection*{Barriers: what a method cannot prove}
+The fastest known algorithms take a detour. They embed matrix
+multiplication into powers of an auxiliary tensor $T$ of small asymptotic
+rank. Suppose that, for some $a,b>0$,
+\begin{equation}\label{eq:detour}
+  M_{\langle2\rangle}^{\ot n}\le T^{\ot(an+o(n))},\qquad
+  T^{\ot n}\le\langle2\rangle^{\ot(bn+o(n))}.
+\end{equation}
+Then $2^\omega\le2^{ab}$, that is, $\omega\le ab$. Let $\omega_T$ be the
+infimum of all bounds $ab$ obtained in this way.
+
+\begin{theorem}[Christandl, Vrana, Zuiddam 2021; \recent, \provedhere{}
+from Theorem~\ref{thm:duality}]\label{thm:barrier}
+If \eqref{eq:detour} holds for some $a$ and $b$, then
+$\widetilde{\operatorname Q}(T)>1$ and
+\[
+  \omega_T\ \ge\ 2\,\frac{\log_2\widetilde\rk(T)}
+  {\log_2\widetilde{\operatorname Q}(T)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ and $\psi$ be spectral points with
+$\varphi(T)=\widetilde{\operatorname Q}(T)$ and
+$\psi(T)=\widetilde\rk(T)$. Apply $\varphi$ to the first relation in
+\eqref{eq:detour} and take $n$-th roots. Since
+$\varphi(M_{\langle2\rangle})\ge\widetilde{\operatorname
+Q}(M_{\langle2\rangle})=4$, this gives
+$4\le\widetilde{\operatorname Q}(T)^a$. So
+$\widetilde{\operatorname Q}(T)>1$ and
+$a\ge2/\log_2\widetilde{\operatorname Q}(T)$. Apply $\psi$ to the second
+relation to get $\widetilde\rk(T)\le2^b$, that is,
+$b\ge\log_2\widetilde\rk(T)$. Multiply the two bounds.
+\end{proof}
+
+So to prove $\omega=2$ through a fixed tensor $T$ one needs
+$\widetilde{\operatorname Q}(T)=\widetilde\rk(T)$. It is surprising that
+the subrank, a measure of value, limits what can be proved about cost.
+
+\begin{egs}
+\yes For $T=W$ we have $\log_2\widetilde\rk(W)=1$ and
+  $\log_2\widetilde{\operatorname Q}(W)=h(1/3)\approx0.918$. So
+  $\omega_W\ge2/h(1/3)\approx2.178$: no detour through $W$ can prove
+  $\omega<2.17$.
+\yes For the Coppersmith--Winograd tensors, on which the record algorithms
+  are built, the same method gives $\omega_T\ge2.16$ (Christandl, Vrana
+  and Zuiddam \recent).
+\yes Take $T=T_8$ over $\C$, the best case of Theorem~\ref{thm:laser}. The
+  support functional with $\theta=(\frac13,\frac13,\frac13)$ gives
+  $\widetilde{\operatorname Q}(T_8)^3\le\frac{27}4\cdot8^2=432$, and
+  $\widetilde\rk(T_8)\ge9$. So $\omega_{T_8}\ge6\log_{432}9\approx2.172$.
+  Even complete knowledge of $T_8$ cannot bring us to $\omega=2$ this
+  way.
+\no There is no barrier for $T=G$, where the bound is only
+  $\omega_G\ge2$. But a detour through $G=\langle2\rangle$ is no
+  detour: \eqref{eq:detour} is then a direct bound on
+  $\widetilde\rk(M_{\langle2\rangle})$.
+\no The theorem is not a lower bound for $\omega$. It limits one method,
+  for one $T$. Another tensor, or a sequence of tensors whose
+  quotients tend to $1$, is not excluded.
+\end{egs}
+
+\subsection*{The same theory for graphs}
+The proof of duality used only a semiring with a preorder in which the
+positive integers keep their order and every element lies between $1$ and
+some integer. (For the subrank one also needs the condition
+\emph{gapped}.) Wigderson and Zuiddam develop the theory in this
+generality. The most beautiful example besides tensors is older than all
+of them.
+
+Let $G$ be a finite graph, whose vertices are the letters of an alphabet. Join
+two letters if a noisy channel may confuse them. A set of letters is safe
+if no two are joined, so the largest safe set has $\alpha(G)$
+elements, the \emph{independence number}\index{independence number}\label{gl:independence-number}. For words of length $n$, two
+different words can be confused if in every position the letters are
+equal or joined. This is adjacency in the \emph{strong product}\index{strong product of graphs}\label{gl:strong-product-of-graphs} $G^{\boxtimes n}$.
+In 1956 Shannon asked for the growth rate
+$\Theta(G)=\lim_n\alpha(G^{\boxtimes n})^{1/n}$, now called the
+\emph{Shannon capacity}\index{Shannon capacity}\label{gl:shannon-capacity}. It is an asymptotic subrank. The dictionary is
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & tensors & graphs\\
+\midrule
+sum, product & $\oplus$, $\ot$ & disjoint union $\sqcup$, strong product
+  $\boxtimes$\\
+integer $n$ & $\langle n\rangle$ & $n$ vertices without edges\\
+$S\le T$ & restriction & a map $V(S)\to V(T)$ that sends distinct\\
+ & & non-adjacent vertices to distinct non-adjacent ones\\
+rank & tensor rank & clique cover number\\
+subrank & subrank & independence number $\alpha$\\
+asymptotic rank & $\widetilde\rk$ & fractional clique cover number\\
+asymptotic subrank & $\widetilde{\operatorname Q}$ & Shannon capacity
+  $\Theta$\\
+spectral points & flattening ranks, & Lov\'asz $\vartheta$, fractional clique\\
+ & quantum functionals & cover number, others\\
+\bottomrule
+\end{tabular}
+\end{center}
+The clique cover number is the least number of cliques that partition the
+vertices. In both columns the full spectrum is unknown. For
+matrices, with rank as the only invariant, it is a single point, and
+rank equals subrank.
+
+\begin{example}[The pentagon]\label{ex:pentagon}
+For the $5$-cycle $C_5$ we have $\alpha(C_5)=2$. In
+$C_5\boxtimes C_5$ the five vertices $(i,2i)$, $i\in\Z/5$, are pairwise
+non-adjacent: if $i-j=\pm1$, then $2i-2j=\pm2$. So
+$\Theta(C_5)\ge\sqrt5>2$, and two uses of the channel are better than
+twice one use. That this is optimal took until 1979, when Lov\'asz
+\classical{} found the spectral point $\vartheta$ and computed
+$\vartheta(C_5)=\sqrt5$. As in \eqref{eq:spectralsandwich},
+$\Theta(C_5)\le\vartheta(C_5)$. So $\Theta(C_5)=\sqrt5$. One spectral
+point settled a question that had been open for more than twenty years.
+For the $7$-cycle we know $\alpha(C_7^{\boxtimes2})=10$, so
+$\sqrt{10}\approx3.162\le\Theta(C_7)\le\vartheta(C_7)\approx3.318$. Larger
+powers improve the lower bound, but the exact value is still open.
+(\texttt{code/graphs.py} checks the independence numbers.)
+\end{example}
+
+Theorem~\ref{thm:addmult} holds for graphs with the same proof. Shannon
+had conjectured that $\Theta$ is multiplicative, and also that it is
+additive. Haemers (1979) refuted the first statement and Alon (1998) the second
+\classical. We now see that the two conjectures are equivalent,
+even for each single pair of graphs.
+
+\begin{example}[A capacity that no power attains]\label{ex:notattained}
+Let $K_1$ be a single vertex. Since $C_5\boxtimes K_1=C_5$, the capacity
+is multiplicative on the pair $C_5,K_1$, so it is additive:
+$\Theta(C_5\sqcup K_1)=\sqrt5+1$. But $(\sqrt5+1)^n=a+b\sqrt5$ with
+positive integers $a,b$ is never an integer. Hence no power satisfies
+$\alpha(G^{\boxtimes n})^{1/n}=\Theta(G)$ for $G=C_5\sqcup K_1$ (Alon and
+Lubetzky, 2006 \classical). The limit in the definition is really needed.
+\end{example}
+
+\subsection*{Slice rank and the cap set problem}
+Upper bounds for the subrank have a famous application, and here we can
+prove everything. In the card game \emph{SET} each card has four features
+with three values each, so a card is a vector in $\F_3^4$. Three
+different cards form a ``set'' if in each feature they are all equal or
+all different. This means exactly that $x+y+z=0$. How many cards can lie
+on the table without a set?
+
+\begin{definition}
+A \emph{cap set}\index{cap set}\label{gl:cap-set} is a subset $A\subseteq\F_3^n$ that contains no three
+different elements $x,y,z$ with $x+y+z=0$.
+\end{definition}
+
+If $x+y+z=0$ and two of the three are equal, then all three are equal,
+because $2x+z=0$ means $z=x$. The largest cap sets for $n=1,2,3,4$ have
+$2,4,9,20$ elements. For decades it was open whether the largest size
+grows like $3^{n-o(n)}$ or is smaller by an exponential factor. The answer
+came in 2016 from a new idea of Croot, Lev and Pach. Ellenberg and Gijswijt applied it
+to cap sets, and Tao put the proof in the language of tensors.
+
+\begin{definition}
+A nonzero tensor in $k^{a\times b\times c}$ is a \emph{slice tensor} if it is the
+product of a vector in one of the three factors and a matrix in the other
+two. The \emph{slice rank}\index{slice rank}\label{gl:slice-rank} $\operatorname{SR}(T)$ is the least number of
+slice tensors with sum $T$.
+\end{definition}
+
+A tensor of rank one is a slice tensor, so $\operatorname{SR}(T)\le\rk T$.
+Cutting $T$ into its slices shows $\operatorname{SR}(T)\le\min(a,b,c)$.
+Restriction maps a slice tensor to a slice tensor or to $0$, so slice rank
+is monotone.
+
+\begin{egs}
+\yes $e_1\ot\sum_{i=1}^ne_i\ot e_i$ has rank $n$ but slice rank $1$.
+\yes $\operatorname{SR}(W)=2$. Slice rank $1$ would force one of the
+  flattenings to have rank $1$, but all three have rank $2$.
+\no Slice rank is not a rank of matrices in disguise. For matrices the
+  analogous notion, a vector times a vector, is the ordinary rank. For
+  tensors slice rank never exceeds the smallest dimension, while the
+  rank of a general $n\times n\times n$ tensor has order $n^2$.
+\end{egs}
+
+\begin{proposition}[Tao 2016; \provedhere]\label{prop:slicediag}
+$\operatorname{SR}(\langle r\rangle)=r$ over every field. Consequently
+$\operatorname Q(T)\le\operatorname{SR}(T)$ for every tensor $T$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\langle r\rangle$ is a sum of $a_1+a_2+a_3$ slice tensors, where
+$a_i$ of them have their vector in the $i$-th factor. Let
+$u_1,\dots,u_{a_1}\in k^r$ be the vectors in the first factor, and
+let $H\subseteq k^r$ be the space of all $h$ with $\sum_xh(x)u_i(x)=0$ for all
+$i$. Then $d:=\dim H\ge r-a_1$.
+
+\emph{Some $h\in H$ has at least $d$ nonzero coordinates.} Choose $h\in H$
+with as many nonzero coordinates as possible, in the positions $\Sigma$.
+If $|\Sigma|<d$, then the $|\Sigma|$ conditions $h'(x)=0$ for $x\in\Sigma$
+leave a nonzero $h'\in H$. But $h+h'$ has more nonzero coordinates than
+$h$, a contradiction.
+
+Now contract the first factor with this $h$. The tensor $\langle
+r\rangle$ becomes the diagonal matrix with entries $h(x)$, of rank at
+least $d\ge r-a_1$. The slice tensors of the first kind vanish. Each of
+the others becomes a vector times a vector, a matrix of rank at most $1$.
+So $r-a_1\le a_2+a_3$, and the number of slice tensors is at least $r$.
+The second statement follows by monotonicity: if $\langle r\rangle\le T$,
+then $r\le\operatorname{SR}(T)$.
+\end{proof}
+
+\begin{theorem}[Ellenberg--Gijswijt 2017; \classical, \provedhere]
+\label{thm:capset}
+Every cap set $A\subseteq\F_3^n$ satisfies $|A|\le c^n$, where
+\[
+  c=\min_{0<t\le1}\frac{1+t+t^2}{t^{2/3}}\approx2.7551 .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a diagonal tensor.} Let $F$ be the tensor over $\F_3$ with
+three factors of dimension $3^n$, indexed by $\F_3^n$, and entries
+$F(x,y,z)=1$ if $x+y+z=0$ and $0$ otherwise. Keep only the indices in $A$.
+Because $A$ is a cap set, the entry at $(x,y,z)\in A^3$ is $1$ exactly
+when $x=y=z$. So $\langle|A|\rangle\le F$, and by
+Proposition~\ref{prop:slicediag}, $|A|\le\operatorname{SR}(F)$.
+
+\emph{Step 2: a polynomial of low degree.} In $\F_3$ we have $1-s^2=1$ if
+$s=0$ and $1-s^2=0$ otherwise. Hence
+\[
+  F(x,y,z)=\prod_{i=1}^n\bigl(1-(x_i+y_i+z_i)^2\bigr),
+\]
+a polynomial of degree $2n$. Expand it into monomials $x^\alpha y^\beta
+z^\gamma$ with exponent vectors in $\{0,1,2\}^n$. Write $|\alpha|$ for the
+sum of the entries. Since $|\alpha|+|\beta|+|\gamma|\le2n$, one of the three is
+at most $2n/3$. Collect all monomials with $|\alpha|\le2n/3$ according to
+$\alpha$. Each group is $x^\alpha$ times a function of $y$ and $z$, a
+slice tensor. Treat the remaining monomials in the same way with $\beta$ and
+$\gamma$. So $\operatorname{SR}(F)\le3N$, where $N$ is the number of
+$\alpha\in\{0,1,2\}^n$ with $|\alpha|\le2n/3$.
+
+\emph{Step 3: counting.} For $0<t\le1$ each such $\alpha$ satisfies
+$t^{|\alpha|}\ge t^{2n/3}$. Therefore
+\[
+  N\,t^{2n/3}\le\sum_{\alpha\in\{0,1,2\}^n}t^{|\alpha|}=(1+t+t^2)^n,
+\]
+and so $N\le c^n$ and $|A|\le3c^n$. The minimum is at the positive root of
+$4t^2+t-2=0$, which is $t=(\sqrt{33}-1)/8\approx0.593$.
+
+\emph{Step 4: many copies.} The product $A^m\subseteq\F_3^{nm}$ is again a
+cap set (Exercise~7). Hence $|A|^m\le3c^{nm}$ for all $m$. Take $m$-th
+roots and let $m\to\infty$.
+\end{proof}
+
+For $n=4$ Step~2 gives $|A|\le3\cdot15=45$, compared with the $81$ cards and
+the true maximum $20$ (Pellegrino 1970 \classical). Edel (2004) \classical{}
+constructed cap sets of size about $2.217^n$. Tyrrell (2023) \recent{}
+improved the base to $2.218$, a computer search guided by a language model
+(Romera-Paredes et al.\ 2024) \recent{} raised it to $2.2202$, and a preprint of Lu (2026) \claim{} claims $2.230$. The
+true growth rate is unknown. (\texttt{code/capset.py} computes $c$ and the numbers $N$,
+and finds the largest cap sets for $n\le3$.)
+
+Step~4 is the idea of this whole chapter. The tensor $F$ is a power:
+$F=L^{\ot n}$, where $L$ is the $3\times3\times3$ tensor for $n=1$. So the
+theorem really bounds an asymptotic subrank. The same argument, with any
+diagonal in place of $A$, gives $\widetilde{\operatorname Q}(L)\le c$
+over $\F_3$.
+
+\begin{example}[The characteristic matters]\label{ex:capchar}
+The entries of $L$ are $0$ and $1$, so $L$ makes sense over every field.
+Over $\C$ let $\chi_0,\chi_1,\chi_2$ be the three characters
+$\chi_j(x)=e^{2\pi ijx/3}$ of $\Z/3$. Then
+\[
+  L(x,y,z)=\frac13\sum_{j=0}^2\chi_j(x)\chi_j(y)\chi_j(z),
+\]
+because the sum is $3$ if $x+y+z=0$ and $0$ otherwise. The characters are
+linearly independent, so $L\cong\langle3\rangle$ over $\C$, and
+$\widetilde{\operatorname Q}(L)=3$. Over $\C$ the method proves nothing
+about cap sets. Over $\F_3$ there is no primitive cube root of unity,
+since $x^3-1=(x-1)^3$, and $\widetilde{\operatorname Q}(L)\le2.756$. By
+\S2, extending the field does not change asymptotic invariants, so the
+value is $3$ over $\Q$ as well. Asymptotic subrank thus forgets
+the field, but not its characteristic.
+\end{example}
+
+\begin{remark}[How large can asymptotic rank be?]
+A general $n\times n\times n$ tensor has rank of order $n^2$.
+Asymptotically much less is needed: Strassen showed
+$\widetilde\rk(T)\le n^{2\omega/3}$ for \emph{every} such $T$ \classical.
+So matrix multiplication controls all tensors. No tensor is known
+to have $\widetilde\rk(T)>n$, and Wigderson and Zuiddam call it a major
+challenge to decide whether one exists. If $\widetilde\rk(T)\le n$ held
+for all $T$, then $M_{\langle2\rangle}$, with $n=4$, would give
+$2^\omega\le4$ and $\omega=2$. Note that the unrefereed claim $\omega=9/4$
+mentioned in \S8 would answer the question in the other direction.
+\end{remark}
+
+Support functionals reach beyond cap sets. Sets $A_1,\dots,A_k$ form a
+\emph{sunflower}\index{sunflower}\label{gl:sunflower} if $A_i\cap A_j$ is the same set for all $i\ne j$.
+Costa and Della Fiore (2026, preprint) bound the families of subsets of
+an $n$-element set without a sunflower of three members by
+$c\cdot1.8505^n$. This improves the earlier base $3/2^{2/3}\approx1.8899$,
+which also came from the cap set method. For arbitrary families they use a
+quasi-additivity inequality for Strassen's upper support functional of \S3.
+
+\begin{exercises}
+\item Use Theorem~\ref{thm:tau} to show: if
+  $\rk(M_{\langle2\rangle}\oplus M_{\langle2\rangle}\oplus
+  M_{\langle2\rangle})\le r$, then $\omega\le\log_2(r/3)$. Which $r$ would
+  improve on Strassen's $\log_27$? (None occurs: by the theorem of Alder
+  and Strassen this rank is exactly $21$.)
+\item Prove the theorem of Salem and Spencer by Behrend's argument (1946).
+  For $m,d\ge2$ consider the numbers with $d$ digits in base $2m$, all
+  digits less than $m$, for which the sum of the squares of the digits
+  has a fixed value. Show that $x+y=2z$ holds digit by digit and forces
+  $x=y=z$. Then choose the best value, and put $m=2^d$. (Note the contrast
+  to Theorem~\ref{thm:capset}: in $\F_3^n$ such large sets do not
+  exist.) (\emph{Hint:} since all digits are less than $m$, there are no
+  carries when adding in base $2m$. Digit by digit, $x+y=2z$ says that
+  $z$ is the midpoint of $x$ and $y$, viewed as vectors in $\Z^d$, and
+  all three lie on one sphere. For the size, there are $m^d$ numbers and
+  fewer than $dm^2$ possible sums of squares.)
+\item Expand the identity of Step~1 of the laser method. Show that
+  $\widetilde{\operatorname Q}(T_q)^3\ge\frac{27}4q^2$, using
+  $\widetilde{\operatorname Q}(M_{\langle n\rangle})=n^2$.
+\item \textbf{(C)} Run \texttt{code/laser.py}. Which bound for $\omega$
+  would follow from $\widetilde\rk(T_8)=9$?
+\item Show that $\omega_T\ge2$ for every $T$, and that the
+  bound of Theorem~\ref{thm:barrier} for $T=M_{\langle2\rangle}$ is
+  exactly $\omega$.
+\item \textbf{(C)} Show by hand that the clique cover number of $C_5$ is
+  $3$, and that $C_5\boxtimes C_5$ can be covered by $9$ cliques.
+  Then run \texttt{code/graphs.py}, which finds that $8$ suffice. So the
+  clique cover number is not multiplicative. The asymptotic value is
+  $\frac52$, the fractional clique cover number.
+\item Show that a product $A\times B\subseteq\F_3^{n+m}$ of cap sets
+  $A\subseteq\F_3^n$ and $B\subseteq\F_3^m$ is a cap set. Conclude that
+  there are cap sets with at least $20^{\lfloor n/4\rfloor}$ elements in
+  $\F_3^n$, and compute $20^{1/4}$. (\emph{Hint:} in $\F_3^n$, three
+  distinct points form a line exactly when they sum to $0$, and
+  $x+y+z=0$ with $x=y$ forces $z=x$. Look at the first components of a
+  line in $A\times B$. For the bound, use the cap set of size $20$ in
+  $\F_3^4$.)
+\item Let $T\in k^{a\times b\times c}$. Show that
+  $\operatorname{SR}(T)\le\rk T_{(i)}$ for $i=1,2,3$. Deduce that
+  $\operatorname Q(T)\le\operatorname{SR}(T)\le\min_i\rk T_{(i)}$, and
+  find a tensor for which the first inequality is strict. (\emph{Hint:}
+  each rank-one term of $T_{(1)}$ gives a term of slice rank one. For
+  strictness, try $W$, using Exercise~3 of \S1.)
+\item \textbf{(C)} Run \texttt{code/capset.py}. Find by hand a cap set with
+  $4$ elements in $\F_3^2$. Why does Step~2 of the proof of
+  Theorem~\ref{thm:capset} give nothing for
+  $n\le3$?
+\end{exercises}
+
+\phantomsection
+\begin{center}
+\rule{0.3\textwidth}{0.4pt}\\[4pt]
+\textsc{Part B. The 2026 framework}\\[2pt]
+{\small Sections 5--8: recent research; claimed theorems are set in grey}\\
+\rule{0.3\textwidth}{0.4pt}
+\end{center}
+\addcontentsline{toc}{section}{Part B. The 2026 framework}
+
+\section{Tensors in the Plane}
+
+We now change the point of view. Think of a tensor with $m$ factors as
+a multilinear form in $m$ groups of variables, and place the groups at
+points of the Euclidean plane $\R^2$. Let $S\subset\R^2$ be a finite
+set of points. A \emph{tensor on $S$} has one finite-dimensional vector
+space $V_x$ at each $x\in S$, with a chosen basis, and lives in
+$\bigotimes_{x\in S}V_x$. A \emph{restriction} applies one linear map at
+each point. Tensor products group the factors at each point. Direct sums
+use disjoint blocks at every point.
+
+\begin{definition}
+For $\emptyset\ne I\subseteq S$ and $d\ge1$, the \emph{shared index}\index{shared index}\label{gl:shared-index} or
+\emph{diagonal} $D_I(d)$ is the tensor
+\[
+  D_I(d)=\sum_{j=1}^d\ \bigotimes_{x\in I}e_j,
+\]
+with a trivial one-dimensional factor at each point of $S\setminus I$.
+When $|I|=2$ we call it a \emph{wire}. Let $\Delta(I)$ be half the
+perimeter of the convex hull of $I$, where the ``perimeter'' of a segment
+is twice its length and that of a point is $0$. For a tensor product of
+shared indices
+\[
+  Y=\bigotimes_\nu D_{I_\nu}(d_\nu)\qquad\text{put}\qquad
+  w(Y)=\sum_\nu\Delta(I_\nu)\log_2d_\nu,
+\]
+the \emph{weighted wire length}\index{weighted wire length}\label{gl:weighted-wire-length} or \emph{geometric cost} of $Y$.
+\end{definition}
+
+So a wire of dimension $d$ between points at distance $\ell$ costs
+$\ell\log_2d$, its length times the number of bits it carries. Some
+examples:
+\begin{itemize}
+\item A wire between two points at distance $1$ is the $d\times d$
+  identity matrix; it costs $\log_2 d$, the logarithm of its rank.
+\item If $S=\{a,b,c\}$ is a triangle, the unit tensor $\langle d\rangle$ is
+  $D_{\{a,b,c\}}(d)$. For the unit equilateral triangle it costs
+  $\frac32\log_2d$. Sharing one bit among three points costs $3/2$,
+  not $1$.
+\item The matrix multiplication tensor is a triangle of wires. In
+  $\operatorname{tr}(XYZ)=\sum x_{ij}y_{jl}z_{li}$, each index is shared by
+  exactly two of the three matrices, so
+  \[
+    M_{\langle n\rangle}=D_{\{a,b\}}(n)\ot D_{\{b,c\}}(n)\ot D_{\{c,a\}}(n).
+  \]
+  On the unit equilateral triangle it costs $3\log_2n$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at (0.5,0.866);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \foreach \p in {A,B,C} \fill (\p) circle (1.3pt);
+  \node[below left] at (A) {$a$}; \node[below right] at (B) {$b$};
+  \node[above] at (C) {$c$};
+  \node at (0.5,-0.6) {$M_{\langle n\rangle}$: three wires};
+  \begin{scope}[xshift=6.4cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at (0.5,0.866); \coordinate (O) at (0.5,0.289);
+  \draw[dashed,gray] (A)--(B)--(C)--cycle;
+  \draw[thick] (O)--(A) (O)--(B) (O)--(C);
+  \foreach \p in {A,B,C} \fill (\p) circle (1.3pt);
+  \node[below left] at (A) {$a$}; \node[below right] at (B) {$b$};
+  \node[above] at (C) {$c$};
+  \node at (0.5,-0.6) {$\langle d\rangle=D_{\{a,b,c\}}(d)$: one shared index};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{egs}
+\yes $D_I(1)$ costs $0$, and so does $D_{\{x\}}(d)=\sum_je_j$. The latter is
+  a single vector, and nothing is shared.
+\yes For collinear points $0,1,2$, $\Delta(\{0,1,2\})=2=
+  \Delta(\{0,2\})$. The middle point is free.
+\no Two wires in a row are not a shared index. On the unit equilateral
+  triangle, $D_{\{a,b\}}(d)\ot D_{\{b,c\}}(d)$ costs $2\log_2d$, and
+  $D_{\{a,b,c\}}(d)$ only $\frac32\log_2d$. Their flattening ranks are
+  $(d,d^2,d)$ and $(d,d,d)$.
+\no $\Delta(I)$ is not the length of a shortest network joining the points.
+  For the unit equilateral triangle the shortest network has length
+  $\sqrt3\approx1.73$, but $\Delta=1.5$.
+\no Most tensors on $S$ are not products of shared indices. $W$ on a
+  triangle is not one: its flattening ranks $(2,2,2)$ would force it to be
+  $D_{\{a,b,c\}}(2)=G$. So $w(W)$ is not defined, and extending $w$ to all
+  tensors is the problem of the next section.
+\end{egs}
+
+\subsection*{Cut ranks}
+A \emph{cut} is a partition $S=S_1\sqcup S_2$ into two nonempty sets.
+Grouping the factors on each side turns a tensor into a matrix, the
+flattening across the cut. For three points these are the flattenings of
+Chapter~1.
+
+\begin{egs}
+\yes Three points have $3$ cuts, and $m$ points have $2^{m-1}-1$.
+\no $\{a\}\mid\{b\}$ is not a cut of $\{a,b,c\}$: every point must be on
+  one side.
+\no Not every cut is made by a straight line. For the corners $a,b,c,d$ of
+  a square in cyclic order, no line separates $\{a,c\}$ from $\{b,d\}$. The
+  averages below see only the other $6$ of the $7$ cuts.
+\end{egs}
+
+\begin{proposition}\label{prop:cutrank}
+Let $Y=\bigotimes_\nu D_{I_\nu}(d_\nu)$. The rank of the flattening of
+$Y$ across the cut $(S_1,S_2)$ is the product of the $d_\nu$ over those
+$\nu$ for which $I_\nu$ meets both $S_1$ and $S_2$.
+\end{proposition}
+
+\begin{proof}
+The flattening of a tensor product is the Kronecker product of the
+flattenings, and rank is multiplicative under Kronecker products. So it
+suffices to treat one $D_I(d)$. If $I$ lies on one side, say $I\subseteq
+S_1$, the flattening is a nonzero column vector, of rank $1$. If $I$ meets
+both sides, the flattening has its rows indexed by assignments of values
+on $S_1$ and its columns by assignments on $S_2$. Its nonzero entries sit
+at the $d$ positions (all $j$'s on $S_1$, all $j$'s on $S_2$),
+$j=1,\dots,d$, which lie in distinct rows and columns. So its rank is $d$.
+\end{proof}
+
+\subsection*{The geometric cost as an average of cut ranks}
+Here is a beautiful interpretation of $w(Y)$. Choose a random direction
+in the plane, a standard Gaussian vector $g\in\R^2$, and slide a threshold
+$t$ along it. Every threshold cuts $S$ into $\{x:g\cdot x<t\}$ and
+$\{x:g\cdot x\ge t\}$. The shared index on $I$ crosses this cut exactly
+when $\min_{x\in I}g\cdot x<t\le\max_{x\in I}g\cdot x$, an interval of
+length $\max_I g\cdot x-\min_I g\cdot x$. By
+Proposition~\ref{prop:cutrank}, integrating $\log_2$ of the cut rank over
+$t$ gives $\sum_\nu(\max_{I_\nu}g\cdot x-\min_{I_\nu}g\cdot x)\log_2
+d_\nu$. Since $g$ and $-g$ have the same distribution,
+$\mathbb E\min_I g\cdot x=-\mathbb E\max_I g\cdot x$. Averaging over $g$
+and normalizing by $\sqrt{2\pi}/2$ therefore gives
+\begin{equation}\label{eq:gaussianwidth}
+  \frac{\sqrt{2\pi}}2\,\mathbb E_g\int\log_2\rk_{g,t}(Y)
+  \,dt=\sum_\nu W(I_\nu)\log_2d_\nu,\qquad
+  W(I)=\sqrt{2\pi}\ \mathbb E_g\max_{x\in I}g\cdot x.
+\end{equation}
+
+\begin{proposition}\label{prop:width}
+For every finite $I\subset\R^2$, $W(I)=\Delta(I)$, half the perimeter of
+the convex hull. Consequently the left side of \eqref{eq:gaussianwidth}
+equals $w(Y)$.
+\end{proposition}
+
+\begin{proof}
+For two points $x,y$, $g\cdot(x-y)$ is normal with standard deviation
+$|x-y|$, and $\mathbb E|N(0,1)|=\sqrt{2/\pi}$. Since $\max(u,v)=
+\frac12(u+v)+\frac12|u-v|$ and $\mathbb E\,g\cdot x=0$, we get
+$W(\{x,y\})=\sqrt{2\pi}\cdot\frac12|x-y|\sqrt{2/\pi}=|x-y|$. In general
+$\max_I g\cdot x$ is attained at a vertex of the hull. If all points lie on one line, the hull is a segment, and we count it
+as a polygon with two equal edges, there and back. Walk once around
+the boundary of the hull, a convex polygon with edges
+$f_1,\dots,f_m$. The coordinate $g\cdot x$ rises from its minimum to its
+maximum along one arc and falls along the other, so $\sum_i|g\cdot
+f_i|=2(\max-\min)$. Taking expectations, $\sum_i|f_i|\sqrt{2/\pi}=
+2\cdot2\,\mathbb E\max$, that is, $W(I)=\frac12\sum_i|f_i|$.
+\end{proof}
+
+In geometry, $W$ is the \emph{mean width}\index{mean width}\label{gl:mean-width}. In the language of Bryant and
+Tupper, $I\mapsto W(I)$ is a \emph{diversity}\index{diversity}\label{gl:diversity}, a metric defined on finite
+sets rather than pairs. In a preprint of 2026 they restate more of the
+2026 framework in this language. In their words, the main theorem of the
+preprint behind Theorem~\ref{thm:planar} says that the mean-width
+diversity is \emph{spectral}. They also show, from Strassen's duality
+theorem alone, that $\omega$ is the supremum, over the nonzero
+spectral semidiversities $\delta$ on three points, of
+$\bigl(\delta(\{1,2\})+\delta(\{2,3\})+\delta(\{1,3\})\bigr)/\delta(\{1,2,3\})$.
+
+\begin{egs}
+\yes The diameter $\max_{x,y\in I}|x-y|$ is another diversity, and so is
+  $|I|-1$ (with value $0$ on the empty set). A diversity must vanish
+  exactly on sets with at most one point, and satisfy the inequality of
+  Exercise~5.
+\no The \emph{area} of the convex hull is not a diversity. It vanishes on
+  every pair of points. The inequality fails too: two crossing segments
+  have area $0$, but their union does not.
+\end{egs}
+
+\subsection*{The cost is an average over line cuts}
+Formula \eqref{eq:gaussianwidth} only sees cuts made by lines. This has
+a useful consequence.
+
+\begin{proposition}\label{prop:average}
+Let $Y=\bigotimes_\nu D_{I_\nu}(d_\nu)$ be a product of shared indices on
+$S$, with $\Delta(S)>0$. Let $m$ and $M$ be the smallest and the largest
+value of $\log_2$ of the cut rank of $Y$, over the cuts of $S$ that are
+made by lines. Then
+\[
+  m\ \le\ \frac{w(Y)}{\Delta(S)}\ \le\ M .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $g$, and let $\alpha=\min_Sg\cdot x$ and $\beta=\max_Sg\cdot x$. For
+$t\le\alpha$ or $t>\beta$ one side of the partition is empty, every $I_\nu$
+lies on the other side, and the integrand of \eqref{eq:gaussianwidth} is
+$\log_21=0$. For $\alpha<t\le\beta$ the partition is a cut made by a line, so
+the integrand lies between $m$ and $M$. Hence the integral over $t$ lies
+between $m(\beta-\alpha)$ and $M(\beta-\alpha)$. Now average over $g$ and multiply
+by $\sqrt{2\pi}/2$. The middle term becomes $w(Y)$ by
+Proposition~\ref{prop:width}. Since $\mathbb E\alpha=-\mathbb E\beta$, the
+factor $\frac{\sqrt{2\pi}}2\mathbb E(\beta-\alpha)$ becomes $\sqrt{2\pi}\,\mathbb
+E\beta=W(S)=\Delta(S)$.
+\end{proof}
+
+\subsection*{A gallery of configurations}
+How much does the shape of $S$ matter? Table~\ref{tab:gallery} collects
+small examples. Every shared index has the same dimension $d$, so
+$w(Y)$ is a multiple of $\log_2d$. The column $e$ is the normalized cost
+$w(Y)/(\Delta(S)\log_2d)$, so that $2^{w(Y)/\Delta(S)}=d^e$. In \S6 this
+number becomes the value $\varphi_S(Y)=d^e$ of a (claimed) spectral
+point. The last two columns give the range of the cut ranks, as powers
+of $d$, over the cuts made by lines and over all cuts. By
+Proposition~\ref{prop:average}, $e$ always lies in the first range. The
+program \texttt{code/planar\_geometry.py} recomputes every entry and
+lists the individual cut ranks.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,dot/.style={circle,fill,inner sep=1.3pt},
+    lab/.style={font=\scriptsize}]
+  % square: two diagonals
+  \draw[gray,dashed] (0,0) rectangle (1,1);
+  \draw[thick] (0,0)--(1,1) (1,0)--(0,1);
+  \foreach \p in {(0,0),(1,0),(1,1),(0,1)} \node[dot] at \p {};
+  \node[lab] at (0.5,-0.45) {square, diagonals};
+  \node[lab] at (0.5,-0.8) {$e=\sqrt2$};
+  % rectangle 2 x 1: long sides solid, short sides dashed
+  \begin{scope}[xshift=2.3cm]
+  \draw[thick] (0,0)--(2,0) (0,1)--(2,1);
+  \draw[dashed] (0,0)--(0,1) (2,0)--(2,1);
+  \foreach \p in {(0,0),(2,0),(2,1),(0,1)} \node[dot] at \p {};
+  \node[lab] at (1,-0.45) {rectangle $2\times1$};
+  \node[lab] at (1,-0.8) {$e=\frac43$ (solid), $\frac23$ (dashed)};
+  \end{scope}
+  % pentagon: pentagram
+  \begin{scope}[xshift=6.2cm,yshift=0.45cm]
+  \draw[gray,dashed] (90:0.851)--(162:0.851)--(234:0.851)--(306:0.851)--(18:0.851)--cycle;
+  \draw[thick] (90:0.851)--(234:0.851)--(18:0.851)--(162:0.851)--(306:0.851)--cycle;
+  \foreach \k in {0,...,4} \node[dot] at (90+72*\k:0.851) {};
+  \node[lab] at (0,-0.9) {pentagram};
+  \node[lab] at (0,-1.25) {$e=1+\sqrt5$};
+  \end{scope}
+  % collinear path
+  \begin{scope}[xshift=7.9cm,yshift=0.5cm]
+  \draw[thick] (0,0)--(0.6,0) (0.6,0)--(1.2,0) (1.2,0)--(1.8,0);
+  \foreach \x in {0,0.6,1.2,1.8} \node[dot] at (\x,0) {};
+  \node[lab] at (0.9,-0.95) {collinear path};
+  \node[lab] at (0.9,-1.3) {$e=1$};
+  \end{scope}
+  % degenerate triangle
+  \begin{scope}[xshift=10.6cm]
+  \draw[thick] (0,0.5)--(1,0.5);
+  \node[dot] at (0,0.5) {}; \node[dot] at (1,0.5) {};
+  \draw (1,0.5) circle (3.2pt);
+  \node[lab,above] at (0,0.55) {$a$}; \node[lab,above] at (1,0.6) {$b=c$};
+  \node[lab] at (0.5,-0.45) {wire $a$--$b$};
+  \node[lab] at (0.5,-0.8) {$e=1$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\caption{Products of shared indices of dimension $d$ on small configurations.
+$P$ is the perimeter of the convex hull. The exponent $e$ is
+$w(Y)/(\Delta(S)\log_2d)$, and cut ranks are given as ranges of exponents of
+$d$.}\label{tab:gallery}
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+$S$ & $P$, $\Delta(S)$ & $Y$ & $w/\log_2d$ & $e$ & line cuts & all cuts\\
+\midrule
+unit square & $4$, $2$ & $D_S(d)$ & $2$ & $1$ & $1$ & $1$\\
+ & & boundary $4$-cycle & $4$ & $2$ & $2$ & $2$--$4$\\
+ & & two diagonals & $2\sqrt2$ & $\sqrt2\approx1.41$ & $1$--$2$ & $0$--$2$\\
+\addlinespace
+rectangle $2\times1$ & $6$, $3$ & boundary $4$-cycle & $6$ & $2$ & $2$ & $2$--$4$\\
+ & & two long sides & $4$ & $\frac43$ & $0$--$2$ & $0$--$2$\\
+ & & two short sides & $2$ & $\frac23$ & $0$--$2$ & $0$--$2$\\
+ & & two diagonals & $2\sqrt5$ & $\frac{2\sqrt5}3\approx1.49$ & $1$--$2$ & $0$--$2$\\
+\addlinespace
+regular pentagon, & $5$, $\frac52$ & $D_S(d)$ & $\frac52$ & $1$ & $1$ & $1$\\
+\quad unit sides & & boundary $5$-cycle & $5$ & $2$ & $2$ & $2$--$4$\\
+ & & pentagram & $5\tau$ & $2\tau=1+\sqrt5$ & $2$--$4$ & $2$--$4$\\
+\addlinespace
+collinear $0,1,2,3$ & $6$, $3$ & $D_S(d)$ & $3$ & $1$ & $1$ & $1$\\
+ & & path $0$--$3$ via $1,2$ & $3$ & $1$ & $1$ & $1$--$3$\\
+ & & one wire $0$--$3$ & $3$ & $1$ & $1$ & $0$--$1$\\
+\addlinespace
+$a=(0,0)$, & $2$, $1$ & $D_S(d)$ & $1$ & $1$ & $1$ & $1$\\
+\quad $b=c=(1,0)$ & & wire $a$--$b$ & $1$ & $1$ & $1$ & $0$--$1$\\
+ & & wire $b$--$c$ & $0$ & $0$ & $0$ & $0$--$1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Here $\tau=(1+\sqrt5)/2$ is the golden ratio, the length of a
+diagonal of the unit pentagon. Some lessons from the table:
+\begin{itemize}
+\item \emph{The boundary cycle always has $e=2$.} For a convex polygon,
+  the wires along the boundary have total length $P=2\Delta(S)$,
+  whatever the shape. Every line cut crosses the boundary exactly twice,
+  and this is the case $m=M=2$ of Proposition~\ref{prop:average}.
+\item \emph{Other networks feel the shape.} For the rectangle $t\times1$
+  we have $\Delta(S)=1+t$. The long sides give $e=2t/(1+t)$, the short
+  sides $2/(1+t)$, and the diagonals $2\sqrt{1+t^2}/(1+t)$. As
+  $t\to\infty$ the short wires become free and the diagonals cost as
+  much as the boundary.
+\item \emph{Exponents can be irrational.} The pentagram gives $d^{1+\sqrt5}$.
+  Its value is fixed by the metric, not by any count of cuts: all its
+  line-cut ranks are $d^2$ or $d^4$.
+\item \emph{Collinear points see only line cuts.} On a line,
+  $\Delta(I)$ is the length of the smallest interval containing $I$, and
+  only $3$ of the $7$ cuts of four points are made by lines. The three
+  tensors in the table have the same cost, but the path has rank $d^3$
+  across the cut $\{0,2\}\mid\{1,3\}$. The cost does not notice.
+\item \emph{Coincident points.} Nothing in the definitions of $\Delta$ and
+  $w$ requires the points to be distinct, so we may place two factors at
+  the same point. A wire between them costs $0$, although its cut rank
+  across $\{a,b\}\mid\{c\}$ is $d$. No line separates $b$ from $c$, so
+  only the cut $\{a\}\mid\{b,c\}$ is made by a line. By
+  Proposition~\ref{prop:average}, $2^{w(Y)/\Delta(S)}$ is then the rank of
+  $Y$ across that cut, for every product of shared indices $Y$. For three points
+  the Remark in \S6 identifies the corresponding spectral point. As $c$
+  moves towards $b$ it becomes the flattening rank $\varphi_1$
+  (Exercise~8).
+\end{itemize}
+
+\subsection*{What cut ranks miss}
+Proposition~\ref{prop:width} might suggest that $w$ is just a clever
+average of flattening ranks. Two examples show that this is not
+enough.
+
+\begin{example}[Equal cut ranks, different costs]\label{ex:littleCW}
+On the unit equilateral triangle $\{a,b,c\}$ compare $Y=D_{\{a,b,c\}}(d)=
+\langle d\rangle$ with
+\[
+  U=\sum_{j=2}^d\bigl(e_1\ot e_j\ot e_j+e_j\ot e_1\ot e_j+e_j\ot e_j\ot
+  e_1\bigr),
+\]
+which for $d\ge3$ is the \emph{little Coppersmith--Winograd tensor}
+from the matrix multiplication literature: the tensor $T_{d-1}$ of \S4,
+with $e_1$ in the role of $e_0$. Both have rank $d$ across every
+cut: for $U$ and the cut $\{a\}\mid\{b,c\}$, the $d$ rows are nonzero
+with disjoint supports. Yet $U$ is a sum of three wires, each of
+dimension $d-1$ with a fixed vector $e_1$ at its third point. The
+spectral functionals of the next section give each such wire the value
+$\log_2(d-1)$, and the sum adds at most $\Delta(S)\log_23$. Hence
+\[
+  \mathrm P(U)\le\log_2(d-1)+\tfrac32\log_23,\qquad w(Y)=\tfrac32\log_2d.
+\]
+The gap $\frac12\log_2d-O(1)$ is positive for $d\ge25$ and tends to
+infinity, although all cut ranks agree.
+\end{example}
+
+\begin{example}[Averages do not add]\label{ex:line}
+Put three points $0,1,2$ on a line, let $A$ be a wire of dimension $d$
+from $0$ to $1$ and $B$ one from $1$ to $2$, and form $A\oplus B$. Each
+has geometric cost $\log_2d$. But each of the two cuts of $A\oplus B$ has
+rank $d+1$, so the cut average \eqref{eq:gaussianwidth} of the direct sum
+is $2\log_2(d+1)$. That is more than $\max(\log_2d,\log_2d)+2$ for
+$d\ge2$, and the excess over the larger term grows without bound. Here
+$\Delta(S)=2$. A functional of the form $H=\Delta(S)\log_2\varphi$, with
+$\varphi$ \emph{additive} on direct sums, satisfies
+$H(A\oplus B)\le\max(H(A),H(B))+\Delta(S)\log_22=\log_2d+2$. Spectral
+points have this property. Cut averages do not.
+\end{example}
+
+\begin{exercises}
+\item Compute $\Delta$ for the tripod: the three vertices of the unit
+  equilateral triangle together with its centre. Why does adding the
+  centre not change $\Delta$? Show more generally that $\Delta(I)$
+  depends only on the vertices of the convex hull of $I$.
+\item \textbf{(C)} Estimate $W(I)$ by Monte Carlo for the tripod, the
+  unit square and the triangle, and compare with
+  Proposition~\ref{prop:width}. (See \texttt{code/check\_ch8.py}.)
+\item Verify the cut ranks claimed in Examples~\ref{ex:littleCW}
+  and~\ref{ex:line}.
+\item Show that $w(Y\ot Y')=w(Y)+w(Y')$ and that dilating the placement
+  by $t>0$ multiplies $w$ by $t$.
+\item Show that $W$ satisfies $W(I\cup J)\le W(I)+W(J)$ whenever $I\cap
+  J\ne\emptyset$. (This is the diversity triangle inequality.)
+  (\emph{Hint:} let $z\in I\cap J$. Both $\max_{x\in I}g\cdot x$ and
+  $\max_{x\in J}g\cdot x$ are at least $g\cdot z$, so their maximum is
+  at most their sum minus $g\cdot z$. Take expectations, and note
+  $\mathbb E\,g\cdot z=0$.)
+\item Verify the rows of Table~\ref{tab:gallery} for the rectangle
+  $t\times1$ for every $t\ge1$. Show that the two diagonals always cost
+  less than the boundary cycle, and find the limit of their exponent $e$
+  as $t\to\infty$.
+\item Show that for $n$ points in convex position exactly
+  $\binom n2$ of the $2^{n-1}-1$ cuts are made by lines. Check the
+  numbers $6$ and $10$ for the square and the pentagon. How many cuts of
+  $n$ collinear points are made by lines?
+\item Use the formula for $\theta$ in the Remark of \S6 to show that
+  for the triangle $a,b,c$ the weights tend to $(1,0,0)$ as $c\to b$. So
+  the spectral point of a degenerate triangle is the flattening rank
+  $\varphi_1$. Compute $\theta$ for the collinear points $0,1,2$ and
+  explain why the middle point gets weight $0$.
+\item \textbf{(C)} Add the regular hexagon with unit sides to
+  \texttt{code/planar\_geometry.py}. Compute $e$ for the boundary cycle,
+  for the three long diagonals, and for the two triangles of a hexagram.
+\end{exercises}
+
+\section{Planar Spectral Functionals and the Two-Error Bound}
+
+The second example of the last section says what we need: a function
+of tensors on $S$ that is the logarithm of a monotone semiring
+homomorphism, like a spectral point, and that equals $w$ on products of
+shared indices. The preprint \emph{Euclidean geometry in the asymptotic
+spectrum of tensors} (OpenAI, November 2026) claims that such functions
+exist, and \emph{Arithmetic tensor geometry} (December 2026) uses them.
+
+\begin{claimshade}
+\begin{theorem}[Planar spectral functionals; \claim]
+\label{thm:planar}\index{planar spectral functional}\label{gl:planar-spectral-functional}
+There are compatible functions $H$ on complex tensors on finite sets
+$S\subset\R^2$, with
+\[
+  H(D_I(d))=\Delta(I)\log_2d\qquad(\emptyset\ne I\subseteq S),
+\]
+such that for $\Delta(S)>0$, $H=\Delta(S)\log_2\varphi_S$, where
+$\varphi_S$ is monotone under restriction, multiplicative under $\ot$,
+additive under $\oplus$, and equal to $1$ on nonzero rank-one tensors.
+Adding or deleting trivial factors does not change $H$.
+\end{theorem}
+\end{claimshade}
+
+Thus $\varphi_S$ is a spectral point in the sense of
+Definition~\ref{def:spectrum}, for tensors with $|S|$ factors, and
+$H(Y)=w(Y)$ for every product of shared indices $Y$. Write
+$\mathrm P(T)$ for the supremum of $H(T)$ over all such systems. The
+sources of the theorem are listed in \S8.
+
+\begin{statusbox}
+\stline{Source} \emph{Arithmetic tensor geometry} (OpenAI, December 2026),
+Theorem~1.1, building on \emph{Euclidean geometry in the asymptotic spectrum
+of tensors} (OpenAI, November 2026), Theorems~1.1 and~5.3.
+\stline{Status} Preprints, not refereed. Reported to have been produced
+largely by an AI system. The repository reports Lean formalizations of parts of
+the Euclidean theory (\S8).
+\stline{Assumptions} Finite point sets $S\subset\R^2$; the multiplicative
+form needs $\Delta(S)>0$. Complex tensors.
+\stline{Evidence} We have not checked the proof. What we can check is
+consistent with it. For three points the statement follows from the quantum
+functionals of \S3 (Example~\ref{ex:triangle}). On products of wires
+the values lie between the cut ranks, which are proved spectral points
+(Proposition~\ref{prop:average} and \texttt{code/planar\_geometry.py}).
+Such checks can refute the theorem, but they cannot prove it.
+\stline{What depends on it} The two-error bound (Theorem~\ref{thm:twoerror}), the
+lower bound per copy (Corollary~\ref{cor:percopy}) and the transfer theorems of \S7. If
+the theorem fails, these lose their proofs. The proved results of \S\S5--7 do not depend on it.
+\end{statusbox}
+
+\subsection*{What the functionals give on products of wires}
+For a product of shared indices $Y$ the theorem says
+$\varphi_S(Y)=2^{w(Y)/\Delta(S)}$, which is $d^e$ in the notation of
+Table~\ref{tab:gallery}. As for any spectral point,
+\eqref{eq:spectralsandwich} gives
+\[
+  \widetilde{\operatorname Q}(Y)\ \le\ 2^{w(Y)/\Delta(S)}\ \le\
+  \widetilde\rk(Y),
+\]
+where $\widetilde{\operatorname Q}$ and $\widetilde\rk$ are taken for
+tensors with $|S|$ factors. For the pentagram this says
+$\widetilde\rk(Y)\ge d^{1+\sqrt5}$. These bounds are not new, however.
+The rank across any cut is itself a spectral point, by the proof of
+Exercise~1 of \S3. Proposition~\ref{prop:average} then gives
+\[
+  \widetilde{\operatorname Q}(Y)\le\min_{\text{cuts}}\text{rank}\le
+  2^{w(Y)/\Delta(S)}\le\max_{\text{cuts}}\text{rank}\le\widetilde\rk(Y),
+\]
+and for the pentagram the cut ranks already give $\widetilde\rk(Y)\ge
+d^4$. \emph{On products of wires, the planar functionals never beat the
+cut ranks.} They can only help on tensors that are not products of wires,
+above all on \emph{sums} of them, and that is how the rest of this
+section uses them.
+
+\begin{remark}
+For three points the theorem is consistent with Section~3. On a
+triangle with side lengths $|bc|,|ca|,|ab|$ and half-perimeter $s$, a
+wire of dimension $d$ between $a$ and $b$ gets the value
+$\varphi_S=d^{|ab|/s}$, and the support functional
+$\zeta^\theta$ gives it $d^{\theta_a+\theta_b}$. These agree when
+\[
+  \theta_c=\frac{s-|ab|}{s},\quad\theta_a=\frac{s-|bc|}s,\quad
+  \theta_b=\frac{s-|ca|}s,
+\]
+and $\theta$ is a probability vector exactly because of the triangle
+inequality. (The numbers $s-|ab|$ are the tangent lengths of the
+incircle.) Both also give $\langle d\rangle$ the value $d$. The new
+content appears with four or more points, where planar geometry imposes
+relations that no single triangle sees.
+\end{remark}
+
+\begin{example}[The theorem for one triangle, checked]\label{ex:triangle}\index{planar spectral functional!on a triangle}
+For three points we need not trust the preprint. Let $S=\{a,b,c\}$ be
+three points, not all equal, let $\theta$ be as in the remark, and put
+\[
+  \varphi_S=F^\theta,\qquad H=\Delta(S)\log_2F^\theta,
+\]
+with the quantum functional $F^\theta$ of \S3. We check each property
+that Theorem~\ref{thm:planar} asks for on $S$.
+
+\emph{Spectral point.} $F^\theta$ is monotone, multiplicative, additive,
+and $1$ on rank-one tensors. This is a theorem \classical{} of Christandl,
+Vrana and Zuiddam, which we cite and do not prove.
+
+\emph{Shared indices.} The exponent of $F^\theta(T)$ is the largest value of
+$\theta_aH_a+\theta_bH_b+\theta_cH_c$ on the closure of the orbit of $T$, where $H_x$ is
+the entropy of the spectrum of the reduced density matrix at $x$. For the wire
+$D_{\{a,b\}}(d)$ every tensor in the closure is a $d\times d$ matrix
+with a fixed vector at $c$. So $H_c=0$ and $H_a=H_b\le\log_2d$, with
+equality for the wire itself. Hence $F^\theta(D_{\{a,b\}}(d))=d^{\theta_a+\theta_b}
+=d^{|ab|/s}$. For $D_S(d)$ all three entropies are at most $\log_2d$, again with
+equality for the tensor itself, so the value is $d$. As $\Delta(\{a,b\})=|ab|$ and
+$\Delta(S)=s$, both agree with $H(D_I(d))=\Delta(I)\log_2d$.
+
+\emph{Trivial factors.} A tensor on $\{a,b\}$ is a matrix. If its rank is
+$r\ge1$, then with a trivial factor at $c$ it is equivalent to $D_{\{a,b\}}(r)$,
+and so $H=|ab|\log_2r$. This does not depend on where $c$ is.
+
+\emph{Numbers.} Take the right triangle $a=(0,0)$, $b=(4,0)$, $c=(0,3)$. Its
+sides are $|ab|=4$, $|bc|=5$, $|ca|=3$, so $s=6$ and
+$\theta=(\frac16,\frac12,\frac13)$.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & $D_{\{a,b\}}(d)$ & $D_{\{b,c\}}(d)$ & $D_{\{c,a\}}(d)$ & $D_S(d)$\\
+\midrule
+$\Delta(I)$ & $4$ & $5$ & $3$ & $6$\\
+$\Delta(I)/\Delta(S)$ & $\frac23$ & $\frac56$ & $\frac12$ & $1$\\
+sum of $\theta_x$ over $x\in I$ & $\frac16+\frac12$ & $\frac12+\frac13$ & $\frac13+\frac16$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows agree. Both sides are multiplicative, so they agree on every
+product of shared indices. But $F^\theta$ is defined on all tensors. For
+the tensor $W$, which has no wire length, a numerical maximization over $\Pi(W)$ gives
+$F^\theta(W)\approx1.908$ and $H(W)\approx5.59$.
+
+\emph{The degenerate limit.} Now let $c=b$. Then $s=|ab|$ and
+$\theta=(1,0,0)$, and $F^{(1,0,0)}$ is the flattening rank $\varphi_1$. The wires
+$D_{\{a,b\}}(d)$, $D_{\{b,c\}}(d)$ and the shared index $D_S(d)$ have ranks $d$, $1$, $d$ across
+$\{a\}\mid\{b,c\}$. These are the values $d^e$ in the last block of
+Table~\ref{tab:gallery}. (See \texttt{code/planar\_geometry.py}.)
+
+So on a single triangle Theorem~\ref{thm:planar} is a consequence of refereed work. The
+claim that remains concerns four or more points, where no such
+construction is available in this book.
+\end{example}
+
+\begin{example}[Two tensors on a square]\label{ex:square}\index{square, two tensors on}\index{cluster state}
+This example is due to Eto (2026). Put the four points $a=(-1,0)$, $a'=(1,0)$, $b=(0,-1)$,
+$b'=(0,1)$ at the vertices of a square, with a qubit $\C^2$ at each. For a
+$2\times2$ matrix $C=(c_{ij})$ let $T_C$ be the tensor with entry $c_{ij}$
+at $(i,i,j,j)$ and $0$ elsewhere. For the all-ones matrix $C_1$,
+$T_{C_1}=D_{\{a,a'\}}(2)\ot D_{\{b,b'\}}(2)$ is the product of the wires
+along the two diagonals, of length $2$ each, so $w(T_{C_1})=4$. Let
+$C_{-1}$ be $C_1$ with $c_{00}$ replaced by $-1$. According to Eto,
+$T_{C_{-1}}$ is, after a change of basis at two points, the four-qubit
+cluster state of quantum information.
+
+The two tensors are congruent modulo~$2$, but they are not equivalent.
+Across the cut $\{a,a'\}\mid\{b,b'\}$ their flattenings are $C_1$ and
+$C_{-1}$, of ranks $1$ and $2$, and a change of basis at the points does
+not change a flattening rank. Across every other cut they have the same rank:
+$2$ at each single point, and $4$ across $\{a,b\}\mid\{a',b'\}$ and
+$\{a,b'\}\mid\{a',b\}$ (Exercise~4). The one cut where they differ is the only cut
+of the square that is not made by a line, so no average over line cuts
+can tell them apart.
+\end{example}
+
+\begin{claimshade}
+\noindent What do the planar functionals say? Eto (2026, Theorem~7.8; \claim) proves that
+every functional satisfying his geometric laws, a list that leaves out
+additivity under direct sums, gives $T_C$ the value $4$ whenever $C$ has
+no zero entry. He states that the functionals of
+Theorem~\ref{thm:planar} are of this kind. Then
+$\mathrm P(T_{C_{-1}})=\mathrm P(T_{C_1})=4$: the geometry gives the same
+value to two inequivalent tensors. What matters is which entries of $C$
+vanish, not the congruence modulo~$2$.
+\end{claimshade}
+
+\subsection*{A rank bound with two errors}
+The question of the preprint is one of \emph{stability}. Suppose $Y$ is
+only approximately produced: $Y=Z+G+L$, where $Z$ is the tensor we
+actually built, $G$ is an integral error divisible by a large power of
+$2$, and $L$ is small in norm. Neither error controls the other: $G$ can
+be enormous in norm, and $L$ need not respect any congruence. Can the
+errors lower the cost? For a single flattening the answer is an
+elementary theorem, which we prove in full. It is a beautiful exercise
+in the linear algebra of this book.
+
+\begin{theorem}[Rank under two errors; \provedhere]\label{thm:tworank}
+Let $\Iid_r$ be the $r\times r$ identity matrix, and suppose
+\[
+  \Iid_r=Z+G+E,\qquad Z\in2^{-b}\Z^{r\times r},\quad
+  G\in2^q\Z^{r\times r},\quad\|E\|_F\le\varepsilon\sqrt r,
+\]
+with integers $b\ge0$, $q\ge1$, and $0\le\varepsilon<1$, where $\|\cdot\|_F$
+is the Frobenius (entrywise Euclidean) norm. Then
+\[
+  \rk Z\ \ge\ (1-\varepsilon^2)\,r\cdot
+  \frac{q-\log_2\bigl(1+\varepsilon/\sqrt{1-\varepsilon^2}\bigr)}{q+b}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the matrix $B=Z+G$ has large rank.} Let $s=\rk B$ and let
+$\Pi$ be the orthogonal projection onto $\ker B$. Since $B=\Iid-E$, every
+$v\in\ker B$ satisfies $Ev=v$, so $E\Pi=\Pi$ and
+\[
+  r-s=\dim\ker B=\|\Pi\|_F^2=\|E\Pi\|_F^2\le\|E\|_F^2\le\varepsilon^2r.
+\]
+Thus $s\ge(1-\varepsilon^2)r>0$.
+
+\emph{Step 2: a minor of $B$ is divisible by a high power of $2$.} Choose
+an $s\times s$ submatrix of $B$ with nonzero determinant $D$, and let
+$R=\rk Z$. If $R\ge s$ we are done, because the fraction in the theorem
+is at most $1$. So assume $R<s$. Each row of the submatrix is a row of
+$Z_0$ plus a row of $G_0$ (the corresponding submatrices). Expanding $D$
+multilinearly in the rows gives $2^s$ determinants, each taking some
+rows from $Z_0$ and the others from $G_0$. If more than $R$ rows come
+from $Z_0$ the determinant vanishes, because those rows are linearly
+dependent. If $j\le R$ rows come from $Z_0$, factor $2^{-b}$ out of each
+of them and $2^q$ out of each of the others. The determinant is then an
+integer multiple of $2^{q(s-j)-bj}\in2^{q(s-R)-bR}\Z$. Since $D\ne0$,
+\[
+  |D|\ge2^{q(s-R)-bR}.
+\]
+
+\emph{Step 3: the same minor is not large.} The submatrix is
+$\Iid'-E'$, where $\Iid'$ is the corresponding submatrix of $\Iid_r$, so
+$\|\Iid'\|_F\le\sqrt s$ and $\|E'\|_F\le\varepsilon\sqrt r$. If
+$\sigma_1,\dots,\sigma_s$ are its singular values, the
+arithmetic--geometric mean inequality gives
+\[
+  |D|=\prod\sigma_i\le\Bigl(\tfrac1s\textstyle\sum\sigma_i^2\Bigr)^{s/2}
+  =\Bigl(\tfrac{\|\Iid'-E'\|_F}{\sqrt s}\Bigr)^s\le
+  \bigl(1+\varepsilon\sqrt{r/s}\bigr)^s.
+\]
+
+\emph{Step 4: compare.} Taking $\log_2$,
+$q(s-R)-bR\le s\log_2(1+\varepsilon\sqrt{r/s})$, that is,
+\[
+  R\ge s\,\frac{q-\log_2(1+\varepsilon\sqrt{r/s})}{q+b}.
+\]
+Finally $r/s\le1/(1-\varepsilon^2)$ by Step 1, and $s\ge(1-\varepsilon^2)r$.
+If the numerator is negative, the bound is trivial.
+\end{proof}
+
+\begin{remark}
+The extreme cases are classical. With $\varepsilon=0$ and $b=0$, $Z$ is an
+integer matrix congruent to $\Iid$ modulo $2$, so $\det Z$ is odd and
+$Z$ is invertible: $\rk Z=r$. With $G=0$ and $q$ large, the statement is
+the stability of matrix rank under small perturbations. The theorem says
+the two errors together cost no more than a factor
+$(1-\varepsilon^2)(1-O((b+1)/q))$, as long as $\varepsilon$ stays away from $1$.
+For a product of shared indices on $S$, each flattening is,
+after deleting zero rows and columns, an all-ones matrix tensored with
+$\Iid_r$. So it consists of disjoint copies of $\Iid_r$. On at least one
+of these blocks the relative error is at most the average one, and the
+theorem applies to that block. This gives the version of the preprint
+(Theorem~2.1 there).
+\end{remark}
+
+The ratio $b/q$ really matters (Exercise~2). Gao (2026) turns the question
+around: for a given rank, how small can the errors be? He finds explicit
+and, in several cases, sharp rates. His first example is the matrix of
+Exercise~2, and its error is the least possible. And by
+Examples~\ref{ex:littleCW} and~\ref{ex:line}, cut ranks are not enough
+when $Z$ is a \emph{sum} of cheap pieces. This is why the preprint needs
+spectral functionals. Its main stability estimate is the following.
+
+\begin{claimshade}
+\begin{theorem}[Two-error bound; \claim]\label{thm:twoerror}\index{two-error bound}\label{gl:two-error-bound}
+Let $Y$ be a product of shared indices on $S$, and let $Y=Z+G+L$ with
+$Z\in2^{-b}\Z$ and $G\in2^q\Z$ entrywise, for integers $b\ge0$, $q\ge1$.
+Put $\alpha=\log_2(1+3\|L\|_F/\|Y\|_F)$ and $\beta=b/(b+q)$. If
+$\alpha+\beta<1$ then
+\[
+  (1-\alpha-\beta)\,\mathrm P(Y)-\mathrm P(Z)\le(\alpha+\beta)
+  \operatorname{diam}(S)\log_2D_Y+\Delta(S)\log_23,
+\]
+where $D_Y$ is the number of entries of $Y$.
+\end{theorem}
+\end{claimshade}
+
+\begin{statusbox}
+\stline{Source} \emph{Arithmetic tensor geometry} (OpenAI, December 2026),
+Theorem~1.1.
+\stline{Status} Preprint, not refereed. According to the repository, its Lean
+formalization does not cover this statement.
+\stline{Assumptions} $Y$ is a product of shared indices; $b\ge0$ and $q\ge1$
+are integers; $\alpha+\beta<1$. The proof uses
+Theorem~\ref{thm:planar}, so it is at best as reliable as that theorem.
+\stline{Evidence} We have not checked the proof. We prove
+Corollary~\ref{cor:percopy} from it, and Exercise~2 shows that the ratio
+$b/q$ cannot be dropped. Neither is evidence for the theorem itself.
+\end{statusbox}
+
+\emph{How to read the two errors.} The number $\alpha$ measures the \emph{analytic} error. It is $0$ for $L=0$ and depends only
+on the size of $L$ relative to $Y$. The number $\beta$ measures the \emph{arithmetic} error. It compares the denominators $2^b$ allowed in $Z$ with the
+divisibility by $2^q$ of $G$. The proof of Theorem~\ref{thm:tworank}, which is complete, shows why only the ratio of $b$ and $q$ enters: in a minor, each row from $G$ contributes a factor
+$2^q$, and each row from $Z$ can cancel at most $2^b$. For $\varepsilon=0$ the balance gives $\rk Z\ge\frac{q}{b+q}\,r=(1-\beta)r$.
+Theorem~\ref{thm:twoerror} claims the same kind of loss, by the factor $1-\alpha-\beta$, for $\mathrm P$ in place of the rank, with two further terms on the right.
+
+\begin{corollary}[Lower bound per copy; \statustag{proved here, assuming Theorem~\ref{thm:twoerror}}]\label{cor:percopy}
+Fix $Y$ and write $Y^{\ot n}=Z_n+G_n+L_n$ as above, with $b_n/q_n\to0$
+and $\|L_n\|_F/\|Y\|_F^n\to0$. If $Z_n$ is a sum of $2^{o(n)}$
+restrictions of products of wires on $S$, then one of these products has
+weighted wire length at least $n\,w(Y)-o(n)$.
+\end{corollary}
+
+\begin{proof}[Proof from Theorem~\ref{thm:twoerror}]
+Since $D_{Y^{\ot n}}=D_Y^n$ and $\mathrm P(Y^{\ot n})=nw(Y)$, dividing
+by $n$ gives $\liminf\mathrm P(Z_n)/n\ge w(Y)$. If $Z_n=\sum_{i=1}^mV_i$,
+the sum is a restriction of the direct sum $\bigoplus V_i$: map each block
+to the common space at each point. By additivity,
+$\varphi_S(Z_n)\le m\max_i\varphi_S(V_i)$, so $H(Z_n)\le\max_iH(V_i)+
+\Delta(S)\log_2m$. Each $V_i$ is a restriction of a product of wires,
+and $H$ of a product of wires is its weighted wire length. With
+$\log_2m=o(n)$, the claim follows.
+\end{proof}
+
+For the unit equilateral triangle, every wire has length $1$. So
+\emph{sharing $n$ bits among the three vertices requires $3n/2-o(n)$ bits
+of wire capacity in some summand}, even when we allow both kinds of
+error. The cut ranks alone would only give $n-o(n)$. The cut
+$\{a\}\mid\{b,c\}$ forces some summand to carry about $n$ bits on the two
+wires at $a$, but the other two cuts may be served by other summands.
+
+\begin{exercises}
+\item Deduce from Theorem~\ref{thm:tworank} that if $Z\in\Z^{r\times
+  r}$ satisfies $Z\equiv\Iid\pmod{2}$, then $\rk_\Q Z=r$, and give a
+  direct proof.
+\item Show that the hypothesis on $b/q$ cannot be dropped. Let
+  $Z=\begin{pmatrix}1&-2^q\\-2^{-q}&1\end{pmatrix}$ and
+  $G=\begin{pmatrix}0&2^q\\0&0\end{pmatrix}$. Show that $\rk Z=1$, that
+  $Z\in2^{-q}\Z$ and $G\in2^q\Z$, and that $E=\Iid_2-Z-G$ has
+  $\|E\|_F=2^{-q}$. Generalize to $\Iid_r$ with $r$ even and
+  $\rk Z=r/2$. Compare with the bound of the theorem when $b=q$, and
+  conclude that the bound cannot be improved by a constant factor.
+  Finally, show that for $r=2$ the error cannot be smaller: if $\rk Z\le1$,
+  then $\|E\|_F\ge2^{-q}$. (\emph{Hint:} $2^qE$ is integral, and $E=0$
+  contradicts Exercise~1.)
+\item Prove the inequality $\prod\sigma_i\le(\frac1s\sum\sigma_i^2)^{s/2}$
+  used in Step~3. (\emph{Hint:} apply the inequality between the
+  arithmetic and geometric means to $\sigma_1^2,\dots,\sigma_s^2$.)
+\item Verify the cut ranks claimed in Example~\ref{ex:square}. More
+  generally, show that for every $2\times2$ matrix $C$ the rank of $T_C$
+  across $\{a,a'\}\mid\{b,b'\}$ is $\rk C$, and that across
+  $\{a,b\}\mid\{a',b'\}$ it is the number of nonzero entries of $C$.
+  Conclude that $T_C$ is a product of two wires after a change of basis
+  at the points exactly when $\rk C=1$ and $C$ has no zero entry. (See
+  \texttt{code/check\_ch8.py}.)
+\item \textbf{(C)} Generate random instances of
+  Theorem~\ref{thm:tworank}: take $Z$ the rounding of
+  $\Iid_r-G-E_0$ to $b$ binary places, for random integral $G$ and small
+  $E_0$. Compare $\rk Z$ with the bound.
+\item \textbf{(R)} Read the statement of Theorem~1.1 of the preprint \emph{Arithmetic tensor
+  geometry} and compare it with Theorems~\ref{thm:planar} and~\ref{thm:twoerror}. Then choose
+  the smallest case you can compute, for example a product of two wires on three points with
+  $q=1$, and test the two-error bound numerically. Report what you checked and what you could not.
+\end{exercises}
+
+\section{Field Traces: from Liouville to Tensors}
+
+Why would anyone care about errors divisible by $2^q$? The answer comes
+from the oldest argument in Diophantine approximation.
+
+\begin{theorem}[Liouville, 1844; \classical]\label{thm:liouville}\index{Liouville's theorem}\label{gl:liouville-s-theorem}
+Let $\alpha\in\R$ be algebraic of degree $d\ge2$. There is $c>0$ such
+that $|\alpha-p/q|\ge c/q^d$ for all integers $p$ and $q\ge1$.
+\end{theorem}
+
+\begin{proof}
+Let $f\in\Z[x]$ be the minimal polynomial of $\alpha$, of degree $d$. It
+has no rational roots, so $q^df(p/q)$ is a \emph{nonzero integer}, hence
+$|f(p/q)|\ge q^{-d}$. On the other hand $|f(p/q)|=|f(p/q)-f(\alpha)|\le
+M|p/q-\alpha|$ for $|p/q-\alpha|\le1$, where $M>0$ bounds $|f'|$ on
+$[\alpha-1,\alpha+1]$. So $c=\min(1,1/M)$ works. If $|p/q-\alpha|>1$, the
+claim holds because $c/q^d\le1$.
+\end{proof}
+
+The engine of the proof is: \emph{a nonzero integer has absolute value at
+least $1$}, and, in the form used for tensors, \emph{a nonzero integer
+divisible by $2^q$ has absolute value at least $2^q$}. In number fields
+one produces such integers by taking a trace. If $K$ is a number field
+with embeddings $\sigma:K\hookrightarrow\C$ and $\xi\in\mathcal O_K$,
+then $\operatorname{Tr}_{K/\Q}(\xi)=\sum_\sigma\sigma(\xi)\in\Z$. Lower
+bounds at one embedding fight upper bounds at the others.
+
+\begin{egs}
+\yes In $\Q(\sqrt2)$, $\operatorname{Tr}(3+5\sqrt2)=6$. In $\Q(\sqrt5)$,
+  $\frac{1+\sqrt5}2$ is an algebraic integer, a root of $x^2-x-1$, and its
+  trace is $1$.
+\no Integrality of $\xi$ is needed: in $\Q(\sqrt2)$,
+  $\operatorname{Tr}(\frac14)=\frac12$.
+\no An integral trace does not make $\xi$ integral. In $\Q(\sqrt2)$,
+  $\operatorname{Tr}(\frac12)=1$.
+\no The trace of a nonzero integer can be $0$, as for $\sqrt2$. The
+  Liouville argument needs a \emph{nonzero} trace, and this is one reason
+  for the multiplier $\xi$ below.
+\end{egs}
+
+For tensors, the preprint applies the same idea entrywise. What follows sketches its strategy. It is not a proof, and we have not
+checked the details. Let $T$ be a
+tensor over a number field $K$ such that $\iota(T)$ is extremely close to a
+product of shared indices $Y$ at one embedding $\iota$. The entrywise
+trace of $\xi T$ is
+\[
+  \operatorname{Tr}(\xi T)=\sum_\sigma\sigma(\xi)\,\sigma(T).
+\]
+The multiplier $\xi$ is chosen so that this trace is divisible by $2^q$
+(this produces $G$), so that the contribution of $\iota$ is preserved,
+and so that the contributions of all other archimedean places are
+suppressed, except at a selected set of places. (If $\iota$ is not real,
+its complex conjugate contributes too, and $\xi$ is close to $\frac12$ at
+both.) At the selected places, $T$ is assumed to be well approximated
+by tensors of \emph{small spectral value}, for example sums of cheap wire
+networks. Let $A$ be the sum of these approximations, multiplied by the
+values of $\xi$, and let $R$ collect the small errors. Then the trace is
+$G=Y+A+R$, so $Y=-A+G-R$. After rounding, $-A$ becomes the dyadic tensor
+$Z$, and the rounding error joins $-R$ to form $L$. This is exactly the situation of
+Theorem~\ref{thm:twoerror}. Taking tensor powers amplifies any gap
+between $w(Y)$ and the spectral bound at the other places, and that gap
+would contradict Corollary~\ref{cor:percopy}, which itself rests on a research claim.
+
+\begin{claimshade}
+The preprint's transfer theorems (its Theorems~16.4 and~16.7) \claim{}
+make this precise. The first treats approximations at archimedean places, and the
+second at places above a fixed prime, by polynomial families. Both use
+``polynomial certificates'': descriptions of the approximating tensors
+as specializations of integer polynomial families whose spectral bound
+holds at \emph{every} complex value of the parameters. This uniformity
+lets one move the parameters to control dyadic denominators without
+losing the bound. The precise hypotheses are long; we refer to the
+preprint.
+\end{claimshade}
+
+\begin{statusbox}
+\stline{Source} \emph{Arithmetic tensor geometry} (OpenAI, December 2026),
+Theorems~16.4 (archimedean places) and~16.7 (places above a prime).
+\stline{Status} Preprint, not refereed.
+\stline{Assumptions} Long, and not reproduced here. Polynomial certificates,
+whose spectral bound holds at every complex value of the parameters.
+\stline{Evidence} We have not checked the proofs, which rest on
+Theorems~\ref{thm:planar} and~\ref{thm:twoerror}. The arithmetic input,
+Liouville's principle that a nonzero integer has absolute value at least~$1$, is classical. Only
+the tensor part is new.
+\end{statusbox}
+
+\subsection*{Two later preprints: adelic comparison}
+Two further preprints from the same source develop the arithmetic side:
+\emph{Adelic comparison for tensors and Hodge filtrations} (dated 9 December 2026) and
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry} (14 December 2026).
+Their starting point is the \emph{product formula}. For a prime $p$ and a nonzero
+integer $c$, let $|c|_p=p^{-\operatorname{ord}_p c}$, where $p^{\operatorname{ord}_pc}$ is the
+largest power of $p$ that divides $c$. Then
+\[
+  |c|\cdot\prod_p|c|_p=1,\qquad\text{that is,}\qquad\sum_p\log\frac1{|c|_p}=\log|c| ,
+\]
+because both sides count the prime factors of $c$. How much of this survives for
+matrices and tensors, where rank can drop modulo $p$? For matrices there is a clean answer,
+which the second preprint takes as its model. We prove it here.
+
+Every integer matrix $T$ of rank $r>0$ can be brought, by invertible integer row and column
+operations, to a diagonal matrix with nonzero diagonal entries $d_1\mid d_2\mid\dots\mid d_r$
+and zeros elsewhere (the \emph{Smith normal form}). The product $d_1\cdots d_r$ is, up to sign, the
+greatest common divisor of the $r\times r$ minors of $T$. The rank of $T$ modulo $p$ is the
+number of $d_j$ not divisible by $p$.
+
+\begin{proposition}[\provedhere; the matrix case of the second preprint]\label{prop:smithcomparison}
+Let $T$ be an integer matrix of rank $r>0$ with Smith invariants $d_1,\dots,d_r$, and let
+$\|T\|_F$ be the Euclidean norm of its entries. For every $\lambda>0$,
+\[
+  \sum_p\log\frac{r}{\sum_{j=1}^r|d_j|_p^{\lambda}}\ \le\ \lambda\log\|T\|_F .
+\]
+For $r=1$ and $T=(c)$ this is the product formula, with equality.
+\end{proposition}
+
+Only the finitely many primes dividing $d_r$ contribute. As $\lambda\to\infty$, the term
+at $p$ tends to $\log(r/\rk_{\F_p}T)$, the loss of rank modulo $p$ (if $p$ does not divide every entry). For finite $\lambda$
+it also counts how deeply $p$ divides the $d_j$.
+
+\begin{proof}
+Fix $p$ and write $e_j=\operatorname{ord}_pd_j$, so $|d_j|_p^\lambda=e^{-\lambda e_j\log p}$. The logarithm is
+concave, so by Jensen's inequality the logarithm of an average is at least the average of the
+logarithms:
+\[
+  \log\Bigl(\frac1r\sum_j|d_j|_p^\lambda\Bigr)\ \ge\ -\frac\lambda r\sum_je_j\log p .
+\]
+So the term at $p$ is at most $\frac\lambda r\log|d_1\cdots d_r|_p^{-1}$. Summing over $p$
+and using the product formula for $d_1\cdots d_r$, the left side is at most $\frac\lambda r\log|d_1\cdots
+d_r|$. Now $d_1\cdots d_r$ divides every $r\times r$ minor, and some minor $\det N$ is nonzero, so
+$|d_1\cdots d_r|\le|\det N|$. By Hadamard's inequality $|\det N|$ is at most the product of the
+lengths of the rows of $N$, and by the inequality of arithmetic and geometric means that product
+is at most $(\|N\|_F^2/r)^{r/2}\le\|T\|_F^r$. Hence the left side is at most
+$\frac\lambda r\cdot r\log\|T\|_F$. For $r=1$ both inequalities are equalities.
+\end{proof}
+
+For example, $\operatorname{diag}(1,p^m)$ loses $\log\bigl(2/(1+p^{-m\lambda})\bigr)$ at $p$, although its
+entries have no common factor. \texttt{code/adelic.py} tests the proposition on random
+integer matrices. For tensors with three or more indices there is no Smith normal form. The
+preprints replace $\log r$ by a geometric functional $H$, which is defined on tensors placed in the
+plane, as in \S\S5--6, and the denominator by random \emph{local} functionals at each prime.
+
+\begin{statusbox}
+\stline{Source} \emph{Adelic comparison for tensors and Hodge filtrations} (OpenAI, dated
+9 December 2026, ``December 11, 2026 edition''), Theorems~A.1 and~H.1. \emph{Simultaneous adelic
+comparison and arithmetic tensor geometry} (OpenAI, 14 December 2026), Theorem~1.3.
+\stline{Status} Preprints, not refereed.
+\stline{Assumptions} The first works over a totally imaginary number field and constructs, for each
+$\lambda>0$, a law of local functionals at each place. The second uses one geometric functional and
+one law per prime for every tensor with algebraic integer entries and every scale $\lambda$. It bounds
+the total expected loss by $\lambda$ times the average of $\log\|\sigma T\|_F$ over the embeddings
+$\sigma$. The application to Hodge filtrations in the first has long further hypotheses.
+\stline{Evidence} Both build on the preprint behind Theorems~\ref{thm:planar}
+and~\ref{thm:twoerror}. We have checked only the matrix case,
+Proposition~\ref{prop:smithcomparison}, which is elementary.
+\end{statusbox}
+
+\begin{exercises}
+\item Compute both sides of Proposition~\ref{prop:smithcomparison} for
+  $T=\begin{pmatrix}2&0\\0&6\end{pmatrix}$ and for $T=\begin{pmatrix}2&4\\6&8\end{pmatrix}$.
+  (\emph{Hint:} for the second, first find the Smith invariants from the gcd of the entries and the
+  determinant.) For which $\lambda$ is the inequality closest to an equality?
+\item Use Theorem~\ref{thm:liouville} to show that
+  $\sum_{n\ge1}10^{-n!}$ is transcendental. (The theorem assumes
+  $d\ge2$, so show separately that the number is irrational.)
+  (\emph{Hint:} the partial sum up to $N$ is $p/q$ with $q=10^{N!}$, and
+  the rest of the series is less than $2\cdot10^{-(N+1)!}=2q^{-(N+1)}$.
+  For irrationality, look at the decimal expansion.)
+\item Let $K=\Q(\sqrt2)$ and $0\ne\xi=a+b\sqrt2\in\Z[\sqrt2]$. Show that if
+  $|\xi|$ is tiny then $|\overline\xi|=|a-b\sqrt2|$ is large, using
+  $\xi\overline\xi\in\Z\setminus\{0\}$. This is the scalar prototype of
+  ``approximation at one place constrains the others''.
+\item Let $T\in\Q(i)^{2\times2\times2}$. Show that
+  $\operatorname{Tr}_{\Q(i)/\Q}(T)=T+\overline T$ entrywise, and
+  compute it for each term of the complex decomposition
+  \eqref{eq:galoispair} of the rotation tensor. What do you recover?
+\end{exercises}
+
+\section{Arithmetic Tensor Geometry in 2026: A Guide for the Reader}
+
+In this book we have used ``arithmetic tensor geometry'' for a
+meeting point of multilinear algebra, algebraic geometry and arithmetic.
+Since December 2026 the phrase also names the specific framework of
+Sections~5--7. For the reader who meets it in the literature or the
+press, here is a short account.
+
+\subsection*{The timeline}
+\begin{itemize}
+\item \emph{1986--1991.} Strassen develops the asymptotic spectrum in
+  three papers (FOCS 1986; \emph{J. reine angew. Math.} 1987, 1988,
+  1991), motivated by matrix multiplication.
+\item \emph{2018--2026.} The quantum functionals of Christandl, Vrana and
+  Zuiddam; the polynomial characterization of asymptotic rank; and the
+  Wigderson--Zuiddam survey (\emph{Bull. Amer. Math. Soc.} 2026), which
+  organizes the theory for a broad audience.
+\item \emph{24 November 2026.} OpenAI posts \emph{Euclidean geometry in the
+  asymptotic spectrum of tensors}. It places tensor legs in metric
+  spaces and proves (it claims) that spectral points induce nonpositively
+  curved (CAT(0)) geometries. It also derives the \emph{diagonal law}\index{diagonal law}\label{gl:diagonal-law}: on
+  a Euclidean flat, the cost $\delta(V)$ of one bit shared by the points
+  of $V$ must be the mean width $W(V)$. In the plane this is
+  $\Delta(V)$, by Proposition~\ref{prop:width}.
+\item \emph{December 2026.} \emph{Arithmetic tensor geometry} (dated
+  9 December, released with a batch of manuscripts about 12 December).
+  It extends the diagonal law from whole flats to convex regions, and adds
+  the two-error comparison and the number-field transfer theorems
+  sketched above.
+\item \emph{9--14 December 2026.} Two preprints on \emph{adelic comparison} extend the product
+  formula from numbers to tensors, first over totally imaginary fields and then with one law per
+  prime for all tensors (\S7).
+\end{itemize}
+
+\subsection*{What is claimed, and what is known}
+The surrounding preprints claim major consequences. Among them are that
+the matrix multiplication exponent is $\omega=9/4$ (which would rule out
+$\omega=2$), and proofs of several famous conjectures in complexity
+theory and number theory. According to their authors the documents are
+``raw research data, rather than polished academic papers'', and they
+are reported to have been produced largely by an AI system. As of this
+writing (December 2026) none of them has been refereed. The repository
+labels the manuscript the ``December 11, 2026 edition''.
+
+Two developments deserve mention (checked 30 December 2026). First, the
+repository reports formal proofs in the Lean proof assistant of some of
+these results. Among them are the Euclidean costs in finite dimensions,
+the diagonal law, and $\omega=9/4$. For \emph{Arithmetic tensor geometry} it says
+that the formal statements do not cover the paper's general tensor
+bounds, so Theorem~\ref{thm:twoerror} is not among them. We have not run
+these proofs ourselves. Second, specialists have begun to use the results. Vrana
+and Zuiddam, in the preprint behind Theorem~\ref{thm:connected}, cite the
+upper bound $\omega\le9/4$ as a result of 2026. Some formalizations
+have also been replayed by independent mathematicians. Those who did so
+cautioned that a proof that compiles does not establish that the formal
+statements match the claims in the papers. None of this replaces a
+referee, and reactions range from enthusiasm to reserve.
+
+\subsection*{Independent work, December 2026}\index{Alp\"oge, L.}\index{Eto, T.}
+Others have begun to analyse the preprints. Here is what bears on this
+chapter (checked 30 December 2026). All of it consists of preprints, none refereed.
+\begin{itemize}
+\item \emph{A second development.} On 7 December 2026 Levent Alp\"oge
+  announced $41$ results, among them the extended Riemann hypothesis,
+  obtained with an anonymous colleague and Claude. The proofs are written
+  in Lean, with coded identifiers. Sutherland has published a readable edition
+  of them. He reports that every check passes and that every proof uses only the
+  standard axioms of Lean. He adds that whether the statements say what is intended
+  is a separate question, which the checks do not settle. One of the authors of this book is
+  also Claude, the AI system of Anthropic. We know that work only from
+  the public sources cited here.
+\item \emph{An analysis of the axioms.} Eto (2026) compares the two
+  developments. Without additivity under direct sums, the geometric laws
+  already imply the diagonal law, which he calls the mean-width law, and
+  adding that additivity is equivalent to Strassen's spectral structure. The cut
+  average \eqref{eq:gaussianwidth} satisfies all the laws except that
+  additivity (compare Example~\ref{ex:line}). Eto shows that it violates
+  the arithmetic estimate that the proofs need, already for two primes.
+  Whether the full set of laws implies that estimate is, he says,
+  open. On integer tensors, Alp\"oge's arithmetic preorder is the
+  two-error preorder of ATG. Example~\ref{ex:square} comes from this paper,
+  and parts of it are formalized in Lean.
+\item \emph{A reformulation.} Bryant and Tupper (2026) restate the Euclidean theory with
+  diversities (\S5).
+\item \emph{Rank under two errors.} Gao (2026) studies the approximation
+  problem behind Theorem~\ref{thm:tworank} (\S6).
+\item \emph{Conditional uses.} Some preprints already build on the
+  claims. Jin and Vassilevska Williams (2026) state the running time of
+  an algorithm as $n^{9/4+o(1)}$, taking $\omega=9/4$ from the preprints.
+  He (2026) proves the regularity conjecture for Diophantine quadruples
+  assuming two comparison results of the framework, and Jia Li (2026)
+  deduces the Chowla--Milnor conjecture from one of its theorems on
+  $L$-values. Nie (2026) uses the Euclidean theory to find the largest possible asymptotic rank of
+  tight tensors (\S4). Such results stand or fall with the claims they use.
+\item \emph{Related results.} Yan and Gan (2026) find the growth rate of
+  the slice rank needed to approximate tensor powers, modulo prime powers
+  and in norm. Methawisal (2026) shows that a tensor of large slice rank
+  keeps a proportional slice rank on a subtensor of linear size. Zhu, Ren
+  and Liu (2026) use the Euclidean theory for lower bounds on restricted
+  partition rank, where a tensor is decomposed across prescribed cuts.
+\end{itemize}
+
+The labels introduced at the start of the chapter sort its results as
+follows.
+\begin{enumerate}
+\item \classical{} and \recent: the theory of \S\S1--4, apart from the
+  results labelled there as research claims, and Liouville's theorem.
+\item \provedhere: Theorems~\ref{thm:addmult} and~\ref{thm:barrier}, which
+  use only Strassen's duality theorem; Theorems~\ref{thm:tau} and~\ref{thm:laser} on
+  matrix multiplication, which use duality and the theorem of Salem and Spencer;
+  Theorem~\ref{thm:capset} on cap sets; and the elementary results of \S\S5--7, namely the cut
+  ranks, Propositions~\ref{prop:width} and~\ref{prop:average}, the
+  gallery, Theorem~\ref{thm:tworank} and Proposition~\ref{prop:smithcomparison}. They need no trust in any
+  preprint, only in the proofs given here, which the reader can check. The case of three points of
+  Theorem~\ref{thm:planar} also needs no preprint: it follows from the quantum functionals
+  (Example~\ref{ex:triangle}).
+\item \claim: Theorems~\ref{thm:connected}, \ref{thm:planar}
+  and~\ref{thm:twoerror}, the transfer theorems, the adelic comparison theorems, and everything deduced
+  from them, such as Corollary~\ref{cor:percopy}.
+\item Outside the scope of this book: the claimed consequences for
+  $\omega$ and for classical conjectures. We make no claims about them.
+\end{enumerate}
+
+\subsection*{Provenance of the research claims}
+Preprints change between versions, so the table records the version
+we used and the numbering in it. ``ATG'' is the preprint \emph{Arithmetic
+tensor geometry}, dated 9 December 2026 and labelled ``December 11,
+2026 edition'' in its repository. ``EG'' is \emph{Euclidean geometry in
+the asymptotic spectrum of tensors}, posted 24 November 2026. ``AC'' is \emph{Adelic
+comparison for tensors and Hodge filtrations} (dated 9 December 2026), and ``SAC'' is
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry} (14 December 2026). All four are attributed to
+OpenAI. Full references are in the Further Reading.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Here & Source & Number there\\
+\midrule
+Theorem~\ref{thm:planar} & ATG, building on EG & ATG, Thm.~1.1; EG, Thms.~1.1, 5.3\\
+Theorem~\ref{thm:twoerror} & ATG & ATG, Thm.~1.1\\
+Theorem~\ref{thm:tworank} & ATG & ATG, Thm.~2.1\\
+Field extension, \S2 & Strassen 1988; ATG & Thm.~3.10; Prop.~3.1\\
+Transfer theorems, \S7 & ATG & ATG, Thms.~16.4, 16.7\\
+Adelic comparison, \S7 & AC; SAC & AC, Thms.~A.1, H.1; SAC, Thm.~1.3\\
+Proposition~\ref{prop:smithcomparison} & SAC (matrix case) & SAC, \S1; proof in \S1.2\\
+Curvature (CAT(0)), \S8 & EG & EG, Thm.~4.3\\
+Diagonal law, \S8 & EG; ATG & EG, Thm.~5.3; ATG, Thm.~4.2\\
+Theorem~\ref{thm:connected} & Vrana--Zuiddam (2026), v1 &
+  Thm.~1.1 ($=$ Thm.~3.1)\\
+Exercise~7 of \S3 & the same & Cor.~1.2 and the text after it\\
+Value of $T_C$, \S6 & Eto (2026), v1 & Thm.~7.8\\
+Rank $14$ of $M_{\langle2\rangle}\oplus M_{\langle2\rangle}$, \S2 &
+  Rupniewski (2022) & Thm.~1.0.3(iii), over $\C$\\
+Generic additivity, \S2 & Jianze Li (2026), v1 & Thms.~1.1, 1.2\\
+Tight tensors, \S4 & Nie (2026), version~1.0 & Thm.~1.1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table says where a statement comes from. It does not say that we have
+checked the proof there. One entry is indirect: we cite Theorem~3.10 of Strassen (1988) as it is quoted by Christandl, Vrana and
+Zuiddam (arXiv:1709.07851v3, Remark~1.3) and in ATG.
+Checking a long argument is itself mathematics. Many claims of this
+chapter can be tested in small cases, and the exercises marked (C)
+invite you to do so.
+
+\begin{exercises}
+\item Explain, using \eqref{eq:spectralsandwich}, why exhibiting a
+  single spectral point $\varphi$ with $\varphi(M_{\langle2\rangle})>4$
+  would prove $\omega>2$.
+\item On the unit equilateral triangle, compute the value
+  $\varphi_S(M_{\langle n\rangle})$ predicted by
+  Theorem~\ref{thm:planar}. Why does the triangle alone give no
+  information beyond $\omega\ge2$? (The preprints use a different
+  geometry, a tripod of three unit arms, for their bound on $\omega$.)
+\item Read Wigderson and Zuiddam, \S1.4 and \S4.6, and write a one-page
+  summary of how Strassen's duality is related to linear programming
+  duality and to the Positivstellensatz.
+\item \textbf{(E)} Using the W tensor as the example, explain the difference between rank, border rank and asymptotic rank. Why is each one at most the previous one?
+\item \textbf{(R)} Choose one open problem of \S3 of Chapter~\ref{ch:outlook}, find the most recent paper on it, and write two pages: what is known, what the last improvement was, and which method of this chapter it uses.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+For large powers the rotation tensor\index{rotation tensor} forgets the field. Over $\R$ it has rank $3$ and
+border rank $3$, but $T\ot T\cong T\oplus T$ and $\widetilde\rk_\R(T)=2$, the same as over $\C$
+(Example~\ref{ex:rotasymp}). The arithmetic that decided the rank of one copy
+costs nothing in the limit. In Part~B arithmetic comes back in another form. It no longer asks whether a decomposition
+exists over a field, but how well a tensor over a number field can be approximated at one place
+when it is controlled at the others. The matrix case is proved here; for tensors these statements are research claims.
+
+\section*{Summary}
+\begin{itemize}
+\item \emph{Part A.} Restriction orders tensors into a semiring. Asymptotic rank and subrank
+  measure large powers. Strassen's duality theorem (Theorem~\ref{thm:duality}) describes both by the
+  asymptotic spectrum, whose known points are the flattening ranks, support functionals and
+  quantum functionals.
+\item The spectrum explains the tau theorem and the laser method for matrix multiplication
+  (Theorems~\ref{thm:tau} and~\ref{thm:laser}), barriers for such methods, Shannon capacity, and the
+  slice rank bound for cap sets (Theorem~\ref{thm:capset}).
+\item \emph{Part B.} Tensors on points in the plane have proved cut rank bounds
+  (Propositions~\ref{prop:width} and~\ref{prop:average}) and a proved rank bound with two errors
+  (Theorem~\ref{thm:tworank}). The 2026 preprints claim planar spectral functionals, a two-error
+  bound and transfer theorems for number fields. These are research claims; see the status boxes and \S8.
+\end{itemize}
+\noindent\emph{Next.} Chapter~9 collects the main results of the book and the open problems.

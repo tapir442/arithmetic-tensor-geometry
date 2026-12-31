@@ -1,0 +1,251 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{PREFACE}{PREFACE}
+
+A matrix has one rank. It is the same whether we compute it over the
+rational numbers, the real numbers, or the complex numbers, because
+Gaussian elimination never leaves the field in which the entries live.
+Add one more index, and this comfortable fact breaks down. The
+$2\times2\times2$ array whose two slices are
+\[
+  \begin{pmatrix}1&0\\0&1\end{pmatrix}
+  \quad\text{and}\quad
+  \begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\]
+can be written as a sum of two ``rank one'' arrays over $\C$, but over
+$\R$ it needs three. Over the finite field $\F_p$ it needs two exactly
+when $p\equiv 1 \pmod 4$. Which field we work over has become part of
+the answer.
+
+This book is about that phenomenon. By \emph{arithmetic tensor
+geometry} we mean the study of tensors through the polynomial equations
+they satisfy, with constant attention to the field of definition:
+$\Q$, $\R$, $\C$, the finite fields $\F_q$, and the extensions between
+them. We use the phrase as a convenient label for a meeting point of
+three classical subjects:
+\begin{itemize}
+  \item \emph{multilinear algebra}, which supplies the objects
+    (tensors, flattenings, rank);
+  \item \emph{algebraic geometry}, which supplies the language
+    (varieties such as the Segre variety and its secant varieties,
+    ideals, Gröbner bases);
+  \item \emph{arithmetic}, which supplies the questions (Is this
+    decomposition defined over $\Q$? How many tensors over $\F_q$ have
+    rank $3$? Is this number a square?).
+\end{itemize}
+Since December 2026 the phrase has also named a specific research
+framework. A series of preprints places the factors of a tensor at
+points of the Euclidean plane and builds on Volker Strassen's theory of
+the \emph{asymptotic spectrum of tensors} to compare approximations at
+different places of a number field. Chapter~8 introduces Strassen's
+theory and that framework, and is explicit about which of its results
+are classical and which are, as of this writing, unrefereed claims.
+
+\subsection*{The title, and who this book is for}
+The words ``for undergraduates'' in the title need an explanation. ``For dummys'' would have been more honest, but a large
+publishing house has a well-known series of nearly that name, and we did not want to borrow it. So ``for undergraduates'' describes the
+level and not the purpose. This is not a real textbook. It was not written for a course, and it has not been tried out on
+students. It records how its first author, starting as one of the dummies, tried to understand the subject, and it is for everyone who
+wants to try the same.
+
+What you need is what undergraduates in mathematics or computer science learn early: linear algebra and a first course in abstract
+algebra, with groups, rings, fields, ideals, and the basic theory of field
+extensions. No algebraic geometry is assumed. The few facts about
+Gröbner bases we need are recalled where they are used, in the spirit
+of Cox, Little and O'Shea's \emph{Ideals, Varieties, and Algorithms},
+which is the natural companion volume.
+
+\subsection*{Examples and counterexamples}
+Every definition is followed by a short list. Items marked \yesmark
+satisfy the definition or show it at work. Items marked \nomark fail it,
+or refute a tempting misreading of it. Two arrays recur in these lists:
+$t_{ijk}=ijk$, the simplest interesting tensor of rank one, and
+$t_{ijk}=i+j+k$, which looks just as harmless and is not. Try to decide
+each item yourself before reading the reason.
+
+The $2\times2\times2$ array at the start of this preface, the \emph{rotation tensor}, accompanies the whole book. Near its end, each of
+Chapters 1--8 has a short section, \emph{The Arithmetic Perspective}, that asks what the
+chapter says about this one tensor when the field changes.
+
+\subsection*{How the book is organized}
+Chapter~1 introduces tensors as arrays and as multilinear maps, and
+characterizes rank-one tensors by the $2\times2$ minors of their
+flattenings. Chapter~2 defines tensor rank and shows, through the
+$2\times2\times2$ case and Strassen's algorithm, that rank depends on
+the field. Chapter~3 studies the Segre variety, the geometric home of
+rank-one tensors, and computes its ideal by elimination. Chapter~4
+introduces border rank, secant varieties, and Cayley's hyperdeterminant,
+which turns the rank question for $2\times2\times2$ tensors into the
+question whether a number is a square. Chapter~5 counts tensors of each
+rank over a finite field. Chapter~6 treats symmetric tensors, binary
+forms, and Sylvester's algorithm for Waring decompositions, and shows how
+the Waring rank over $\F_p$ depends on $p$. Chapter~7
+collects the algorithms of the book, proves that computing rank is
+NP-hard over every field, and proves Kruskal's theorem on unique
+decompositions.
+Chapter~8 passes from one tensor to many copies of it: asymptotic rank
+and subrank, Strassen's asymptotic spectrum and duality theorem with
+applications to matrix multiplication and cap sets, tensors
+placed in the plane, and the stability of rank under two kinds of
+arithmetic error.
+Chapter~9 looks back over the book, describes applications outside
+mathematics, and collects the open problems and some projects. Each chapter ends with a
+short summary. Appendix~C is a glossary, Appendix~D solves selected exercises, and an index follows the Further Reading.
+
+Chapters 1--3 form the core. Chapters 4, 5 and 6 depend on them but
+only lightly on each other, and Chapter~7 can be read alongside the
+others. Chapter~8 uses Chapters 1, 2 and 4 (flattenings, rank, border
+rank). A one-semester course could cover Chapters 1--5 and parts of 6.
+A course with a complexity emphasis could replace Chapters 5 and 6 by
+Chapter~8.
+\begin{center}
+\begin{tikzpicture}[x=1.9cm,y=1.2cm,
+    ch/.style={draw,rounded corners=2pt,minimum width=1.25cm,minimum height=0.5cm,font=\small},
+    dep/.style={-{Stealth[length=4pt]}}]
+  \node[ch] (c1) at (0,0) {Ch.~1}; \node[ch] (c2) at (1,0) {Ch.~2};
+  \node[ch] (c3) at (2,0) {Ch.~3};
+  \node[ch] (c4) at (1,-1.3) {Ch.~4}; \node[ch] (c5) at (2,-1.3) {Ch.~5};
+  \node[ch] (c6) at (3,-1.3) {Ch.~6};
+  \node[ch] (c7) at (3.5,0) {Ch.~7}; \node[ch] (c8) at (1,-2.6) {Ch.~8};
+  \draw[dep] (c1)--(c2); \draw[dep] (c2)--(c3);
+  \draw[dep] (c3)--(c4); \draw[dep] (c3)--(c5); \draw[dep] (c3)--(c6);
+  \draw[dep] (c4)--(c8);
+  \draw[dep,dashed] (c3)--(c7);
+  \draw[dashed,gray] (-0.45,0.45) rectangle (2.45,-0.45);
+  \node[font=\scriptsize,gray,anchor=south west] at (-0.45,0.45) {the core};
+\end{tikzpicture}
+\end{center}
+An arrow from one chapter to another means that the second uses the first. Chapter~7, dashed, can be read alongside the others, and
+Chapter~9 looks back on all of them.
+
+The chapters can also be read as stages of one investigation, in which each chapter takes up a question that an earlier one leaves
+open. Three threads run through it: the \emph{geometry} of decompositions (G), the \emph{field} over which they exist (F), and
+the passage from exact rank to \emph{limits} and to many copies (L).
+\begin{center}
+\small
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Ch. & Question & G & F & L\\
+\midrule
+1 & What is a tensor, and which tensors are the simplest? & $\bullet$ & & \\
+2 & How many of the simplest ones are needed, and over which field? & & $\bullet$ & \\
+3 & Which equations describe the simplest tensors? & $\bullet$ & & \\
+4 & What do sums of them look like, and what happens in a limit? & $\bullet$ & $\bullet$ & $\bullet$\\
+5 & How often does each rank occur over a finite field? & & $\bullet$ & \\
+6 & What changes if the tensor and its terms are symmetric? & $\bullet$ & $\bullet$ & \\
+7 & Can we compute the rank, and why is it hard? & $\bullet$ & $\bullet$ & \\
+8 & Does the answer become simpler for many copies? & & $\bullet$ & $\bullet$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Exercises and computing}
+Every chapter opens with a short list of what it teaches, and every
+section ends with exercises. Most are pencil-and-paper; three kinds are marked.
+Those marked \textbf{(C)} ask for a computer, and each of Chapters 1--8 has at least three of them.
+Where a script in the repository checks the answer, the exercise names it.
+Those marked \textbf{(E)} ask you to explain an idea in your own words, without new computation.
+Those marked \textbf{(R)} are research-oriented: they ask you to find and read a paper, and to
+report on it in a page or two.
+Exercises marked with a dagger, \textsuperscript{\dag}, are solved in Appendix~D.
+
+We use Python with the SymPy
+library throughout, because both are free and run anywhere. Readers who
+prefer Macaulay2, Sage, or Singular will have no difficulty translating.
+Appendix~A collects the code used in the text, and Appendix~B is a map of
+the literature, by date and by thread. Every numerical claim in
+this book (the counts of Chapter~5, the decompositions of Chapters 2
+and 6, the eliminations of Chapters 3 and 7) has been checked by such a
+computation.
+
+\subsection*{How this book was written and checked}
+The book was written by a mathematically inclined computer scientist together with an AI model,
+Claude, made by Anthropic. Most of the first drafts, proofs and scripts
+came from the model; the human author chose the topics, asked the
+questions and decided what went in. Such a model writes fluent
+mathematics, and fluent mathematics can be wrong in ways that are hard
+to see: a plausible but false bound, a reference to a paper that says
+something slightly different, a proof that skips the one hard case. We
+have tried to guard against this in four ways, and the reader should
+know exactly how far each one goes.
+\begin{enumerate}
+\item \emph{Computation.} Every numerical claim, and every finite case
+  of a general statement that can be tested, is checked by a script in
+  the repository (Appendix~A). The scripts are run by an automated test
+  suite. A computation confirms the cases it covers and nothing more.
+\item \emph{Sources.} Statements attributed to the literature were
+  compared with the original papers or, where we could not obtain them,
+  with their published abstracts or, for a few older or unpublished works, with how later papers
+  cite them. Results from the 2026 preprints in
+  Chapter~8 carry the status labels explained there, and claimed theorems are set in grey.
+\item \emph{Rereading.} Every chapter was read again, critically, in the
+  manner of a referee, and the errors found were corrected. Among them
+  were a citation of the wrong paper by the right author, a bound stated
+  as an equality where only an inequality holds, and a bug in a test
+  script that made a check pass vacuously. All three are the kind of
+  mistake one should expect.
+\item \emph{What has not been done.} No part of the book has been
+  refereed, and these rereadings were made by the same AI model that
+  wrote the drafts. Most proofs follow published ones. The following
+  are ours, or are our own versions of standard arguments, and they
+  deserve the most scrutiny: Lemma~\ref{lem:split2}, the encoding of
+  equations by points and lines in
+  Lemma~\ref{lem:configuration}, and the hashing argument in the proof of
+  Lemma~\ref{lem:diagonal}.
+
+  For these three we went further. Each proof was reread line by line,
+  and each was tested by \texttt{code/verify\_proofs.py}. The script checks the
+  lemma on all families of at most six rank-one $2\times2$ matrices, at most five
+  rank-one $2\times3$ matrices and at most four rank-one $2\times2\times2$ tensors
+  over $\F_2$, and on $30\,000$ random families in each of four formats over $\F_2$
+  and $\F_3$. It finds \emph{all} rank three completions of the partial
+  matrices for several small systems, treating every star as an
+  unknown, and compares them with the solutions over $\F_2$, $\F_3$,
+  $\F_5$, $\F_7$. For the hashing argument it verifies the
+  identities, the independence of the hash values and the count of
+  pairs for $N\le3$, and it runs the construction. No error was found. But this is
+  still a check by the model that wrote the proofs, and by computer in small
+  cases. A reader's independent check is worth more.
+\end{enumerate}
+Corrections are welcome. The cover's advice applies throughout: check
+anything you rely on against the original sources.
+
+\subsection*{A word on style}
+We prefer examples to generality. Most theorems are first met in the
+smallest case where they are interesting, usually $2\times2\times2$
+tensors or binary cubics, and only then stated in general. When a proof
+in the general case would take us too far afield, we say so and give a
+reference.
+
+\newpage
+\subsection*{Topic Guide}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.05cm,
+  top/.style={draw=black!55,fill=white,rounded corners=1.5pt,font=\small,align=center,
+    text width=3.6cm,inner sep=2pt,minimum height=0.5cm},
+  hd/.style={top,fill=black!10,font=\small\bfseries},
+  e/.style={-{Stealth[length=4pt,width=3pt]},black!60,line width=0.5pt}]
+  \node[hd] (ta) at (0,0) {Tensor algebra};
+  \node[top] (tr) at (0,-1) {Tensor rank};
+  \node[hd] (ag) at (-2.8,-2.3) {Algebraic geometry};
+  \node[top] (sg) at (-2.8,-3.3) {Segre variety};
+  \node[top] (sv) at (-2.8,-4.3) {Secant varieties};
+  \node[top] (br) at (-2.8,-5.3) {Border rank};
+  \node[hd] (ar) at (2.8,-2.3) {Arithmetic};
+  \node[top] (fe) at (2.8,-3.3) {Field extensions};
+  \node[top] (ff) at (2.8,-4.3) {Finite fields};
+  \node[top] (wr) at (2.8,-5.3) {Waring rank};
+  \node[hd] (co) at (0,-6.6) {Computation};
+  \node[top] (ra) at (0,-7.6) {Rank algorithms};
+  \node[top] (ct) at (0,-8.6) {Complexity theory};
+  \node[hd] (at) at (0,-9.8) {Asymptotic theory};
+  \node[top] (ss) at (0,-10.8) {Strassen's spectrum};
+  \node[top,text width=4.7cm] (atg) at (0,-11.8) {Arithmetic tensor geometry};
+  \foreach \a/\b in {ta/tr,ag/sg,sg/sv,sv/br,ar/fe,fe/ff,ff/wr,co/ra,ra/ct,ct/at,at/ss,ss/atg}
+    \draw[e] (\a)--(\b);
+  \draw[e] (tr.south)--(0,-1.65)-|(ag.north);
+  \draw[e] (tr.south)--(0,-1.65)-|(ar.north);
+  \draw[e] (br.south)|-(0,-5.95)--(co.north);
+  \draw[e] (wr.south)|-(0,-5.95)--(co.north);
+\end{tikzpicture}
+\end{center}

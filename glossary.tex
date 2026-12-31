@@ -1,0 +1,135 @@
+\chapter{Glossary}\label{app:glossary}
+
+Short reminders of the main terms, in alphabetical order. The page number points to the
+definition or to the first substantial use. The notation is listed in Appendix~A, and the
+index lists every term with its pages.
+
+\newcommand{\gl}[3]{\item[#1] #3\ \textit{(p.~\pageref{gl:#2})}}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=0.5ex,font=\normalfont\bfseries]
+\gl{Alternating least squares}{alternating-least-squares}{A numerical method for decompositions: fix all
+  factors but one, solve a linear least-squares problem for it, and cycle.}
+\gl{Asymptotic rank}{asymptotic-rank}{$\widetilde\rk(T)=\lim_n\rk(T^{\ot n})^{1/n}$, the growth rate
+  of the rank of the powers of $T$.}
+\gl{Asymptotic rank conjecture}{asymptotic-rank-conjecture}{Strassen's conjecture that a concise tight
+  $n\times n\times n$ tensor has asymptotic rank $n$. It implies $\omega=2$.}
+\gl{Asymptotic restriction}{asymptotic-restriction}{$S\lesssim T$: $S^{\ot n}$ is a restriction of
+  $\langle2^{o(n)}\rangle\ot T^{\ot n}$.}
+\gl{Asymptotic spectrum}{asymptotic-spectrum}{The set $\Delta(k)$ of all spectral points.}
+\gl{Asymptotic subrank}{asymptotic-subrank}{$\widetilde{\operatorname Q}(T)$, the growth rate of
+  the subrank of the powers of $T$.}
+\gl{Binary form}{binary-form}{A homogeneous polynomial in two variables. Binary forms of
+  degree $d$ are the symmetric $2\times\dots\times2$ tensors with $d$ factors.}
+\gl{Biseparable tensor}{biseparable-tensor}{A $2\times2\times2$ tensor $u\ot M$ with $u\ne0$ and $M$ invertible, or the same with another
+  factor split off. It has rank~$2$.}
+\gl{Border rank}{border-rank}{The least $r$ such that $T$ is a limit of tensors of rank at most
+  $r$. Over any field it is defined algebraically, by power series in~$\varepsilon$.}
+\gl{Cap set}{cap-set}{A subset of $\F_3^n$ that contains no three distinct points on a line.}
+\gl{Catalecticant}{catalecticant}{The Hankel matrix $H_r(f)$ of the coefficients of a binary form
+  $f$. Its kernel gives Waring decompositions (Sylvester's theorem).}
+\gl{Completion}{completion-of-a-partial-matrix}{A matrix obtained from a partial matrix by
+  replacing every star by an element of the field.}
+\gl{Connected family}{connected-family}{A family of vectors that cannot be divided into two
+  nonempty parts whose spans meet only in~$0$.}
+\gl{Diversity}{diversity}{A function $\delta$ on finite sets of points, vanishing exactly on sets
+  of at most one point, with $\delta(I\cup J)\le\delta(I)+\delta(J)$ when $I\cap J\ne\emptyset$; the mean width is one.}
+\gl{Fekete's lemma}{fekete-s-lemma}{If $a_{m+n}\le a_m+a_n$, then $\lim a_n/n=\inf a_n/n$. It
+  shows that asymptotic rank and subrank are well defined.}
+\gl{Flattening}{flattening}{The matrix obtained from a tensor by grouping two of its three
+  indices into one.}
+\gl{Galois descent}{galois-descent}{The Galois group permutes the terms of a unique minimal
+  decomposition. If it fixes every term, the decomposition is defined over the smaller field.}
+\gl{Generic rank}{generic-rank}{The rank of a general tensor of a given format over $\C$: the
+  least $r$ for which $\sigma_r$ is the whole space.}
+\gl{GHZ tensor}{ghz-tensor}{$G=e_1\ot e_1\ot e_1+e_2\ot e_2\ot e_2=\langle2\rangle$: rank and
+  border rank $2$ over every field. Named after Greenberger, Horne and Zeilinger.}
+\gl{Gröbner basis}{groebner-basis}{Generators of an ideal whose leading terms divide all leading terms of the ideal. They
+  solve the implicitization problem.}
+\gl{Hilbert's tenth problem}{hilbert-s-tenth-problem}{Is there an algorithm that decides whether a system
+  of polynomial equations with integer coefficients has a solution? Over $\Q$ this is equivalent to
+  computing rank over $\Q$.}
+\gl{Hyperdeterminant}{hyperdeterminant}{Cayley's quartic invariant $\Det$ of
+  $2\times2\times2$ tensors, the discriminant of $\det(xA+yB)$.}
+\gl{Implicitization}{implicitization}{Finding the equations of a set given by a
+  parametrization, by elimination.}
+\gl{Independence number}{independence-number}{$\alpha(G)$, the largest number of pairwise
+  non-adjacent vertices of a graph.}
+\gl{Jennrich's algorithm}{jennrich-s-algorithm}{Finds a decomposition with independent factors, which is
+  then unique, from the eigenvectors of $T_xT_y^{-1}$.}
+\gl{k-rank}{k-rank}{The largest $\kappa$ such that every $\kappa$ columns of a matrix are linearly
+  independent.}
+\gl{Kronecker product}{kronecker-product}{The tensor product $S\ot T$ of two tensors, a tensor with three
+  factors again. Its formats multiply.}
+\gl{Kruskal's theorem}{kruskal-s-theorem}{If $\kappa_A+\kappa_B+\kappa_C\ge2r+2$, a decomposition with
+  $r$ terms is the only one with at most $r$ terms, over every extension field.}
+\gl{Laser method}{laser-method}{Strassen's method to find many independent matrix
+  multiplications in a high power of a cheap tensor.}
+\gl{Matrix multiplication tensor}{matrix-multiplication-tensor}{$M_{\langle n\rangle}$, the tensor of
+  the bilinear map $(A,B)\mapsto AB$ on $n\times n$ matrices.}
+\gl{Mean width}{mean-width}{$W(I)=\sqrt{2\pi}\,\mathbb E_g\max_{x\in I}g\cdot x$ for a Gaussian vector
+  $g$. In the plane it is half the perimeter $\Delta(I)$ of the convex hull.}
+\gl{Minimal decomposition}{minimal-decomposition}{A decomposition of $T$ over $K$ with $\rk_KT$ terms.}
+\gl{Moment polytope}{moment-polytope}{The polytope of the spectra of the reduced density matrices of the
+  tensors in the orbit closure of $T$. It is used by the quantum functionals.}
+\gl{Multilinear rank}{multilinear-rank}{The triple of the ranks of the three flattenings.}
+\gl{Partial matrix}{partial-matrix}{A matrix in which some entries are unknown, marked by stars.}
+\gl{Planar spectral functional}{planar-spectral-functional}{A claimed spectral point $\varphi_S$ for tensors placed at
+  points $S$ of the plane, with value $2^{w(Y)/\Delta(S)}$ on products of shared indices. A research claim; for three points it follows from the quantum functionals.}
+\gl{Quantum functional}{quantum-functional}{The spectral points $F^\theta$ of complex tensors, defined by entropies
+  of the points of the moment polytope.}
+\gl{Rank}{rank}{The least number of rank-one tensors with sum $T$. It depends on the field.}
+\gl{Rank-one tensor}{rank-one-tensor}{A nonzero tensor of the form $u\ot v\ot w$.}
+\gl{Research claim}{research-claim}{A result from a preprint, or otherwise not refereed. In Chapter~8
+  it carries the label [research claim], and a claimed theorem is set on a grey background.}
+\gl{Restriction}{restriction}{$S\le T$ if $S=(A,B,C)\cdot T$ for some matrices $A$, $B$, $C$,
+  which need not be invertible or square.}
+\gl{Rotation tensor}{rotation-tensor}{The $2\times2\times2$ tensor with slices $I$ and $J$. Its rank is $2$ over a field of
+  characteristic different from $2$ that contains a square root of $-1$, and $3$ over every other field.}
+\gl{Secant variety}{secant-variety}{$\sigma_r$, the closure of the set of sums of $r$ rank-one
+  tensors. Its points are the tensors of border rank at most~$r$.}
+\gl{Segre variety}{segre-variety}{The image of the Segre map, the projective variety of the
+  rank-one tensors.}
+\gl{Shannon capacity}{shannon-capacity}{$\Theta(G)=\lim_n\alpha(G^{\boxtimes n})^{1/n}$, the
+  asymptotic independence number of a graph.}
+\gl{Shared index}{shared-index}{The tensor $D_I(d)$ in which the points of $I$ share one index of
+  dimension~$d$. For two points it is a wire.}
+\gl{Slice}{slice}{The matrix obtained by fixing one index of a tensor.}
+\gl{Slice rank}{slice-rank}{The least number of slice tensors with sum $T$. A slice tensor is a vector
+  times a matrix in the other two factors.}
+\gl{Spectral point}{spectral-point}{A map from tensors to $\R_{\ge0}$ that is monotone under
+  restriction, additive under $\oplus$, multiplicative under $\ot$, and normalized by
+  $\varphi(\langle r\rangle)=r$.}
+\gl{Strassen's duality theorem}{strassen-s-duality-theorem}{$S\lesssim T$ exactly when $\varphi(S)\le\varphi(T)$ for
+  every spectral point $\varphi$. Asymptotic rank and subrank are the largest and smallest value of
+  $\varphi(T)$.}
+\gl{Strong product}{strong-product-of-graphs}{$G\boxtimes H$: two distinct pairs of vertices are adjacent if in each
+  coordinate they are equal or adjacent.}
+\gl{Subrank}{subrank}{$\operatorname Q(T)$, the largest $r$ with $\langle r\rangle\le T$.}
+\gl{Sunflower}{sunflower}{Sets $A_1,\dots,A_k$ such that $A_i\cap A_j$ is the same set for all $i\ne j$.}
+\gl{Support functional}{support-functional}{Strassen's spectral points $\zeta^\theta$, defined by
+  entropies of the support of $T$.}
+\gl{Sylvester's theorem}{sylvester-s-theorem}{A binary form $f$ is a sum of $r$ powers of
+  linear forms exactly when some form $g$ of degree $r$ with distinct linear factors satisfies
+  $g(\partial)f=0$. The roots of $g$ give the linear forms.}
+\gl{Symmetric tensor}{symmetric-tensor}{A tensor that is unchanged by every permutation of its
+  indices.}
+\gl{Tau theorem}{tau-theorem}{Schönhage's bound for $\omega$ from a direct sum of matrix
+  multiplications.}
+\gl{Tensor network}{tensor-network}{A tensor given by a graph, with one factor at each vertex and an index along
+  each edge.}
+\gl{Tight tensor}{tight-tensor}{A tensor for which, in some bases, distinct integer labels of the basis vectors of each factor
+  add up to $0$ at every nonzero entry.}
+\gl{Two-error bound}{two-error-bound}{A claimed bound on how much an error divisible by $2^q$, together
+  with an error small in norm, can lower the planar cost. A research claim.}
+\gl{Typical rank}{typical-rank}{A rank that occurs on a nonempty open set of real tensors of a
+  given format.}
+\gl{Unit tensor}{unit-tensor}{$\langle r\rangle=\sum_{i=1}^re_i\ot e_i\ot e_i$, the
+  tensor version of the integer~$r$.}
+\gl{W tensor}{w-tensor}{$e_2\ot e_1\ot e_1+e_1\ot e_2\ot e_1+e_1\ot e_1\ot e_2$: rank $3$,
+  border rank $2$.}
+\gl{Waring rank}{waring-rank}{The least number of $d$-th powers of linear forms with sum $f$.}
+\gl{Weighted wire length}{weighted-wire-length}{$w(Y)=\sum_\nu\Delta(I_\nu)\log_2d_\nu$, the
+  geometric cost of a product of shared indices.}
+\gl{Zariski closure}{zariski-closure}{The smallest variety that contains a given set.}
+\gl{Zeta function}{zeta-function}{$Z_X(T)=\exp\bigl(\sum_m\#X(\F_{q^m})T^m/m\bigr)$, which packages the point
+  counts of $X$ over all extensions of~$\F_q$.}
+\end{description}

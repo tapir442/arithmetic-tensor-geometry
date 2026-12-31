@@ -1,0 +1,146 @@
+\documentclass[11pt,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{listings,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{imakeidx}
+\makeindex[intoc,columns=2,title=Index]
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\hypersetup{pdftitle={Tensors, Fields, and Algorithms: An Introduction to
+  Arithmetic Tensor Geometry for Undergraduates},
+  pdfauthor={Martin Mayerhofer-Sch\"opf and Claude}}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\S\thesection\ }{0.4em}{}
+\renewcommand{\thesection}{\arabic{section}}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thechapter.\arabic{section}.\arabic{equation}}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\renewcommand{\thetheorem}{\thechapter.\arabic{section}.\arabic{theorem}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{algorithm}[theorem]{Algorithm}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% Status of a cited result (Chapter 8): see the table at the start of that chapter.
+\newcommand{\statustag}[1]{\textsf{\mdseries\small[#1]}}
+\newcommand{\classical}{\statustag{classical theorem}}
+\newcommand{\recent}{\statustag{recent theorem}}
+\newcommand{\claim}{\statustag{research claim}}
+\newcommand{\provedhere}{\statustag{proved here}}
+% Record card for a research claim (Chapter 8, Part B).
+\usepackage[most]{tcolorbox}
+\newtcolorbox{statusbox}{breakable,enhanced,colback=black!3,colframe=black!45,
+  boxrule=0.4pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\sffamily\small\bfseries,title={Status of this claim},
+  before skip=8pt,after skip=10pt}
+\newcommand{\stline}[1]{\par\noindent\textsf{\small#1:}\ }
+% Grey background for a statement labelled research claim (Chapter 8).
+\newtcolorbox{claimshade}{breakable,enhanced,blanker,colback=black!6,
+  borderline west={2pt}{0pt}{black!45},left=6pt,right=4pt,top=1pt,bottom=3pt,
+  before skip=6pt,after skip=6pt}
+
+% Learning objectives at the start of a chapter.
+\newtcolorbox{objectives}{enhanced,colback=black!3,colframe=black!45,
+  boxrule=0.4pt,arc=1pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\small\bfseries,title={In this chapter you will learn},
+  before upper={\setlist[itemize]{nosep,leftmargin=1.4em}},
+  before skip=8pt,after skip=12pt}
+
+% Prerequisites at the start of Chapter 8.
+\newtcolorbox{prerequisites}{enhanced,colback=black!3,colframe=black!45,
+  boxrule=0.4pt,arc=1pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\small\bfseries,title={What you need before Part A},
+  before upper={\setlist[itemize]{nosep,leftmargin=1.4em}},
+  before skip=8pt,after skip=12pt}
+
+\newcounter{exercise}[section]
+\newenvironment{exercises}{\subsection*{Exercises for \S\thesection}
+  \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=0.6ex]}{\end{enumerate}}
+
+% Solved exercises: \item\sol{key} marks one with a dagger and labels it
+% chapter.section.number; \solution{key} starts its solution in Appendix D.
+\makeatletter
+\newcommand{\sol}[1]{\begingroup\protected@edef\@currentlabel{\thechapter.\thesection.\arabic{enumi}}%
+  \label{ex:#1}\endgroup\textsuperscript{\dag}\,}
+\makeatother
+\newcommand{\solution}[1]{\par\medskip\noindent\textbf{Exercise~\ref{ex:#1}}
+  {\small(p.~\pageref{ex:#1})}.\enspace}
+
+% Examples (\yes) and counterexamples (\no) after a definition; unnumbered.
+\newenvironment{egs}{\par\medskip\noindent
+  \textbf{Examples (\yesmark) and counterexamples (\nomark).}
+  \begin{itemize}[leftmargin=2em,itemsep=0.4ex,topsep=0.4ex,beginpenalty=10000]}
+  {\end{itemize}\medskip}
+\definecolor{yesgreen}{RGB}{0,135,60}
+\definecolor{nored}{RGB}{200,30,30}
+\newcommand{\yesmark}{\textcolor{yesgreen}{$\checkmark$}}
+\newcommand{\nomark}{\textcolor{nored}{$\times$}}
+\newcommand{\yes}{\item[\yesmark]}
+\newcommand{\no}{\item[\nomark]}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,frame=single,
+  framerule=0.3pt,rulecolor=\color{gray},keepspaces=true,
+  keywordstyle=\bfseries,language=Python,showstringspaces=false}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\V}{\mathbf{V}}
+\newcommand{\Iid}{\mathbf{I}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\brk}{\underline{\operatorname{rank}}}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\Seg}{\operatorname{Seg}}
+\newcommand{\ot}{\otimes}
+
+\begin{document}
+\frontmatter
+\input{cover}
+
+\tableofcontents
+\input{preface}
+
+\mainmatter
+\input{ch1}
+\input{ch2}
+\input{ch3}
+\input{ch4}
+\input{ch5}
+\input{ch6}
+\input{ch7}
+\input{ch8}
+\input{ch9}
+
+\appendix
+\input{appendix}
+\input{litmap}
+\input{glossary}
+\input{solutions}
+
+\backmatter
+\input{biblio}
+\printindex
+\end{document}

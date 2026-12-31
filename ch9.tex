@@ -1,0 +1,196 @@
+\chapter{Looking Back and Looking Ahead}\label{ch:outlook}
+
+This short chapter retraces the main line of the book, with pointers to where each step is
+proved. It then looks at applications outside mathematics, collects the open problems that came up
+along the way, suggests projects, and closes with the main message. None of the results here is new.
+
+\section{What the Book Has Shown}
+
+The book follows one question: \emph{how does the rank of a tensor depend on the field over
+which we decompose it?}
+
+\emph{One tensor, one field.} A tensor of rank one is detected by its flattenings
+(Theorem~\ref{thm:rankone}), so the rank-one tensors form a variety cut out by quadrics,
+over every field (Theorem~\ref{thm:segreideal}). Beyond rank one, flattenings give only lower bounds
+(Proposition~\ref{prop:basic}).
+
+\emph{The field matters.} For $2\times2\times2$ tensors with an invertible slice, the rank
+is $2$ or $3$ according to whether $A^{-1}B$ is diagonalizable over $k$
+(Theorem~\ref{thm:222}). Equivalently, when $\Det T\ne0$ and $\operatorname{char}k\ne2$, it is
+whether the hyperdeterminant is a square in $k$ (Theorem~\ref{thm:hyperrank}). So rank sees the
+arithmetic of $k$ through a single square class. The same phenomenon appears for binary forms,
+through the real roots and Sylvester's theorem (Chapter~6). A finite extension can lower the rank, but
+by at most a factor $d^2$ (Proposition~\ref{prop:extension}).
+
+\emph{Limits.} Rank is not closed under limits: the W tensor has rank $3$ and border rank $2$
+(Chapter~4). Border rank is governed by secant varieties, and their equations, such as
+flattening minors and catalecticants, can be found by elimination (Chapters 3, 4 and 7).
+
+\emph{Counting.} Over $\F_q$ everything can be counted. The numbers of $2\times2\times2$ tensors of
+each rank are polynomials in $q$ (Theorem~\ref{thm:rankdist}), and about half of all tensors have the
+larger rank $3$. The reason is the eigenvalues of $A^{-1}B$: for about half of all
+tensors they lie in $\F_q$, and for the other half they lie only in $\F_{q^2}$.
+
+\emph{Algorithms.} Small cases can be decided (Algorithm~\ref{alg:rank222}), but in general rank is
+as hard as solving polynomial equations over $k$ (Theorem~\ref{thm:rankhard}), and NP-hard
+over every field. Kruskal's theorem (Theorem~\ref{thm:kruskal}) singles out the decompositions that are unique,
+and uniqueness lets one read off the field of definition (Corollary~\ref{cor:kruskaldescent}).
+
+\emph{Many copies.} For large tensor powers the picture simplifies. Asymptotic rank and subrank are
+described by the asymptotic spectrum (Theorem~\ref{thm:duality}), and the spectrum does not depend
+on the field in the way the rank of one tensor does (\S2 of Chapter~8). This gives the tau
+theorem and the laser method for matrix multiplication (Theorems~\ref{thm:tau}
+and~\ref{thm:laser}), and the slice rank bound for cap sets (Theorem~\ref{thm:capset}).
+Arithmetic returns through approximation, which is the starting point of the 2026 preprints
+of Part~B. Their main statements are research claims.
+
+\subsection*{Two tensors, two reasons}\index{W tensor}\index{rotation tensor}
+Two $2\times2\times2$ tensors appeared in almost every chapter: the rotation tensor $T=(I\mid J)$ and the W tensor. Both can have rank $3$,
+but for opposite reasons.
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright}p{0.2\textwidth}>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+\toprule
+Chapter & rotation tensor $T$ & W tensor\\
+\midrule
+1. Flattenings & ranks $(2,2,2)$ over every field & ranks $(2,2,2)$ over every field\\
+2. Rank & $2$ if $x^2+1$ has two distinct roots in $k$, else $3$ & $3$ over every field\\
+3, 4. Geometry & on a line through two conjugate points of the Segre variety & on a tangent line of the Segre variety\\
+4. Border rank & $2$ over $\C$, $3$ over $\R$ & $2$ over $\R$ and $\C$\\
+4. $\Det$ & $-4$ & $0$\\
+5. Over $\F_q$, $q$ odd & split or non-split generic, two large families & a small family of $q(q^2-1)^3$ tensors\\
+6. As a cubic, $\operatorname{char}k\ne2,3$ & $x^3-3xy^2$ after a sign change, Waring rank $2$ or $3$ & $3x^2y$, Waring rank $3$\\
+7. Computing & exact: find the roots of $x^2+1$ & numerical search for two terms fails to converge\\
+8. Many copies, over $\R$ & $\widetilde\rk=2$, $\widetilde{\operatorname Q}=2$ & $\widetilde\rk=2$, $\widetilde{\operatorname Q}=2^{h(1/3)}\approx1.89$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $T$ the third term is \emph{arithmetic}. Outside characteristic $2$ it disappears when the field gets a square root of $-1$, and over $\R$ no
+limit removes it. For $W$ the third term is \emph{geometric}. No field removes it, but a limit does. For
+many copies both reasons lose their force, and the asymptotic rank is $2$ in both cases.
+
+\section{Tensors outside Mathematics}
+
+This book is about the arithmetic of tensors, but most people who decompose tensors do so for
+practical reasons. Here are two worked examples, followed by pointers to the main applications. The survey
+of Kolda and Bader in the Further Reading is a good place to start.
+
+\begin{example}[A decomposition saves work]
+A decomposition $T=\sum_{s=1}^ra_s\ot b_s\ot c_s$ of a tensor $T\in k^{a\times b\times c}$ stores
+$r(a+b+c)$ numbers instead of $abc$. It also evaluates the trilinear form
+\[
+  T(x,y,z)=\sum_{i,j,l}t_{ijl}x_iy_jz_l=\sum_{s=1}^r(a_s\cdot x)(b_s\cdot y)(c_s\cdot z)
+\]
+with about $r(a+b+c)$ multiplications instead of about $abc$. For $a=b=c=100$ and $r=10$ this is
+$3000$ numbers instead of $10^6$. Rank is exactly the cost of a bilinear map in this sense.
+
+Matrix multiplication is the most important case. Strassen's decomposition of
+$M_{\langle2\rangle}$ with $7$ terms (Chapter~2) can be applied to $2\times2$ \emph{block} matrices, and then
+recursively to the blocks. For $n=2^m$ it multiplies $n\times n$ matrices with $7^m=n^{\log_27}$
+multiplications instead of $8^m=n^3$. For $n=1024$ these are $282\,475\,249$ and
+$1\,073\,741\,824$, almost a factor of four. Practical libraries use this for large matrices.
+Every bound on $\omega$ in Chapter~8 is, at bottom, a statement about such recursions.
+\end{example}
+
+\begin{example}[Entanglement of three qubits]
+In quantum information, a state of three qubits is a nonzero tensor in $\C^{2\times2\times2}$, up to a
+scalar. Two states can be converted into each other, with some probability of success, by operations on the
+single qubits exactly when they lie in the same orbit of $\GL_2(\C)^3$ (Dür, Vidal and Cirac, 2000). By
+Proposition~\ref{prop:basic}, rank is invariant under this action. As $\rk G=2$ and $\rk W=3$, the
+GHZ state and the W state are \emph{not} equivalent. They are the two kinds of genuine three-qubit
+entanglement, and the generic states are of the GHZ kind, by the hyperdeterminant
+(Chapter~4). The border rank relation $\brk W=2$ says that W can be approximated by states of the GHZ kind,
+but not reached.
+\end{example}
+
+\begin{itemize}
+\item \emph{Chemometrics and signal processing.} In fluorescence spectroscopy, a sample containing $r$
+  substances gives a tensor (samples $\times$ excitation wavelengths $\times$ emission wavelengths)
+  that is close to a sum of $r$ rank-one tensors, one for each substance. Kruskal's theorem
+  (Chapter~7) explains why the decomposition, and with it the spectrum of each substance, is
+  determined by the data. This is the PARAFAC model of Harshman (1970) (see the tutorial of Bro, 1997).
+\item \emph{Machine learning.} In simple latent variable models, such as a mixture of
+  $r$ topics, the third moment of the data is a tensor $\sum_{s=1}^rw_s\mu_s\ot\mu_s\ot\mu_s$, where the $\mu_s$
+  are the unknown parameters. When the decomposition is unique, the parameters can be recovered by
+  algorithms of Jennrich's kind (Anandkumar, Ge, Hsu, Kakade and Telgarsky, 2014). Decompositions are also
+  used to compress the layers of neural networks.
+\item \emph{Scientific computing.} Functions of many variables, sampled on a grid, give tensors with
+  $n^d$ entries. Formats such as the \emph{tensor train} (Oseledets, 2011) store them with about
+  $dnr^2$ numbers, and make computations in high dimension possible.
+\item \emph{Computational complexity.} Besides matrix multiplication, tensor rank measures the
+  cost of other bilinear maps, such as the multiplication in a field extension
+  (Chapter~2, \S4), and tensor methods give bounds in combinatorics, such as the cap set bound of Chapter~8.
+\end{itemize}
+
+\section{Open Problems}
+
+The problems below are all mentioned earlier in the book. Each one is followed by the place
+where it comes up. The first three are famous; the others are more specialized.
+
+A warning about status. Most results in \S1 are proved in this book or in refereed papers. Several entries
+below mention preprints of 2026 instead. Those are research claims in the sense of Chapter~8: they may turn out to be right, wrong or in need of
+repair. So this list is a guide to unsettled questions, not a summary of results.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=0.8ex]
+\item \emph{The exponent of matrix multiplication.} It is known that $2\le\omega<2.371339$ (Chapter~2, \S3).
+  Equivalently, what is the asymptotic rank of the single tensor $M_{\langle2\rangle}$
+  (Chapter~8, \S2)? Strassen's asymptotic rank conjecture for tight tensors would imply $\omega=2$ (Chapter~8, \S4). The 2026 preprints claim $\omega=9/4$. This claim is not refereed,
+  and the book makes no claim about it (Chapter~8, \S8).
+\item \emph{Cap sets.} The largest cap set in $\F_3^n$ has size between about $2.2202^n$
+  (refereed) and $2.7551^n$ (Chapter~8, \S4). What is the true growth rate?
+\item \emph{Shannon capacity.} Determine $\Theta(C_7)$. It is known that
+  $\sqrt{10}\le\Theta(C_7)\le\vartheta(C_7)\approx3.318$ (Chapter~8, \S4).
+\item \emph{The asymptotic spectrum.} Do the quantum functionals exhaust $\Delta(\C)$
+  (Chapter~8, \S3)? A 2026 preprint claims that $\Delta(\C)$ is connected
+  (Theorem~\ref{thm:connected}). Describe $\Delta(k)$ for other fields.
+\item \emph{Rank over $\Q$.} Is there an algorithm that computes $\rk_\Q T$? By
+  Theorem~\ref{thm:rankhard} this is equivalent to Hilbert's tenth problem over $\Q$. Preprints of
+  2026 (OpenAI; Bhargava and Burungale) answer it negatively. They await refereeing (Chapter~7, \S3).
+\item \emph{Direct sums.} Shitov's counterexamples to Strassen's direct sum conjecture are not
+  explicit and live in very large formats (Chapter~8, \S2). Is there an explicit counterexample,
+  or one in a small format? A 2026 preprint claims that general pairs of cubical tensors satisfy the conjecture.
+\item \emph{The 2026 framework.} Check, refute or simplify the claims of Part~B:
+  Theorems~\ref{thm:planar} and~\ref{thm:twoerror} and the transfer theorems. Any small
+  case that can be computed is a test (Chapter~8, \S8).
+\end{enumerate}
+
+\section{Projects}
+
+The following projects are open-ended, but each starts from a script in \texttt{code/} and
+needs no more than this book. None of them is a research problem in the strict sense. Each
+can lead to results that are new to its author, and perhaps to others.
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em,itemsep=0.8ex]
+\item \emph{Rank distributions.} Extend \texttt{brute.py} to $2\times2\times3$ tensors over
+  $\F_2$, $\F_3$, $\F_5$. Guess polynomials in $q$ for the counts, and test them over $\F_7$.
+  Then try to explain them by families, as in Chapter~5.
+\item \emph{Rank and the field.} For odd $p$, the rotation tensor has rank $2$ over $\F_p$ exactly when $-1$ is
+  a square modulo $p$. Find small tensors with entries in $\{0,1,-1\}$ whose rank over $\F_p$
+  depends on whether $2$, or $-3$, is a square modulo $p$. Theorem~\ref{thm:rankhard} says
+  that they exist. How much smaller than its construction can you make them?
+\item \emph{Real typical ranks.} Use \texttt{check\_typical\_ranks.py} to estimate the
+  proportions of the real ranks of binary quartics and quintics, for several ways of sampling.
+\item \emph{Testing a claim.} Pick one statement of Part~B of Chapter~8 and test it numerically
+  in the smallest case you can compute, starting from \texttt{planar\_geometry.py}. Write
+  down what a counterexample would have to look like.
+\item \emph{Counting multiplications.} Implement the schoolbook algorithm and Strassen's algorithm for
+  $2^m\times2^m$ matrices, with a counter for multiplications and one for additions. Compare the first with
+  $8^m$ and $7^m$. How do the additions grow? Switch to the schoolbook algorithm
+  for small blocks, and find the block size at which the total number of operations is least.
+  Strassen's formulas are in \texttt{check\_formulas.py}.
+\end{enumerate}
+
+\section{From Tensor Rank to Arithmetic}
+
+The sections \emph{The Arithmetic Perspective} at the ends of Chapters 1--8 followed one array of eight numbers, the rotation
+tensor. Its decomposition is a problem of linear algebra until the
+last step, and that step asks for a square root of $-1$. Everything we saw came from there: the
+rank $2$ or $3$, the conjugate points on the Segre variety, the hyperdeterminant $-4$, the primes
+$p\equiv1\pmod4$, and the cubic $x^3-3xy^2$.
+
+This is the message of the book. A tensor is given by its entries, but its rank is a statement
+about equations and about the field in which we may solve them. For matrices the two cannot be told apart, because
+Gaussian elimination never leaves the field. For tensors they separate. To decompose a tensor is to solve polynomial
+equations, and by Theorem~\ref{thm:rankhard} every polynomial equation in one variable with integer coefficients occurs in this way. So
+a question that begins with arrays of numbers ends with the oldest question
+of arithmetic: which equations have solutions, and where?

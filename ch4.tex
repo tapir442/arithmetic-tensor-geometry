@@ -1,0 +1,520 @@
+\chapter{Border Rank and Secant Varieties}
+
+Chapter~3 described the tensors of rank one exactly, by equations. This chapter asks the same for sums of
+$r$ of them, and meets an obstacle: over $\R$ and $\C$, the tensors of rank at most $r$ do not form a closed
+set. A limit of tensors of rank $2$ can have rank $3$. This chapter
+makes that defect its subject. We define border rank, first by limits
+and then by a polynomial definition that works over every field, and we
+give it a geometric home: over an algebraically closed field the tensors
+of border rank at most $r$ form the secant variety $\sigma_r$ of the
+Segre variety of Chapter~3. For $2\times2\times2$ tensors everything is
+controlled by one polynomial, Cayley's hyperdeterminant. The W tensor
+lies on its zero set, and away from that set its value decides the rank
+over any field of characteristic other than $2$: the rank is $2$ exactly
+when the value is a square.
+
+\begin{objectives}
+\begin{itemize}
+\item why a limit of tensors of rank $2$ can have rank $3$, through the W tensor;
+\item border rank, defined by limits and by polynomial equations;
+\item secant varieties, the geometric home of border rank;
+\item Cayley's hyperdeterminant, and how its value decides the rank of a $2\times2\times2$ tensor.
+\end{itemize}
+\end{objectives}
+
+\section{The W Tensor Again}
+
+Over $\R$ or $\C$, consider the family of tensors
+\[
+  T_\varepsilon=\frac1\varepsilon\Bigl((e_1+\varepsilon e_2)\ot
+  (e_1+\varepsilon e_2)\ot(e_1+\varepsilon e_2)-e_1\ot e_1\ot e_1
+  \Bigr),\qquad\varepsilon\neq0.
+\]
+Each $T_\varepsilon$ is a difference of two tensors of rank one, so
+$\rk T_\varepsilon\le2$. Expanding the triple product,
+\[
+  (e_1+\varepsilon e_2)^{\ot3}=e_1^{\ot3}+\varepsilon\,W+\varepsilon^2
+  (e_1\ot e_2\ot e_2+e_2\ot e_1\ot e_2+e_2\ot e_2\ot e_1)+
+  \varepsilon^3e_2^{\ot3},
+\]
+so $T_\varepsilon=W+O(\varepsilon)$ and $T_\varepsilon\to W$ as
+$\varepsilon\to0$. But $\rk W=3$ (Exercise~3 of \S2 in Chapter~2). So:
+
+\emph{A limit of tensors of rank $2$ can have rank $3$.}
+
+The picture below shows what happens, schematically, in projective
+space. The curve consists of the rank-one points
+$[(e_1+\varepsilon e_2)^{\ot3}]$, a twisted cubic inside the Segre variety.
+For each $\varepsilon\neq0$ the point $[T_\varepsilon]$ lies on the
+secant line through $[e_1^{\ot3}]$ and $[(e_1+\varepsilon e_2)^{\ot3}]$.
+As $\varepsilon\to0$ these secant lines turn into the tangent line at
+$[e_1^{\ot3}]$, and $[T_\varepsilon]$ moves to $[W]$ on it. Every point of
+a secant line has rank at most $2$. A point of a tangent line is only a
+limit of such points.
+\begin{center}
+\begin{tikzpicture}[scale=1.15,lab/.style={font=\scriptsize}]
+  \foreach \e/\c in {2.0/35,1.2/50,0.6/65}{
+    \draw[black!\c] (-1.5,{-1.5*0.25*\e})--(3.6,{3.6*0.25*\e});
+    \fill[black!\c] (\e,{0.25*\e*\e}) circle (1.5pt);
+    \fill[black!\c] (3.4,{3.4*0.25*\e}) circle (1.5pt);
+  }
+  \draw[very thick,domain=-1.5:2.6,smooth,variable=\t] plot ({\t},{0.25*\t*\t});
+  \node[lab,above] at (2.6,1.69) {rank-one points};
+  \draw[thick,dashed] (-1.5,0)--(3.8,0) node[lab,right] {tangent line};
+  \fill (0,0) circle (1.8pt) node[lab,below right] {$[e_1^{\ot3}]$};
+  \fill (3.4,0) circle (1.8pt) node[lab,below] {$[W]$};
+  \node[lab,right] at (3.45,1.7) {$[T_\varepsilon]$};
+  \node[lab,above left] at (2.0,1.0) {$[(e_1+\varepsilon e_2)^{\ot3}]$};
+\end{tikzpicture}
+\end{center}
+
+This never happens for matrices, where the set of matrices of rank at
+most $r$ is closed, being the zero set of the $(r+1)\times(r+1)$ minors.
+For tensors the set of rank at most $r$ is in general not closed.
+
+\begin{definition}
+Let $k=\R$ or $\C$. The \emph{border rank}\index{border rank}\label{gl:border-rank} $\brk_k T$ of $T$ is the
+smallest $r$ such that $T$ is a limit of tensors of rank at most $r$
+over $k$.
+\end{definition}
+
+\begin{egs}
+\yes $\brk W=2$, by the computation above and because a limit of tensors of
+  rank at most one has rank at most one. The $2\times2\times2$ sum array
+  is $W$ in another basis, so it too has rank $3$ and border rank $2$.
+\yes For matrices, border rank equals rank.
+\no Border rank depends on the field. The rotation tensor $(I\mid J)$ has
+  $\brk_\C=2$ but $\brk_\R=3$. By \S3, all real tensors near it have rank
+  $3$, so it is not a limit of real tensors of rank $2$.
+\no Rank can also \emph{drop} in a limit, and that is nothing new:
+  $\varepsilon W\to0$ as $\varepsilon\to0$, and ranks fall from $3$ to
+  $0$. Only the jump \emph{upwards} from $2$ to $3$ is special to tensors.
+\end{egs}
+
+So $\brk W=2<\rk W=3$. Clearly $\brk T\le\rk T$.
+
+\subsection*{An algebraic definition}
+Limits make sense over $\R$ and $\C$, but not over $\F_q$ or $\Q$ in any
+useful way. Note, however, that the computation above used only
+polynomial algebra in $\varepsilon$:
+\[
+  \varepsilon W=(e_1+\varepsilon e_2)^{\ot3}-e_1^{\ot3}+O(\varepsilon^2),
+\]
+where now $O(\varepsilon^2)$ means a tensor whose entries are
+polynomials in $\varepsilon$ divisible by $\varepsilon^2$.
+
+\begin{definition}
+Let $k$ be any field. We say $T\in k^{a\times b\times c}$ has
+\emph{border rank at most $r$ over $k$} if there are an integer
+$h\ge0$ and vectors $u_s(\varepsilon),v_s(\varepsilon),w_s(\varepsilon)$
+with entries in the polynomial ring $k[\varepsilon]$ such that
+\[
+  \varepsilon^hT=\sum_{s=1}^ru_s(\varepsilon)\ot v_s(\varepsilon)\ot
+  w_s(\varepsilon)\pmod{\varepsilon^{h+1}}.
+\]
+\end{definition}
+
+\begin{egs}
+\yes With $h=0$ and constant vectors, the definition is an ordinary
+  decomposition. So $\rk_kT\le r$ implies border rank at most $r$.
+\yes For $W$ take $h=1$ and the two terms $(e_1+\varepsilon e_2)^{\ot3}$
+  and $-e_1^{\ot3}$.
+\no One term does not suffice for $W$. In $(e_1+\varepsilon e_2)^{\ot3}
+  =e_1^{\ot3}+\varepsilon W+\cdots$ the constant term $e_1^{\ot3}$
+  survives. The definition requires \emph{all} coefficients below
+  $\varepsilon^h$ to cancel.
+\yes Over $\F_2$ the rotation tensor $(I\mid J)$ is equivalent to $W$:
+  $J-I$ is nilpotent and nonzero. So it has rank $3$ and border rank $2$
+  over $\F_2$, unlike over $\R$.
+\no $\varepsilon$ is a variable, not a small number. Over $\F_2$ its only
+  nonzero value is $1$, and there is no sequence tending to $0$.
+\end{egs}
+
+The identity above shows that $W$ has border rank at most $2$ over
+every field, including $\F_2$. This algebraic notion, due to Bini,
+Capovani, Lotti and Romani (1979), agrees with the topological one over
+$\C$; it was introduced to design fast approximate algorithms for matrix
+multiplication.
+
+\begin{exercises}
+\item Verify the expansion of $(e_1+\varepsilon e_2)^{\ot3}$.
+\item\sol{ch4-closed}Show that the set of $2\times2$ matrices of rank at most $1$ is
+  closed in $\R^{2\times2}$.
+\item Show that the tensor $e_1\ot e_1\ot e_2+e_1\ot e_2\ot e_1$ has
+  rank $2$ and border rank $2$.
+\item\sol{ch4-multilinear}Show that the border rank is at least the maximum multilinear
+  rank. (\emph{Hint:} the set of matrices of rank at most $r$ is
+  closed.)
+\item Show that the polynomial definition of border rank gives
+  $\brk_kT\le\rk_kT$ for every field.
+\end{exercises}
+
+\section{Secant Varieties}
+
+\begin{definition}
+Let $K$ be algebraically closed. The \emph{$r$-th secant variety}\index{secant variety}\label{gl:secant-variety}
+$\sigma_r(K)\subseteq K^{a\times b\times c}$ is the smallest affine
+variety containing all tensors of rank at most $r$ over $K$.
+\end{definition}
+
+\begin{egs}
+\yes $\sigma_1$ is the affine Segre cone. For matrices ($c=1$), $\sigma_r$
+  is the zero set of the $(r+1)\times(r+1)$ minors.
+\no $\sigma_r$ is not the set of tensors of rank at most $r$. For
+  $2\times2\times2$ tensors, $W\in\sigma_2$ but $\rk W=3$.
+\no The definition would mislead over $\R$. The limits of real
+  $2\times2\times2$ tensors of rank at most $2$ form the set $\{\Det\ge0\}$
+  of \S3. The smallest real variety containing it is all of $\R^8$, so no
+  polynomial \emph{equation} detects real border rank $2$. One needs an
+  inequality.
+\end{egs}
+
+The name comes from projective geometry: $\sigma_2$ is the closure of
+the union of all secant lines of the Segre variety. Over $\C$, a theorem
+of algebraic geometry says that the smallest variety containing the
+tensors of rank at most $r$ (their \emph{Zariski closure}\index{Zariski closure}\label{gl:zariski-closure}) coincides with their closure in the usual
+topology, so $T\in\sigma_r(\C)$ if and only if $\brk T\le r$.
+
+The equations of $\sigma_r$ are hard to find in general, and finding
+them is a major research topic. The easiest equations come from
+flattenings:
+
+\begin{proposition}\label{prop:flatsecant}
+The $(r+1)\times(r+1)$ minors of the three flattenings vanish on
+$\sigma_r$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:basic}(b), they vanish on every tensor of rank
+at most $r$, hence on the smallest variety containing these tensors.
+\end{proof}
+
+\subsection*{Expected dimension}
+A tensor of rank $r$ depends on $r$ points of the Segre cone, each
+moving in a space of dimension $a+b+c-2$. So we expect
+\[
+  \dim\sigma_r\le\min\bigl(r(a+b+c-2),\,abc\bigr),
+\]
+and ``usually'' equality holds. The smallest $r$ with
+$\sigma_r=K^{a\times b\times c}$ is the \emph{generic rank}\index{generic rank}\label{gl:generic-rank}. For
+$2\times2\times2$ tensors, $2\cdot(2+2+2-2)=8=\dim K^{2\times2\times2}$,
+and indeed:
+
+\begin{proposition}
+$\sigma_2(\C)=\C^{2\times2\times2}$. That is, the generic rank of
+$2\times2\times2$ tensors over $\C$ is $2$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:222}, every $(A\mid B)$ with $A$ invertible and
+$A^{-1}B$ having distinct eigenvalues has rank $2$ over $\C$. These
+conditions say $\det A\neq0$ and that the discriminant of the
+characteristic polynomial of $A^{-1}B$ is nonzero. The tensors failing
+them lie in the zero set of a nonzero polynomial, and the complement of
+such a set is open and dense. So all tensors in a dense open set have rank $2$, and
+$\sigma_2(\C)$ is the whole space. This does not say that every tensor has rank $2$.
+\end{proof}
+
+\begin{egs}
+\yes The generic rank of $n\times n$ matrices is $n$.
+\no The generic rank need not be the largest rank. Over $\C$ the generic
+  rank of $2\times2\times2$ tensors is $2$, but $\rk W=3$.
+\no The expected dimension can fail. For $n\times n$ matrices the
+  parameter count is $r(2n-1)$, but the matrices of rank at most $r$ have
+  dimension $r(2n-r)$, which is smaller for $r\ge2$. The reason is
+  non-uniqueness: a matrix of rank $r$ has many decompositions.
+\no For $3\times3\times3$ tensors, $4\cdot7=28\ge27$ suggests that
+  $\sigma_4$ is everything. Strassen (1983) showed that $\sigma_4$ is a
+  hypersurface, of dimension $26$, and that the generic rank is $5$.
+\end{egs}
+
+\begin{exercises}
+\item Show that the generic rank of $a\times b\times c$ tensors over
+  $\C$ is at least $\lceil abc/(a+b+c-2)\rceil$. (\emph{Hint:} the
+  tensors of rank at most $r$ form the image of a polynomial map defined
+  on $(\C^a\times\C^b\times\C^c)^r$. Each term $u\ot v\ot w$ depends on
+  only $a+b+c-2$ parameters, since $(\lambda u,\mu
+  v,(\lambda\mu)^{-1}w)$ gives the same term.)
+\item What does Proposition~\ref{prop:flatsecant} say about $\sigma_1$?
+  Compare with Theorem~\ref{thm:rankone}.
+\item Explain why the flattenings give no equations at all for $\sigma_3$ and
+  $\sigma_4$ of $3\times3\times3$ tensors, and compute the expected dimension of
+  $\sigma_3$. (Equations for $\sigma_4$ of $3\times3\times3$ tensors were found by
+  Strassen.)
+\item \textbf{(C)} Let $T_\varepsilon=W+\varepsilon R$ with a fixed random real tensor $R$. For
+  $\varepsilon=10^{-1},\dots,10^{-6}$ find a decomposition of $T_\varepsilon$ with two terms over $\C$, using
+  the eigenvectors of $A^{-1}B$ as in the proof of Theorem~\ref{thm:222}. Plot the size of the largest
+  term against $\varepsilon$. How does it grow? Why must it grow?
+\end{exercises}
+
+\section{Cayley's Hyperdeterminant}
+
+For $2\times2\times2$ tensors there is a single polynomial that controls
+everything. It was found by Arthur Cayley in 1845.
+
+\begin{definition}
+The \emph{hyperdeterminant}\index{hyperdeterminant}\label{gl:hyperdeterminant} of $T=(t_{ijk})\in k^{2\times2\times2}$ is
+\begin{align*}
+\Det(T)={}&t_{111}^2t_{222}^2+t_{112}^2t_{221}^2+t_{121}^2t_{212}^2
+  +t_{211}^2t_{122}^2\\
+&-2\bigl(t_{111}t_{112}t_{221}t_{222}+t_{111}t_{121}t_{212}t_{222}
+  +t_{111}t_{122}t_{211}t_{222}\\
+&\qquad+t_{112}t_{121}t_{212}t_{221}+t_{112}t_{122}t_{211}t_{221}
+  +t_{121}t_{122}t_{211}t_{212}\bigr)\\
+&+4\bigl(t_{111}t_{122}t_{212}t_{221}+t_{112}t_{121}t_{211}t_{222}
+  \bigr).
+\end{align*}
+\end{definition}
+
+\begin{egs}
+\yes $\Det(G)=1$: only $t_{111}^2t_{222}^2$ survives. Every term
+  contains a factor that vanishes on $W$, so $\Det(W)=0$.
+\yes The array with all entries $1$ except $t_{222}=2$ has $\Det=1$. For
+  the sum array $\Det=0$, as it must be for $W$ in another basis.
+\no $\Det$ is not linear or additive.
+  $\Det(e_1^{\ot3})+\Det(e_2^{\ot3})=0$, but $\Det(G)=1$. It is
+  homogeneous of degree $4$: $\Det(cT)=c^4\Det(T)$.
+\no $\Det(T)$ is not a function of $\det T_1$ and $\det T_2$. Both slices
+  of $G$ and of $e_1^{\ot3}$ are singular, but only $\Det(G)\ne0$.
+\no $\Det(T)=0$ does not determine the rank. It holds for $0$,
+  $e_1^{\ot3}$, $e_1\ot(e_1\ot e_1+e_2\ot e_2)$ and $W$, of ranks
+  $0,1,2,3$.
+\end{egs}
+
+This formula is less mysterious than it looks.
+
+\begin{proposition}\label{prop:hyperdisc}
+For $T=(A\mid B)$, write
+$\det(xA+yB)=\alpha x^2+\beta xy+\gamma y^2$. Then
+\[
+  \Det(T)=\beta^2-4\alpha\gamma,
+\]
+the discriminant of the binary quadratic form $\det(xA+yB)$. The same
+holds if $T$ is sliced in the second or third direction instead of the
+first.
+\end{proposition}
+
+\begin{proof}
+With $A=(a_{jk})$, $B=(b_{jk})$ we have $\alpha=\det A$,
+$\gamma=\det B$ and $\beta=a_{11}b_{22}+a_{22}b_{11}-a_{12}b_{21}
+-a_{21}b_{12}$. Expand $\beta^2-4\alpha\gamma$ and compare. The claim
+for the other slicings follows by a similar computation, or from the
+symmetry of the formula for $\Det$ under permutations of the three
+indices.
+\end{proof}
+
+We let the computer do the expansion:
+\begin{lstlisting}
+from sympy import Matrix, Poly, symbols, expand
+x, y = symbols('x y')
+A = Matrix(2, 2, symbols('t111 t112 t121 t122'))
+B = Matrix(2, 2, symbols('t211 t212 t221 t222'))
+p = Poly((x*A + y*B).det(), x, y)
+alpha, beta, gamma = (p.coeff_monomial(m) for m in (x**2, x*y, y**2))
+print(expand(beta**2 - 4*alpha*gamma))
+\end{lstlisting}
+
+\begin{proposition}\label{prop:hyperinvariant}
+For $(P,Q,R)\in\GL_2(k)^3$,
+\[
+  \Det\bigl((P,Q,R)\cdot T\bigr)=(\det P)^2(\det Q)^2(\det R)^2\,
+  \Det(T).
+\]
+In particular, whether $\Det(T)$ is zero, and, when it is not, its
+class in $k^\times/(k^\times)^2$, are invariants of the action.
+\end{proposition}
+
+\begin{proof}
+Write the group element as $(P,Q,R)$. The element $(I,Q,R)$ sends
+the slices $(A\mid B)$ to $(QAR^{\mathsf T}\mid QBR^{\mathsf T})$, and
+\[
+  \det(xQAR^{\mathsf T}+yQBR^{\mathsf T})=\det Q\,\det R\cdot\det(xA+yB).
+\]
+The discriminant of a binary quadratic form is multiplied by
+$\lambda^2$ when the form is multiplied by $\lambda$. The element
+$(P,I,I)$ replaces the slices by $p_{11}A+p_{12}B$ and $p_{21}A+p_{22}B$,
+so the binary form $\det(xA+yB)$ undergoes the linear substitution
+$(x,y)\mapsto(x,y)P$, and the discriminant is multiplied by
+$(\det P)^2$ under such a substitution (Exercise~3).
+\end{proof}
+
+Now Theorem~\ref{thm:222} becomes a statement about one number.
+
+\begin{theorem}\label{thm:hyperrank}
+Let $k$ be a field of characteristic different from $2$, and let
+$T\in k^{2\times2\times2}$ with $\Det(T)\neq0$. Then
+\[
+  \rk_kT=\begin{cases}2&\text{if }\Det(T)\text{ is a square in }k,\\
+  3&\text{otherwise.}\end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\Det(T)\neq0$, the binary form $f(x,y)=\det(xA+yB)$ is not
+identically zero, so it has at most two zeros in $\PP^1(k)$. As
+$\PP^1(k)$ has at least $3$ points, there is $(x_0,y_0)$ with
+$f(x_0,y_0)\neq0$. Changing basis in the first factor, we may assume
+$(x_0,y_0)=(1,0)$, so that $A$ is invertible; by
+Proposition~\ref{prop:hyperinvariant} this multiplies $\Det(T)$ by a
+nonzero square. Now
+\[
+  \det(xA+yB)=\det A\cdot\det(xI+yA^{-1}B),
+\]
+and the discriminant of $\det(xI+yM)$ equals that of the characteristic
+polynomial of $M$, namely $(\operatorname{tr}M)^2-4\det M$. Hence
+$\Det(T)=(\det A)^2\operatorname{disc}(\chi_{A^{-1}B})$. Since this is
+nonzero, $A^{-1}B$ has two distinct eigenvalues in $\overline k$, and
+since $\operatorname{char}k\neq2$, they lie in $k$ exactly when the
+discriminant is a square in $k$. By Theorem~\ref{thm:222}, the rank is
+$2$ in that case and $3$ otherwise.
+\end{proof}
+
+\begin{example}
+For $T=(I\mid J)$, $\det(xI+yJ)=x^2+y^2$, so $\Det(T)=-4$. This is a
+square in $\C$ and in $\F_p$ for $p\equiv1\pmod4$, but not in $\R$,
+$\Q$, or $\F_p$ for $p\equiv3\pmod4$, in agreement with
+Example~\ref{ex:rotation}. For the GHZ tensor $G$, $\Det(G)=1$; for the
+W tensor, $\Det(W)=0$.
+\end{example}
+
+\subsection*{Real tensors}
+Over $\R$, Theorem~\ref{thm:hyperrank} says: $\rk_\R T=2$ if
+$\Det(T)>0$ and $\rk_\R T=3$ if $\Det(T)<0$. Both regions are open and
+nonempty, so both ranks occur on sets of positive volume; one says that
+$2$ and $3$ are the \emph{typical ranks}\index{typical rank}\label{gl:typical-rank} of real $2\times2\times2$
+tensors. The picture shows the tensors $(I\mid M)$, plotted by
+$(\operatorname{tr}M,\det M)$. By the proof above, $\Det(I\mid M)$ is the
+discriminant $(\operatorname{tr}M)^2-4\det M$, so the parabola
+$\det M=\tfrac14(\operatorname{tr}M)^2$ separates the two ranks.
+\begin{center}
+\begin{tikzpicture}[scale=1.0,lab/.style={font=\scriptsize}]
+  \fill[black!12,domain=-3:3,smooth,variable=\x]
+    plot ({\x},{\x*\x/4}) -- (3,2.6) -- (-3,2.6) -- cycle;
+  \draw[->,gray] (-3.2,0)--(3.4,0) node[lab,right,black] {$\operatorname{tr}M$};
+  \draw[->,gray] (0,-1.6)--(0,2.8) node[lab,above,black] {$\det M$};
+  \draw[thick,domain=-3:3,smooth,variable=\x] plot ({\x},{\x*\x/4});
+  \node[lab,align=center] at (-1.9,2.15) {$\Det<0$\\ rank $3$};
+  \node[lab,align=center] at (-1.9,-0.9) {$\Det>0$\\ rank $2$};
+  \fill (0,1) circle (1.8pt) node[lab,right] {$(I\mid J)$};
+  \fill (0,-1) circle (1.8pt) node[lab,right] {$(I\mid\operatorname{diag}(1,-1))\cong G$};
+  \node[lab,align=left,anchor=west] at (3.05,2.05) {$\Det=0$: the W orbit,\\ and $(I\mid\lambda I)$};
+\end{tikzpicture}
+\end{center}
+For a tensor with independent standard Gaussian entries, the
+probability of rank $2$ is exactly $\pi/4\approx0.785$ (Bergqvist,
+2013). A quick simulation confirms this:
+\begin{lstlisting}
+import numpy as np
+rng = np.random.default_rng(1)
+X = rng.standard_normal((400000, 2, 2, 2))
+A, B = X[:, 0], X[:, 1]
+det = lambda M: M[:, 0, 0]*M[:, 1, 1] - M[:, 0, 1]*M[:, 1, 0]
+beta = (A[:, 0, 0]*B[:, 1, 1] + A[:, 1, 1]*B[:, 0, 0]
+        - A[:, 0, 1]*B[:, 1, 0] - A[:, 1, 0]*B[:, 0, 1])
+print(np.mean(beta**2 - 4*det(A)*det(B) > 0))   # 0.7854...
+\end{lstlisting}
+
+This has a striking consequence, observed by de Silva and Lim (2008).
+Take a real tensor of rank $3$ with $\Det(T)=0$, such as $W$. It is a
+limit of tensors of rank $2$, but it has no best approximation of rank
+$2$: the problem ``find the closest tensor of rank at most $2$'' has no
+solution. Numerical algorithms that try to solve it produce
+decompositions whose terms grow without bound while nearly cancelling,
+exactly like $T_\varepsilon$ in \S1.
+
+\begin{egs}
+\yes $2$ and $3$ are typical ranks of real $2\times2\times2$ tensors: near
+  $G$ every tensor has rank $2$, and near $(I\mid J)$ every tensor has
+  rank $3$.
+\no $\rk W=3$ is \emph{not} the reason why $3$ is typical. Every
+  neighbourhood of $W$ contains tensors of rank $2$.
+\no $1$ is not typical. The tensors of rank at most one form the Segre
+  cone, of dimension $4$ in $\R^8$, which contains no open set.
+\no Several typical ranks cannot occur for real matrices ($n\times n$
+  matrices have the single typical rank $n$), nor over $\C$, where the
+  only typical rank is the generic rank.
+\end{egs}
+
+\subsection*{The orbits over $\C$}
+Call a $2\times2\times2$ tensor \emph{biseparable}\index{biseparable tensor}\label{gl:biseparable-tensor} if it has the form $u\ot M$ with $u\ne0$ and $M$ an invertible $2\times2$ matrix,
+or the analogous form with the second or third factor split off.
+Over $\C$, the group $\GL_2(\C)^3$ has exactly seven orbits on
+$\C^{2\times2\times2}$:
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Orbit & Representative & Multilinear ranks & $\rk$ & $\brk$\\
+\midrule
+zero & $0$ & $(0,0,0)$ & $0$ & $0$\\
+Segre & $e_1\ot e_1\ot e_1$ & $(1,1,1)$ & $1$ & $1$\\
+biseparable (3 orbits) & $e_1\ot(e_1\ot e_1+e_2\ot e_2)$, etc. &
+  $(1,2,2)$, etc. & $2$ & $2$\\
+W & $W$ & $(2,2,2)$ & $3$ & $2$\\
+generic & $G$ & $(2,2,2)$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The hyperdeterminant vanishes on all orbits but the generic one, whose
+closure is everything. The zero set $\V(\Det)$ is the closure of the W
+orbit. Over $\R$ the generic orbit splits into two orbits, $\Det>0$ and
+$\Det<0$; over $\F_q$ with $q$ odd it also splits in two, according to
+whether $\Det$ is a square. Chapter~5 counts their points.
+
+\begin{exercises}
+\item Compute $\Det$ for the three biseparable representatives and for
+  $e_1\ot e_1\ot e_1$.
+\item \textbf{(C)} Run the SymPy code above and confirm
+  Proposition~\ref{prop:hyperdisc}. Then confirm the analogous identity
+  for slicing in the third direction. (\texttt{code/check\_formulas.py} checks the first part.)
+\item\sol{ch4-disc}Let $f(x,y)=\alpha x^2+\beta xy+\gamma y^2$ and let
+  $g(x,y)=f\bigl((x,y)P\bigr)$ for a $2\times2$ matrix $P$. Show that
+  $\operatorname{disc}(g)=(\det P)^2\operatorname{disc}(f)$.
+\item\sol{ch4-mod8}Find a tensor in $\Z^{2\times2\times2}$ whose rank over $\F_p$ is
+  $2$ exactly for the primes $p\equiv\pm1\pmod 8$ (and $p$ odd).
+  (\emph{Hint:} by Theorem~\ref{thm:hyperrank} you want $\Det(T)$ to be
+  $2$ times a nonzero square. Recall when $2$ is a square modulo an odd
+  prime $p$, and try $T=(I\mid M)$.)
+\item Over $\Q$, let $D\in\Q^\times$. Show that there is a tensor
+  $T\in\Q^{2\times2\times2}$ with $\Det(T)=D$. Conclude that the
+  $\Q$-rational tensors with $\Det\neq0$ fall into infinitely many
+  orbits under $\GL_2(\Q)^3$. (\emph{Hint:} for $T=(I\mid M)$ the proof
+  of Theorem~\ref{thm:hyperrank} gives
+  $\Det(T)=(\operatorname{tr}M)^2-4\det M$; take $\operatorname{tr}M=0$.
+  For the second part use Proposition~\ref{prop:hyperinvariant} and the
+  fact that $\Q^\times/(\Q^\times)^2$ is infinite.)
+\item Show that the W tensor has no best rank-$2$ approximation over
+  $\R$ in the Euclidean norm. (\emph{Hint:} show that the infimum of
+  $\|W-S\|$ over rank-$2$ tensors $S$ is $0$.)
+\item Theorem~\ref{thm:hyperrank} excludes characteristic $2$. What is
+  $\Det$ modulo $2$? Find a criterion for rank $2$ over $\F_{2^m}$.
+  (\emph{Hint:} modulo $2$ the formula $\beta^2-4\alpha\gamma$ becomes
+  $\beta^2$, which is always a square. Use Theorem~\ref{thm:222}
+  instead: when does $x^2+\beta x+\gamma$ have two distinct roots in
+  $\F_{2^m}$? Substitute $x=\beta t$.)
+\item \textbf{(C)} Estimate by Monte Carlo the probability that a real $2\times2\times2$ tensor with
+  independent standard Gaussian entries has $\Det(T)>0$, and so real rank $2$. Compare with
+  Bergqvist's value $\pi/4$. Does the answer change if the entries are uniform in $[-1,1]$? (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(E)} Using the picture of \S1, explain in words how tensors of rank $2$ can converge to a tensor of rank $3$. Why can a limit of matrices of rank $r$ never have rank larger than $r$?
+\item \textbf{(R)} Landsberg (2006) proved that the border rank of $2\times2$ matrix multiplication is $7$, the same as its rank. Find out why the lower bound is much harder than for rank, and summarize the method in a page.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+For the rotation tensor\index{rotation tensor}, all the arithmetic is in one number: $\Det(T)=-4$. It is an
+integer, computed once, without choosing a field. Over a field of characteristic different from $2$ the rank
+is $2$ if this number is a square there, and $3$ if not. Modulo $2$ the number becomes $0$, and
+$T$ falls into the orbit of $W$. Limits do not help over $\R$: every
+tensor near $T$ also has a negative hyperdeterminant, so the real border rank of $T$ is still $3$, while
+over $\C$ it is $2$.
+
+\section*{Summary}
+\begin{itemize}
+\item The W tensor has rank $3$ but is a limit of tensors of rank $2$: border rank can be
+  smaller than rank.
+\item Border rank at most $r$ means lying on the secant variety $\sigma_r$. The minors of
+  the flattenings give some of its equations (Proposition~\ref{prop:flatsecant}).
+\item For $2\times2\times2$ tensors, Cayley's hyperdeterminant is the discriminant of $\det(xA+yB)$
+  (Proposition~\ref{prop:hyperdisc}). When it is nonzero, the rank is $2$ or $3$ according to whether it is a
+  square in $k$ (Theorem~\ref{thm:hyperrank}). Over $\R$ this is its sign.
+\end{itemize}
+\noindent\emph{Next.} The rank of a generic $2\times2\times2$ tensor depends on whether one number is a square. How often is it? Over $\F_q$ squares can
+be counted, and Chapter~5 turns this into the full rank distribution.

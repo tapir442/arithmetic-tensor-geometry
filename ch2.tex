@@ -1,0 +1,565 @@
+\chapter{Rank and the Field of Definition}
+
+Chapter~1 described the tensors of rank one. Now we ask how many of them
+are needed to build a given tensor. That number, the rank, is the
+central object of the book, and this chapter shows its first surprise:
+unlike the rank of a matrix, it depends on the field. For a
+$2\times2\times2$ tensor with an invertible slice, the rank comes down to
+whether a $2\times2$ matrix is diagonalizable, which is a question about
+the roots of a quadratic polynomial. We then meet the tensor that
+encodes matrix multiplication and Strassen's decomposition of it, and
+finally ask how far rank can drop when the field is enlarged.
+
+\begin{objectives}
+\begin{itemize}
+\item what the rank of a tensor is, and how to prove upper and lower bounds for it;
+\item why the rank of a $2\times2\times2$ tensor depends on the field, through the roots of a quadratic polynomial;
+\item Strassen's decomposition of $2\times2$ matrix multiplication with seven products;
+\item how far rank can drop when the field is enlarged, and how Galois descent detects it.
+\end{itemize}
+\end{objectives}
+
+\section{Tensor Rank}
+
+\begin{definition}
+Let $K\supseteq k$ be a field and $T\in k^{a\times b\times c}$. The
+\emph{rank of $T$ over $K$}\index{rank}\label{gl:rank}, written $\rk_K T$, is the smallest
+integer $r\ge0$ such that
+\begin{equation}\label{eq:decomp}
+  T=\sum_{s=1}^r u_s\ot v_s\ot w_s
+\end{equation}
+with $u_s\in K^a$, $v_s\in K^b$, $w_s\in K^c$. An expression
+\eqref{eq:decomp} with $r=\rk_K T$ is a \emph{minimal decomposition}\index{minimal decomposition}\label{gl:minimal-decomposition}
+of $T$ over $K$.
+\end{definition}
+
+When the field is clear from the context, or when a statement holds over every field, we write $\rk T$ without a subscript.
+
+In pictures: each term of \eqref{eq:decomp} is fixed by three vectors, one along each direction of the array,
+and $T$ is the sum of $r$ such terms.
+\begin{center}
+\begin{tikzpicture}[scale=0.9,lab/.style={font=\scriptsize},
+  pics/cube/.style={code={
+    \draw (0,0) rectangle (1,1); \draw (0,1)--(0.4,1.3)--(1.4,1.3)--(1,1);
+    \draw (1,0)--(1.4,0.3)--(1.4,1.3);}},
+  pics/triad/.style args={#1}{code={
+    \draw[line width=2.6pt,black!70] (0,0)--(0,1);
+    \draw[line width=2.6pt,black!40] (0,1)--(1,1);
+    \draw[line width=2.6pt,black!55] (0,1)--(0.4,1.3);
+    \node[lab,left] at (0,0.45) {$u_{#1}$};
+    \node[lab,below] at (0.55,1) {$v_{#1}$};
+    \node[lab,above] at (0.15,1.3) {$w_{#1}$};}}]
+  \pic at (0,0) {cube}; \node[lab] at (0.6,0.5) {$T$};
+  \node at (2.0,0.6) {$=$};
+  \pic at (2.9,0) {triad={1}};
+  \node at (4.5,0.6) {$+$};
+  \pic at (5.4,0) {triad={2}};
+  \node at (7.15,0.6) {$+\;\cdots\;+$};
+  \pic at (8.6,0) {triad={r}};
+\end{tikzpicture}
+\end{center}
+
+\begin{egs}
+\yes The product array has rank $1$. The $2\times2\times2$ array with all
+  entries $1$ except $t_{222}=2$ is $(e_1+e_2)^{\ot3}+e_2^{\ot3}$. It has
+  rank $2$, since it does not have rank one.
+\yes The sum array is
+  \[
+    x\ot\mathbf1\ot\mathbf1+\mathbf1\ot x\ot\mathbf1+\mathbf1\ot\mathbf1
+    \ot x,\qquad x=(1,2,\dots),\quad\mathbf1=(1,1,\dots),
+  \]
+  so its rank is at most $3$. In format $2\times2\times2$, $\mathbf1$ and
+  $x$ form a basis of $k^2$ over every field, and in this basis the sum
+  array \emph{is} the tensor $W$. Its rank is therefore exactly $3$
+  (Exercise~3 of \S2).
+\no Rank does not count nonzero entries. The all-ones array has $abc$
+  nonzero entries and rank $1$.
+\no A decomposition with $r$ terms proves only $\rk T\le r$. The three
+  terms of
+  \[
+    e_1\ot e_1\ot e_1+e_1\ot e_1\ot e_2+e_1\ot e_2\ot(e_1+e_2)
+    =e_1\ot(e_1+e_2)\ot(e_1+e_2)
+  \]
+  collapse to one.
+\no Rank is not determined by the multilinear ranks: $G$ and $W$ share
+  $(2,2,2)$, but their ranks are $2$ and $3$.
+\end{egs}
+
+Every tensor has finite rank, since $T=\sum t_{ijk}e_i\ot e_j\ot e_k$
+shows $\rk_K T\le abc$. Rank zero means $T=0$, and rank one agrees with
+the definition of \S4 of Chapter~1. For a tensor of format $a\times
+b\times1$, that is, a matrix, the rank is the usual matrix rank.
+
+\begin{proposition}\label{prop:basic}
+Let $T\in k^{a\times b\times c}$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\rk_K\bigl((A,B,C)\cdot T\bigr)=\rk_K T$ for invertible
+    $A,B,C$ with entries in $K$.
+  \item $\rk T_{(i)}\le\rk_K T$ for $i=1,2,3$.
+  \item If $k\subseteq K\subseteq L$, then $\rk_L T\le\rk_K T$.
+  \item $\rk_K T\le\min(ab,ac,bc)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) follows from \eqref{eq:equivariant}: a decomposition of $T$ is
+carried to a decomposition of $(A,B,C)\cdot T$ of the same length, and
+the inverse matrices carry it back. (b): flattening is linear, so
+\eqref{eq:decomp} gives $T_{(1)}=\sum_s u_s(v_s\ot w_s)^{\mathsf T}$, a
+sum of $r$ matrices of rank at most one. Matrix rank does not depend on
+the field, so $\rk T_{(1)}\le r$. (c) is clear: a decomposition over $K$
+is also one over $L$. (d): $T=\sum_{i}e_i\ot T_i$, and writing each
+slice $T_i$, a $b\times c$ matrix, as a sum of at most $\min(b,c)$
+matrices of rank one gives $\rk T\le a\min(b,c)$; now slice in the
+other directions.
+\end{proof}
+
+Part (c) is the starting point of this book. Rank can only drop when
+the field grows, and it often does.
+
+\begin{remark}
+For a matrix $M$ with entries in $k$, the rank over $K$ is the rank over
+$k$ (Exercise~7 of \S4). This is why the dependence on the field is
+invisible in linear algebra.
+\end{remark}
+
+\begin{exercises}
+\item\sol{ch2-G}Show that $\rk G=2$ over every field, where $G$ is the GHZ
+  tensor of Example~\ref{ex:W}.
+\item Show that $\rk_k W\ge2$ for every field $k$ and that
+  $\rk_k W\le 3$.
+\item Give an example of a $2\times2\times2$ tensor whose three
+  multilinear ranks are $(2,2,1)$. What is its rank?
+\item Let $T=\sum_{s=1}^r u_s\ot v_s\ot w_s$ where $u_1,\dots,u_r$ are
+  linearly independent and so are $v_1,\dots,v_r$, and $w_1,\dots,w_r$.
+  Show that $\rk T=r$. (\emph{Hint:} by Proposition~\ref{prop:basic}(b)
+  it suffices to show $\rk T_{(1)}=r$. Write $T_{(1)}=\sum_s u_s(v_s\ot
+  w_s)^{\mathsf T}$ and show that the vectors $v_s\ot w_s$ are linearly
+  independent.)
+\end{exercises}
+
+\section{The \texorpdfstring{$2\times2\times2$}{2×2×2} Case}
+
+Let $T=(A\mid B)$ be a $2\times2\times2$ tensor with slices $A=T_1$
+and $B=T_2$. In this section we compute the rank of $T$ over $k$ when
+$A$ is invertible. The answer is a statement from linear algebra about
+the matrix $A^{-1}B$, and that statement depends on $k$.
+
+\begin{theorem}\label{thm:222}\index{rank!of $2\times2\times2$ tensors}\label{gl:rank-of-2-times2-times2-tensors}
+Let $T=(A\mid B)\in k^{2\times2\times2}$ with $A$ invertible. Then
+$\rk_k T\in\{2,3\}$, and
+\[
+  \rk_k T=2\iff A^{-1}B\text{ is diagonalizable over }k.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Rank at least two.} The slice $A$ has rank $2$, and by
+Proposition~\ref{prop:basic}(b) applied to the second flattening,
+whose columns include those of $A$, we get $\rk T\ge2$.
+
+\emph{Rank two implies diagonalizable.} Suppose
+$T=u_1\ot v_1\ot w_1+u_2\ot v_2\ot w_2$ over $k$. Comparing slices,
+\[
+  A=u_{11}v_1w_1^{\mathsf T}+u_{21}v_2w_2^{\mathsf T}=VD_1W^{\mathsf T},
+  \qquad
+  B=VD_2W^{\mathsf T},
+\]
+where $V=(v_1\ v_2)$ and $W=(w_1\ w_2)$ are $2\times2$ matrices, and
+$D_1=\operatorname{diag}(u_{11},u_{21})$, $D_2=\operatorname{diag}
+(u_{12},u_{22})$. (Here $u_{s1},u_{s2}$ are the two coordinates of
+$u_s$.) Since $A$ is invertible, so are $V$, $D_1$ and $W$, and
+\[
+  A^{-1}B=(W^{\mathsf T})^{-1}D_1^{-1}D_2\,W^{\mathsf T},
+\]
+which is diagonalizable over $k$.
+
+\emph{Diagonalizable implies rank two.} Conversely, suppose
+$A^{-1}B=PDP^{-1}$ with $P\in\GL_2(k)$ and $D=\operatorname{diag}
+(d_1,d_2)$. Put $V=AP$ and let $w_1^{\mathsf T},w_2^{\mathsf T}$ be the
+rows of $P^{-1}$. Then
+\[
+  A=V\,I\,P^{-1},\qquad B=A\,PDP^{-1}=V\,D\,P^{-1},
+\]
+and reading this slice by slice,
+\begin{equation}\label{eq:rank2decomp}
+  T=\begin{pmatrix}1\\d_1\end{pmatrix}\ot v_1\ot w_1
+   +\begin{pmatrix}1\\d_2\end{pmatrix}\ot v_2\ot w_2,
+\end{equation}
+where $v_1,v_2$ are the columns of $V$.
+
+\emph{Rank at most three.} By Proposition~\ref{prop:basic}(a) we may
+replace $T$ by $(I,A^{-1},I)\cdot T=(I\mid M)$ with $M=A^{-1}B$. Write
+$M=\begin{pmatrix}m_{11}&m_{12}\\m_{21}&m_{22}\end{pmatrix}$ and set
+\[
+  \alpha=m_{11}-m_{12}m_{21},\qquad \beta=m_{22}-1,\qquad
+  X=M-\alpha E_{11}-\beta E_{22}=\begin{pmatrix}m_{12}m_{21}&m_{12}\\
+  m_{21}&1\end{pmatrix},
+\]
+where $E_{jj}=e_j\ot e_j$. The matrix $X$ has determinant zero and is
+nonzero, so it has rank one. Now
+\begin{align*}
+  (I\mid M)&=e_1\ot(E_{11}+E_{22})+e_2\ot(\alpha E_{11}+\beta E_{22}+X)\\
+  &=(e_1+\alpha e_2)\ot E_{11}+(e_1+\beta e_2)\ot E_{22}+e_2\ot X,
+\end{align*}
+a sum of three tensors of rank one.
+\end{proof}
+
+A $2\times2$ matrix $M$ over $k$ is diagonalizable over $k$ exactly when
+one of the following holds: $M$ is a scalar multiple of the identity,
+or its characteristic polynomial has two distinct roots in $k$. So
+Theorem~\ref{thm:222} turns tensor rank into a question about roots of
+a quadratic polynomial, and that is a question about the field.
+
+\begin{example}[The rotation tensor]\label{ex:rotation}\index{rotation tensor}\label{gl:rotation-tensor}
+Let $T=(I\mid J)$ with $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, the
+tensor of the preface. Here $A^{-1}B=J$, with characteristic polynomial
+$x^2+1$.
+\begin{itemize}
+\item Over $\C$, the roots $\pm i$ are distinct, so $\rk_\C T=2$.
+\item Over $\R$ and over $\Q$, there are no roots, so
+  $\rk_\R T=\rk_\Q T=3$.
+\item Over $\Q(i)$ the roots exist: $\rk_{\Q(i)}T=2$.
+\item Over $\F_p$ with $p$ odd, $x^2+1$ has two distinct roots if
+  $-1$ is a square modulo $p$, that is, if $p\equiv1\pmod 4$, and none
+  if $p\equiv3\pmod4$.
+\item Over $\F_2$, $x^2+1=(x+1)^2$ has a double root, but $J=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ is not the identity, so it is not diagonalizable.
+\end{itemize}
+Altogether, for primes $p$,
+\[
+  \rk_{\F_p}T=\begin{cases}2,&p\equiv1\pmod4,\\3,&p=2\text{ or }
+  p\equiv3\pmod4.\end{cases}
+\]
+The rank of one fixed integer array thus encodes a quadratic residue
+symbol.
+\end{example}
+
+Let us make the complex decomposition explicit. The eigenvectors of $J$
+are $p_1=(1,-i)$ for the eigenvalue $i$ and $p_2=(1,i)$ for $-i$. With
+$P=(p_1\ p_2)$ we have $P^{-1}=\frac12\begin{pmatrix}1&i\\1&-i
+\end{pmatrix}$, and \eqref{eq:rank2decomp} becomes
+\begin{equation}\label{eq:galoispair}
+  T=\begin{pmatrix}1\\i\end{pmatrix}\ot\begin{pmatrix}1\\-i
+  \end{pmatrix}\ot\tfrac12\begin{pmatrix}1\\i\end{pmatrix}
+  +\begin{pmatrix}1\\-i\end{pmatrix}\ot\begin{pmatrix}1\\i\end{pmatrix}
+  \ot\tfrac12\begin{pmatrix}1\\-i\end{pmatrix}.
+\end{equation}
+The two terms are complex conjugates of each other. Complex conjugation
+fixes $T$, which has rational entries, so it must permute the terms of
+any minimal decomposition; here it swaps them. This is a general
+pattern, studied in \S4.
+
+\begin{example}[One tensor, four fields]\label{ex:fourfields}\index{rotation tensor!decompositions}
+Here are minimal decompositions of the rotation tensor over $\Q$, $\R$, $\C$ and $\F_5$, written out in full.
+
+\emph{Over $\Q$ and $\R$: three terms.} Follow the last step of the proof of Theorem~\ref{thm:222} with
+$M=J$. Then $\alpha=1$, $\beta=-1$ and $X=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}$, and so
+\begin{equation}\label{eq:rotation3}
+  T=\begin{pmatrix}1\\1\end{pmatrix}\ot\begin{pmatrix}1\\0\end{pmatrix}\ot\begin{pmatrix}1\\0\end{pmatrix}
+  +\begin{pmatrix}1\\-1\end{pmatrix}\ot\begin{pmatrix}0\\1\end{pmatrix}\ot\begin{pmatrix}0\\1\end{pmatrix}
+  +\begin{pmatrix}0\\1\end{pmatrix}\ot\begin{pmatrix}-1\\1\end{pmatrix}\ot\begin{pmatrix}1\\1\end{pmatrix}.
+\end{equation}
+Check it slice by slice. The first coordinates of the first factors are $1,1,0$, which gives $E_{11}+E_{22}=I$. The
+second coordinates are $1,-1,1$, which gives $E_{11}-E_{22}+X=J$. All entries are integers, so
+\eqref{eq:rotation3} holds over every field. It is minimal exactly where the rank is $3$: over $\Q$, over $\R$,
+and over $\F_p$ for $p=2$ and $p\equiv3\pmod4$.
+
+\emph{Over $\C$: two terms}, namely \eqref{eq:galoispair}. The only number needed beyond $\Q$ is $i$.
+
+\emph{Over $\F_5$: two terms.} In $\F_5$ the number $2$ plays the role of $i$, since $2^2=4=-1$. Put $i=2$, $-i=3$ and
+$\frac12=3$ in \eqref{eq:galoispair}:
+\[
+  T=\begin{pmatrix}1\\2\end{pmatrix}\ot\begin{pmatrix}1\\3\end{pmatrix}\ot\begin{pmatrix}3\\1\end{pmatrix}
+  +\begin{pmatrix}1\\3\end{pmatrix}\ot\begin{pmatrix}1\\2\end{pmatrix}\ot\begin{pmatrix}3\\4\end{pmatrix}
+  \qquad\text{over }\F_5.
+\]
+For instance, $t_{111}=3+3=6=1$ and $t_{112}=1+4=0$. Over $\C$ the two terms are conjugate, and no
+rational term exists. Over $\F_5$ each term has entries in the field itself. The same recipe works for every $p\equiv1\pmod4$, with a
+square root of $-1$ modulo $p$ in place of $2$. (Checked by \texttt{code/check\_examples.py}.)
+\end{example}
+
+\begin{exercises}
+\item Expand \eqref{eq:galoispair} and check that it gives
+  $(I\mid J)$.
+\item\sol{ch2-sqrt2}Compute $\rk_\Q$ of $\left(\begin{pmatrix}1&0\\0&1\end{pmatrix}
+  \,\middle|\,\begin{pmatrix}0&2\\1&0\end{pmatrix}\right)$, and find all
+  primes $p$ for which its rank over $\F_p$ is $2$.
+\item\sol{ch2-W}Show that $\rk_k W=3$ for every field $k$. (\emph{Hint:}
+  $A^{-1}B$ is nilpotent and nonzero.)
+\item Let $T=(A\mid B)$ with both slices singular, but with $xA+yB$
+  invertible for some $x,y\in k$. Explain how to reduce the computation
+  of $\rk_k T$ to Theorem~\ref{thm:222}.
+\item Classify all $2\times2\times2$ tensors $(A\mid B)$ for which
+  $\det(xA+yB)$ is the zero polynomial, and compute their ranks.
+  (\emph{Hint:} then $\det A=\det B=0$, so both slices have rank at most
+  one. Show that if $A$ and $B$ are linearly independent, they have the
+  same column space or the same row space, so that one multilinear rank
+  of $T$ is $1$.)
+\item Show that every $2\times2\times2$ tensor over any field has rank
+  at most $3$.
+\item \textbf{(C)} For each prime $p<50$, compute the rank of
+  $(I\mid J)$ over $\F_p$ by brute force, and confirm
+  Example~\ref{ex:rotation}. (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(C)} Compute the rank over $\F_2$ of every tensor in $\F_2^{2\times2\times2}$
+  by listing the sums of at most three rank-one tensors. Check Theorem~\ref{thm:222} on all tensors
+  with invertible $A$: the rank is $2$ exactly when $A^{-1}B$ is diagonalizable over $\F_2$.
+  Keep your counts for Chapter~5. (Checked by \texttt{code/check\_exercises.py}.)
+\end{exercises}
+
+\section{Matrix Multiplication}
+
+The most famous tensor of all encodes the multiplication of matrices.
+Let $X$, $Y$ be $n\times n$ matrices. The entries of $XY$ are bilinear
+in the entries of $X$ and $Y$; equivalently, the trilinear form
+\[
+  \operatorname{tr}(XYZ)=\sum_{i,j,l}x_{ij}\,y_{jl}\,z_{li}
+\]
+defines a tensor $M_{\langle n\rangle}$ of format $n^2\times n^2\times
+n^2$, the \emph{matrix multiplication tensor}\index{matrix multiplication tensor}\label{gl:matrix-multiplication-tensor}. Its rank measures the
+number of multiplications needed to multiply two $n\times n$ matrices
+by a bilinear algorithm. The schoolbook algorithm shows
+$\rk M_{\langle n\rangle}\le n^3$.
+
+\begin{egs}
+\yes $M_{\langle1\rangle}$ is the $1\times1\times1$ tensor $1$, of rank
+  $1$.
+\yes Rectangular matrices work in the same way. A row of length $m$ times
+  a column of length $m$ gives the form $\bigl(\sum_jx_jy_j\bigr)z$. Its
+  tensor has format $m\times m\times1$, is the identity matrix, and has
+  rank $m$. No trick computes a general dot product with fewer than $m$
+  bilinear multiplications.
+\no The entrywise product of matrices gives the form
+  $\sum_{i,j}x_{ij}y_{ij}z_{ij}$, of the same format $n^2\times n^2\times
+  n^2$. That is a different tensor, of rank only $n^2$.
+\no The product $(x_1+y_2)(x_2+y_1)$ mixes the two groups of variables. It
+  does not correspond to a rank-one tensor, so algorithms that use such
+  products (and commuting entries) are not counted by
+  $\rk M_{\langle n\rangle}$.
+\end{egs}
+
+In 1969 Volker Strassen found that two $2\times2$ matrices can be
+multiplied with $7$ multiplications instead of $8$. With $X=(a_{ij})$
+and $Y=(b_{ij})$, compute
+\begin{align*}
+  m_1&=(a_{11}+a_{22})(b_{11}+b_{22}), & m_5&=(a_{11}+a_{12})\,b_{22},\\
+  m_2&=(a_{21}+a_{22})\,b_{11},        & m_6&=(a_{21}-a_{11})(b_{11}+b_{12}),\\
+  m_3&=a_{11}\,(b_{12}-b_{22}),        & m_7&=(a_{12}-a_{22})(b_{21}+b_{22}),\\
+  m_4&=a_{22}\,(b_{21}-b_{11}).
+\end{align*}
+Then
+\[
+  XY=\begin{pmatrix}m_1+m_4-m_5+m_7 & m_3+m_5\\
+  m_2+m_4 & m_1-m_2+m_3+m_6\end{pmatrix}.
+\]
+Each $m_s$ is a product of a linear form in the $a$'s and one in the
+$b$'s, and each entry of $XY$ is a linear combination of the $m_s$.
+This is precisely a decomposition of $M_{\langle2\rangle}$ into $7$
+tensors of rank one, so $\rk M_{\langle2\rangle}\le7$. Winograd proved
+in 1971 that $7$ is optimal.
+
+Two features matter for us. First, all coefficients are $0$ or $\pm1$,
+so Strassen's decomposition is defined over $\Z$ and therefore works
+over every field, including $\F_2$. Second, applied recursively to
+matrices of size $2^m$ split into $2\times2$ blocks, it gives an
+algorithm with $7^m=(2^m)^{\log_27}$ multiplications. Since
+$\log_27\approx2.807<3$, this beats the schoolbook algorithm for large
+matrices. The search for the true exponent of matrix multiplication,
+the smallest $\omega$ for which $O(n^{\omega+\varepsilon})$ operations
+suffice for every $\varepsilon>0$, is one of the main problems of
+algebraic complexity theory. It is known that $2\le\omega<2.371339$.
+That refereed bound is due to Alman, Duan, Vassilevska Williams, Xu, Xu
+and Zhou (2025). Since then, preprints have pushed the bound lower,
+one small step at a time. Dupont et al.\ (August 2026) obtained
+$\omega<2.371177$ by running modern numerical optimization, including
+the AlphaEvolve system, on the same framework. Zadeh (October 2026)
+claims $\omega<2.37115924$, with a computer-checkable certificate.
+Neither preprint has yet been refereed. Since 1987 every such
+improvement has come from the \emph{laser method}. That method applies
+Strassen's asymptotic ideas of Chapter~8 to powers of the
+Coppersmith--Winograd tensor.
+(Preprints posted in late 2026 claim that $\omega=9/4$. They are
+discussed, with appropriate caution, in Chapter~8, where we also see
+that $\omega$ is an \emph{asymptotic rank}.)
+
+\begin{exercises}
+\item Verify Strassen's formulas for the entries $(1,2)$ and $(2,2)$ of
+  $XY$ by hand.
+\item \textbf{(C)} Verify all four of Strassen's formulas with SymPy. The script that checks them is
+  \texttt{code/check\_formulas.py}.
+\item Write $M_{\langle 2\rangle}$ explicitly as an array: which of its
+  $64$ entries are nonzero?
+\item\sol{ch2-matmul}Show that $\rk M_{\langle n\rangle}\ge n^2$ by computing a
+  flattening.
+\item Show that the trilinear form $\operatorname{tr}(XYZ)$ is
+  invariant under the cyclic substitution $(X,Y,Z)\mapsto(Y,Z,X)$, and
+  conclude that the three flattenings of $M_{\langle n\rangle}$ have the
+  same rank.
+\end{exercises}
+
+\section{Changing the Field}
+
+Proposition~\ref{prop:basic}(c) says that rank can drop when we enlarge
+the field. How far can it drop? For a finite extension the answer is:
+not very far.
+
+\begin{proposition}\label{prop:extension}
+Let $K\supseteq k$ be a field extension of finite degree $d$, and
+$T\in k^{a\times b\times c}$. Then
+\[
+  \rk_K T\le\rk_k T\le d^2\,\rk_K T.
+\]
+\end{proposition}
+
+\begin{proof}
+The first inequality is Proposition~\ref{prop:basic}(c). For the
+second, choose a basis $\beta_1,\dots,\beta_d$ of $K$ over $k$ and a
+$k$-linear map $\pi\colon K\to k$ with $\pi(x)=x$ for $x\in k$ (for
+example, the coordinate of $\beta_1=1$ in this basis). Extend $\pi$ to
+vectors and tensors entry by entry. Suppose $T=\sum_{s=1}^r
+u_s\ot v_s\ot w_s$ over $K$. Write each vector in the basis, say
+$u_s=\sum_\alpha\beta_\alpha u_s^{(\alpha)}$ with
+$u_s^{(\alpha)}\in k^a$, and similarly for $v_s$ and $w_s$. Then
+\[
+  \begin{aligned}
+  T=\pi(T)&=\sum_{s=1}^r\sum_{\alpha,\beta,\gamma}
+  \pi(\beta_\alpha\beta_\beta\beta_\gamma)\,u_s^{(\alpha)}\ot
+  v_s^{(\beta)}\ot w_s^{(\gamma)}\\
+  &=\sum_{s=1}^r\sum_{\alpha,\beta}u_s^{(\alpha)}\ot v_s^{(\beta)}\ot
+  \Bigl(\sum_\gamma\pi(\beta_\alpha\beta_\beta\beta_\gamma)
+  w_s^{(\gamma)}\Bigr),
+  \end{aligned}
+\]
+a sum of $d^2r$ tensors with entries in $k$, each of rank at most one.
+\end{proof}
+
+The bound is far from sharp: by Theorem~\ref{thm:222}, for
+$2\times2\times2$ tensors and $[K:k]=2$, the rank grows by at most one.
+The extension $\C/\R$ also has degree $2$, so passing from $\R$ to $\C$
+divides the rank by at most $4$, and in fact by at most $3$ (Exercise~5). For infinite extensions such as
+$\Q\subset\C$ the proposition gives no bound, and the difference of the
+two ranks is unbounded: the multiplication tensor of a number field of
+degree $d$ has rank $d$ over $\C$, but rank at least $2d-1$ over $\Q$
+(a theorem of Alder and Strassen, 1981; the case $\Q(i)$, $d=2$, is the rotation tensor).
+
+The ranks of the rotation tensor of Example~\ref{ex:rotation} over several fields show
+how rank behaves under a change of field: it can only drop along an inclusion of fields, and it can drop by different amounts along
+different paths.
+\begin{center}
+\begin{tikzpicture}[lab/.style={font=\small},fld/.style={draw,rounded corners=2pt,inner sep=3pt,font=\small}]
+  \node[fld] (Q) at (0,0) {$\Q$: rank $3$};
+  \node[fld] (R) at (-1.8,1.3) {$\R$: rank $3$};
+  \node[fld] (Qi) at (1.8,1.3) {$\Q(i)$: rank $2$};
+  \node[fld] (C) at (0,2.6) {$\C$: rank $2$};
+  \draw[-{Stealth}] (Q)--(R); \draw[-{Stealth}] (Q)--(Qi);
+  \draw[-{Stealth}] (R)--(C); \draw[-{Stealth}] (Qi)--(C);
+  \node[fld,anchor=west] (F1) at (3.6,1.95) {$\F_p$, $p\equiv1\ (4)$: rank $2$};
+  \node[fld,anchor=west] (F3) at (3.6,0.65) {$\F_p$, $p=2$ or $p\equiv3\ (4)$: rank $3$};
+\end{tikzpicture}
+\end{center}
+\noindent
+An arrow goes from a field to a larger one. The finite fields are not related to the others by
+inclusion, but by reduction modulo $p$; their ranks depend on whether $-1$ is a square.
+
+\subsection*{Galois descent}
+Equation \eqref{eq:galoispair} showed a decomposition over $\Q(i)$ whose
+terms were exchanged by complex conjugation. Here is the general
+statement. Let $K/k$ be a finite Galois extension with group
+$\Gamma=\operatorname{Gal}(K/k)$. Then $\Gamma$ acts on vectors and
+tensors with entries in $K$, entry by entry, and
+$\sigma(u\ot v\ot w)=\sigma(u)\ot\sigma(v)\ot\sigma(w)$.
+
+\begin{proposition}\label{prop:descent}\index{Galois descent}\label{gl:galois-descent}
+Let $T\in k^{a\times b\times c}$, and suppose
+$T=\sum_{s=1}^r R_s$ is a minimal decomposition over $K$ that is unique
+up to the order of its terms. Then $\Gamma$ permutes the set
+$\{R_1,\dots,R_r\}$. If $\Gamma$ fixes every $R_s$, then each $R_s$ has
+entries in $k$ and $\rk_kT=r$.
+\end{proposition}
+
+\begin{proof}
+Applying $\sigma\in\Gamma$ to the decomposition gives
+$T=\sigma(T)=\sum_s\sigma(R_s)$, another minimal decomposition over
+$K$. By uniqueness it consists of the same terms. If $\sigma(R_s)=R_s$
+for all $\sigma$, then the entries of $R_s$ lie in the fixed field of
+$\Gamma$, which is $k$. A tensor of rank one over $K$ with entries in
+$k$ has rank one over $k$ by Theorem~\ref{thm:rankone}.
+\end{proof}
+
+Minimal decompositions are often unique. For $2\times2\times2$ tensors
+with $A^{-1}B$ having distinct eigenvalues, the decomposition
+\eqref{eq:rank2decomp} is unique up to order, since its terms
+correspond to the eigenspaces. A deep theorem of Kruskal (1977) gives a
+general sufficient condition for uniqueness. We prove it in Chapter~7
+(Theorem~\ref{thm:kruskal}).
+
+\begin{egs}
+\yes $G=e_1^{\ot3}+e_2^{\ot3}$ has a unique minimal decomposition up to
+  order: here $u_1,u_2$ are independent, and so are $v_1,v_2$ and
+  $w_1,w_2$.
+\yes In \eqref{eq:galoispair} the decomposition is unique and the Galois
+  group swaps its terms, so $\rk_\Q T>2$.
+\no Matrices of rank at least $2$ never have unique decompositions. For
+  every invertible $P$ with columns $p_s$, and $q_s^{\mathsf T}$ the rows
+  of $P^{-1}$, we have $I=\sum_sp_sq_s^{\mathsf T}$. So $e_1\ot(e_1\ot
+  e_1+e_2\ot e_2)$ has infinitely many minimal decompositions over an
+  infinite field.
+\no Without uniqueness, a decomposition whose terms are \emph{not}
+  rational proves nothing. Taking $P=\begin{pmatrix}1&1\\i&-i
+  \end{pmatrix}$ writes $I$ as a sum of two non-rational terms, although
+  $\rk_\Q I=2$.
+\end{egs}
+
+\begin{exercises}
+\item Show that the decomposition \eqref{eq:rank2decomp} is unique up to
+  order when $A^{-1}B$ has distinct eigenvalues. (\emph{Hint:} by the
+  first part of the proof of Theorem~\ref{thm:222}, every decomposition
+  with two terms gives $A^{-1}B=(W^{\mathsf
+  T})^{-1}D_1^{-1}D_2W^{\mathsf T}$, so the rows of $W^{\mathsf T}$ are
+  left eigenvectors of $A^{-1}B$. Distinct eigenvalues determine them up
+  to scalars, and then $A$ and $B$ determine the rest.)
+\item Find a tensor in $\Q^{2\times2\times2}$ whose rank over
+  $\Q(\sqrt2)$ is $2$ and whose rank over $\Q$ is $3$. Write the
+  decomposition over $\Q(\sqrt2)$ and identify the action of the Galois
+  group.
+\item Show that a tensor over $\R$ of real rank $3$ and complex rank
+  $2$ has a minimal complex decomposition whose two terms are complex
+  conjugate. (\emph{Hint:} the complex conjugate of a decomposition of a
+  real tensor is again a decomposition. After a real change of basis
+  that makes $A$ invertible (Exercise~5 of \S2 covers the case where
+  this is impossible), use Exercise~1. Why must the eigenvalues of
+  $A^{-1}B$ be distinct?)
+\item\sol{ch2-F9}Let $T=(I\mid J)$. Show that $\rk_{\F_9}T=2$, where $\F_9$ is the
+  field with $9$ elements.
+\item Improve Proposition~\ref{prop:extension} for $[K:k]=2$: show that
+  $\rk_kT\le3\rk_KT$. (\emph{Hint:} with $\pi$ as in the proof, $\pi(u\ot v\ot w)$
+  lies in $U\ot V\ot W$ for subspaces of dimension at most $2$; use
+  Exercise~6 of \S2.)
+\item \textbf{(C)} For all tensors $(A\mid B)$ with entries in $\{-1,0,1\}$ and $A$ invertible,
+  decide the rank over $\Q$, $\R$ and $\C$ with Theorem~\ref{thm:222}, from the characteristic
+  polynomial of $A^{-1}B$. How many tensors have different ranks over $\Q$ and $\R$? Over $\R$ and $\C$? (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(E)} The rank of a matrix with rational entries is the same over $\Q$ and over $\C$. Explain why, by finding the step of Gaussian elimination that has no analogue for tensors.
+\item \textbf{(R)} Laderman (1976) multiplied two $3\times3$ matrices with $23$ products. Find out what the best known lower bound for the rank of $M_{\langle3\rangle}$ is, who proved it, and how far it is from $23$.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+The rotation tensor\index{rotation tensor} has rank $2$ over $k$ exactly when $x^2+1$ has two distinct roots in
+$k$, and rank $3$ otherwise. The two terms over $\C$ exist, but they are conjugate, and neither is
+rational. So the fields over which $T$ has a decomposition of length $2$ can be described exactly: they are the fields of characteristic
+different from $2$ that contain a square root of $-1$. Rank turns a question about
+arrays into a question about one quadratic equation.
+
+\section*{Summary}
+\begin{itemize}
+\item Rank is the least number of rank-one terms. It is bounded below by
+  the flattening ranks and does not increase when the field grows (Proposition~\ref{prop:basic}).
+\item For $(A\mid B)$ with $A$ invertible the rank is $2$ or $3$, according to whether
+  $A^{-1}B$ is diagonalizable over $k$ (Theorem~\ref{thm:222}). So the rank of one
+  tensor can be $2$ over $\C$ and $3$ over $\R$ or $\Q$.
+\item The matrix multiplication tensor has rank at most $7$ for $2\times2$ matrices
+  (Strassen), and its rank governs the cost of multiplying matrices.
+\item Under a finite extension, rank drops by at most a factor $d^2$
+  (Proposition~\ref{prop:extension}). A unique decomposition descends when the Galois
+  group fixes its terms (Proposition~\ref{prop:descent}).
+\end{itemize}
+\noindent\emph{Next.} Rank counts rank-one terms, and Chapter~1 described these by equations. What kind of object do the equations
+define? Chapter~3 introduces the language of varieties.

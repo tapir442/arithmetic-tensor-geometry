@@ -1,0 +1,160 @@
+\chapter{Software and Notation}
+
+\section{Code Used in the Text}
+
+All computations in this book use Python~3 with SymPy, NumPy and more-itertools. The
+repository is a \texttt{uv} project, which installs them. The SymPy sessions
+for the Segre ideal (Chapter~3), the hyperdeterminant (Chapter~4) and
+the catalecticant (Chapter~7) appear where they are used, as does the
+rank algorithm for $2\times2\times2$ tensors over $\F_p$
+(Chapter~7). The following program computes the rank distribution of
+Chapter~5 by exhaustive search; for $p=7$ it runs in a few minutes.
+\begin{lstlisting}
+from itertools import product
+import numpy as np
+
+def rank_distribution(p):
+    """Count the 2x2x2 tensors over F_p of each rank (p prime)."""
+    weights = np.array([p**n for n in range(8)])
+    vectors = [v for v in product(range(p), repeat=2) if any(v)]
+    rank_one = sorted({
+        int(np.array([u[i]*v[j]*w[k] % p for i in (0, 1)
+                      for j in (0, 1) for k in (0, 1)]) @ weights)
+        for u in vectors for v in vectors for w in vectors})
+    codes = np.array(rank_one)
+    digits = (codes[:, None] // weights) % p      # entries of each tensor
+    rank = np.full(p**8, 3, dtype=np.int8)        # 3 = not reached yet
+    rank[0], rank[codes] = 0, 1
+    for n in range(len(codes)):                   # all sums R + R'
+        sums = ((digits[n] + digits[n+1:]) % p) @ weights
+        rank[sums[rank[sums] > 2]] = 2
+    return np.bincount(rank, minlength=4)         # max rank is 3
+
+for p in (2, 3, 5):
+    print(p, rank_distribution(p))
+\end{lstlisting}
+Its output for $p=2,3,5$ is the first three rows of the table in
+Chapter~5.
+The files in \texttt{code/} also carry type hints and a few more comments, which we
+leave out of the printed programs to keep them short.
+
+\subsection*{The scripts in the repository}
+The folder \texttt{code/} of the book's repository contains one script
+for each group of computations:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Script & What it checks\\
+\midrule
+\texttt{brute.py} & rank distribution over $\F_p$ (Chapter~5)\\
+\texttt{rank222.py} & rank of $2\times2\times2$ tensors over $\F_p$ (Chapter~7)\\
+\texttt{hardness.py} & from equations to matrix completion to tensor rank (Chapter~7)\\
+\texttt{kruskal.py} & Kruskal's theorem and Jennrich's algorithm (Chapter~7)\\
+\texttt{check\_examples.py} & items of the example lists; the table in Ch.~9, \S1\\
+\texttt{check\_formulas.py} & Strassen's algorithm, the hyperdeterminant\\
+\texttt{check\_elimination.py} & the Segre ideal and the catalecticant\\
+\texttt{check\_typical\_ranks.py} & real ranks of binary cubics (Chapter~6)\\
+\texttt{check\_ch8.py} & the computations of Chapter~8\\
+\texttt{check\_exercises.py} & (C) exercises of Chapters 1--7\\
+\texttt{flattenings.py} & cut ranks of tensors with any number of factors\\
+\texttt{planar\_geometry.py} & the gallery and the triangle of Chapter~8, \S\S5--6\\
+\texttt{moment.py} & moment polytopes of $W$ and $G$ (Chapter~8, \S3)\\
+\texttt{graphs.py} & independence numbers of cycles and their squares (Chapter~8, \S4)\\
+\texttt{capset.py} & small cap sets and the constant $2.7551$ (Chapter~8, \S4)\\
+\texttt{laser.py} & the laser method for $T_q$ (Chapter~8, \S4)\\
+\texttt{adelic.py} & the matrix case of the adelic comparison (Chapter~8, \S7)\\
+\texttt{check\_solutions.py} & checks of the solutions in Appendix~D\\
+\texttt{verify\_proofs.py} & the three proofs singled out in the preface\\
+\bottomrule
+\end{tabular}
+\end{center}
+A (C) exercise whose answer one of these scripts computes names that script; this holds for
+$32$ of the $38$ (C) exercises. The others ask you to write the program yourself.
+Run all checks with \texttt{uv run pytest}, and a single script with, for
+example, \texttt{uv run code/check\_ch8.py}. On first use \texttt{uv}
+creates the environment, with the package versions fixed in
+\texttt{uv.lock}. The tests in \texttt{tests/} run
+every script and compare its output with the claims of the text. All
+random choices use fixed seeds, so the output is the same on every run.
+
+Keep in mind what such a check shows. An exact computation in SymPy or
+over $\F_p$, such as an elimination or an exhaustive count, is a proof
+of the particular statement it checks. A floating-point computation,
+such as a numerical rank, a Monte Carlo estimate or an alternating least
+squares decomposition, is \emph{evidence}. It can make a claim very
+plausible, but it is not a proof.
+
+\subsection*{Other systems}
+Readers with access to Macaulay2 can compute the Segre ideal of
+Chapter~3 as follows:
+\begin{lstlisting}[language={}]
+S = QQ[x_1,x_2,y_1,y_2,z_1,z_2,t_(1,1,1)..t_(2,2,2)]
+I = ideal flatten flatten
+      for i from 1 to 2 list for j from 1 to 2 list
+        for k from 1 to 2 list t_(i,j,k) - x_i*y_j*z_k
+J = eliminate({x_1,x_2,y_1,y_2,z_1,z_2}, I)
+\end{lstlisting}
+Sage, Singular and CoCoA provide the same functionality. All four systems are free, and
+so are the following tools, each useful for one part of the book.
+\begin{itemize}
+\item \emph{OSCAR}, a computer algebra system in the Julia language that combines Singular, GAP,
+  polymake and Antic: the commutative algebra of Chapters 3, 4 and~7, and number fields.
+\item \emph{PARI/GP}: finite fields, number fields and Galois groups (Chapters 2, 5 and~7).
+\item \emph{TensorLy}, a Python library: its function \texttt{parafac} computes approximate
+  decompositions by alternating least squares (Chapter~7, \S6).
+\item \emph{HomotopyContinuation.jl} and \emph{Bertini}: numerical algebraic geometry, which
+  solves the polynomial systems behind decompositions over $\C$ numerically.
+\end{itemize}
+
+Mathematica is commercial, but widely available. It stores a tensor as a nested list or a
+\texttt{SparseArray}. The functions \texttt{TensorProduct}, \texttt{TensorContract} and
+\texttt{TensorTranspose} work on such arrays, and \texttt{ArrayReshape} gives the flattenings.
+\texttt{MatrixRank[m, Modulus -> p]} computes ranks over $\F_p$, and recent versions also
+accept matrices over \texttt{FiniteField[p, n]}. \texttt{GroebnerBasis} and \texttt{Eliminate}
+do the elimination of Chapters 3 and~7, and \texttt{Reduce} and \texttt{Resolve} decide
+systems of real polynomial inequalities by quantifier elimination. This is the algorithm for real
+rank mentioned in Chapter~7, \S3, but it finishes only in tiny cases. There is no built-in
+function for tensor rank, which is no surprise after Chapter~7.
+
+\section{Notation}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$k$, $K$ & fields, usually $k\subseteq K$\\
+$\overline k$ & an algebraic closure of $k$\\
+$\F_q$ & the finite field with $q$ elements\\
+$k^{a\times b\times c}=k^a\ot k^b\ot k^c$ & tensors of format
+  $a\times b\times c$\\
+$e_i$ & standard basis vectors\\
+$u\ot v\ot w$, $v^{\ot3}$ & the tensor $(u_iv_jw_k)$, and $v\ot v\ot v$\\
+$S\cong T$ & $S=(A,B,C)\cdot T$ with invertible $A,B,C$\\
+$T^{\ot n}$ & Kronecker power of a tensor (Chapter~8)\\
+$T_i$ & the $i$-th slice $(t_{ijk})_{j,k}$\\
+$(A\mid B)$ & the $2\times2\times2$ tensor with slices $A$, $B$\\
+$T_{(1)},T_{(2)},T_{(3)}$ & flattenings\\
+$\rk_kT$ & rank over $k$\\
+$\brk T$ & border rank\\
+$\rk^{\mathrm W}_kf$ & Waring rank of a form over $k$\\
+$\Det(T)$ & Cayley's hyperdeterminant\\
+$G$, $W$ & the GHZ and W tensors (Example~\ref{ex:W})\\
+$J$ & the rotation matrix $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$\\
+$M_{\langle n\rangle}$ & the matrix multiplication tensor\\
+$\V(\cdot)$, $\Iid(\cdot)$ & variety of polynomials, ideal of a set\\
+$\sigma_r$ & the $r$-th secant variety\\
+$H_r(f)$ & catalecticant matrix of a binary form\\
+$S\le T$ & $S$ is a restriction of $T$ (Chapter~8)\\
+$\langle r\rangle$ & the unit tensor $\sum_{i=1}^re_i\ot e_i\ot e_i$\\
+$\operatorname Q(T)$ & subrank\\
+$\widetilde\rk(T)$, $\widetilde{\operatorname Q}(T)$ & asymptotic rank and subrank\\
+$\Delta(k)$ & the asymptotic spectrum of tensors over $k$\\
+$\zeta^\theta$ & Strassen's support functionals\\
+$F^\theta$, $\Pi(T)$ & quantum functionals, moment polytope\\
+$\alpha(G)$, $\Theta(G)$ & independence number and Shannon capacity of a graph\\
+$\operatorname{SR}(T)$ & slice rank\\
+$D_I(d)$ & shared index (diagonal) on a set $I$ of points\\
+$\Delta(I)$ & half the perimeter of the convex hull of $I$\\
+$w(Y)$ & weighted wire length (geometric cost)\\
+\bottomrule
+\end{tabular}
+\end{center}

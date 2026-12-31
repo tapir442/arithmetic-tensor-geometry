@@ -1,0 +1,771 @@
+\chapter{Algorithms}
+
+This chapter collects the algorithms of the book, adds a few new ones,
+and asks how fast they are. The theme is the same as before: an
+algorithm that computes rank must say over which field.
+
+\begin{objectives}
+\begin{itemize}
+\item a complete algorithm for the rank of $2\times2\times2$ tensors over any field;
+\item exhaustive search over finite fields, and why computing rank in general is NP-hard;
+\item how elimination finds the equations of secant varieties;
+\item Kruskal's theorem on unique decompositions, and what uniqueness says about the field of definition.
+\end{itemize}
+\end{objectives}
+
+\section{Rank of \texorpdfstring{$2\times2\times2$}{2×2×2} Tensors over Any Field}
+
+Chapters 2 and 4 together give a complete algorithm. We state it for a
+field of characteristic different from $2$, in which squares can be
+recognized (for $\Q$, by factoring numerators and denominators; for
+$\F_q$, by Euler's criterion; for $\R$, by the sign).
+
+\begin{algorithm}\label{alg:rank222}
+\emph{Input:} $T\in k^{2\times2\times2}$, $\operatorname{char}k\ne2$.
+\emph{Output:} $\rk_kT$.
+\begin{enumerate}
+\item If $T=0$, return $0$.
+\item Compute the multilinear ranks. If all are $1$, return $1$.
+\item Compute $D=\Det(T)$. If $D\ne0$: return $2$ if $D$ is a square
+  in $k$, and $3$ otherwise.
+\item If some multilinear rank equals $1$, return $2$ (biseparable).
+\item Otherwise return $3$ (the W family).
+\end{enumerate}
+\end{algorithm}
+
+Correctness follows from Theorem~\ref{thm:hyperrank} and the
+classification of Chapter~4: when $\Det(T)=0$ and $T$ is neither zero
+nor of rank one, $T$ is biseparable or in the W family, and the two
+are told apart by the multilinear ranks. Here is an implementation over
+$\F_p$, $p$ an odd prime:
+\begin{lstlisting}
+def det2(m, p):
+    return (m[0][0]*m[1][1] - m[0][1]*m[1][0]) % p
+
+def flattening_ranks(T, p):
+    def rank_2x4(rows):
+        r0, r1 = rows
+        if not any(r0) and not any(r1):
+            return 0
+        minors = [(r0[a]*r1[b] - r0[b]*r1[a]) % p
+                  for a in range(4) for b in range(a+1, 4)]
+        return 2 if any(minors) else 1
+    f1 = [[T[i][j][k] for j in (0, 1) for k in (0, 1)] for i in (0, 1)]
+    f2 = [[T[i][j][k] for i in (0, 1) for k in (0, 1)] for j in (0, 1)]
+    f3 = [[T[i][j][k] for i in (0, 1) for j in (0, 1)] for k in (0, 1)]
+    return [rank_2x4(f) for f in (f1, f2, f3)]
+
+def hyperdet(T, p):
+    A, B = T[0], T[1]
+    alpha, gamma = det2(A, p), det2(B, p)
+    beta = (A[0][0]*B[1][1] + A[1][1]*B[0][0]
+            - A[0][1]*B[1][0] - A[1][0]*B[0][1]) % p
+    return (beta*beta - 4*alpha*gamma) % p
+
+def is_square(a, p):
+    return a % p == 0 or pow(a, (p - 1)//2, p) == 1
+
+def rank222(T, p):
+    ranks = flattening_ranks(T, p)
+    if max(ranks) == 0:
+        return 0
+    if max(ranks) == 1:
+        return 1
+    D = hyperdet(T, p)
+    if D != 0:
+        return 2 if is_square(D, p) else 3
+    return 2 if min(ranks) == 1 else 3
+\end{lstlisting}
+We tested this function against exhaustive search on all $3^8$ tensors
+over $\F_3$ and all $5^8$ tensors over $\F_5$; it agrees on every one.
+
+The algorithm uses $O(1)$ field operations plus one square test. That
+is as good as it gets, and it is the last time in this chapter that
+things are this easy.
+
+\begin{exercises}
+\item Adapt Algorithm~\ref{alg:rank222} to $k=\Q$, using SymPy's
+  \texttt{Rational} and an exact square test.
+\item Adapt it to $k=\R$. Why is the real version numerically
+  delicate near $\Det(T)=0$?
+\item Extend the algorithm so that it also returns a minimal
+  decomposition, using the proof of Theorem~\ref{thm:222}.
+\end{exercises}
+
+\section{Exhaustive Search over Finite Fields}
+
+For general formats there is no formula, but over $\F_q$ there is
+always brute force: the set $S_1$ of rank-one tensors is finite, with
+$N_1$ elements (Proposition~\ref{prop:segrepoints}), and
+\[
+  \rk_{\F_q}T\le r\iff T\in S_1+S_1+\dots+S_1\ (r\text{ summands}).
+\]
+
+\begin{algorithm}[Rank by breadth-first search]\label{alg:bfs}
+\emph{Input:} a format $a\times b\times c$ and a prime power $q$.
+\emph{Output:} the rank of every tensor in $\F_q^{a\times b\times c}$.
+\begin{enumerate}
+\item Set $\rk(0)=0$ and let $L_0=\{0\}$.
+\item For $r=1,2,\dots$, while some tensor has no rank yet: let
+  $L_r$ be the set of tensors $S+R$, $S\in L_{r-1}$, $R\in S_1$, that
+  have no rank yet; assign them rank $r$.
+\end{enumerate}
+\end{algorithm}
+
+Each step costs $|L_{r-1}|\cdot N_1$ additions, and all of
+$\F_q^{a\times b\times c}$ must be stored, so the cost is roughly
+$q^{abc}\cdot N_1$. For $2\times2\times2$ over $\F_7$ this is about
+$10^{10}$ elementary operations, already slow in pure Python; the table
+in Chapter~5 was computed this way with NumPy vectorization. For
+$3\times3\times3$ over $\F_2$ it is about $2^{27}\cdot343\approx
+4.6\times10^{10}$.
+
+To decide the rank of \emph{one} tensor $T$, a meet-in-the-middle
+search is better. Let $B_j=L_0\cup\dots\cup L_j$ be the set of
+tensors of rank at most $j$. Then $\rk T\le r$ if and only if the sets
+$\{T-S:S\in B_{\lceil r/2\rceil}\}$ and $B_{\lfloor r/2\rfloor}$
+intersect.
+
+\begin{exercises}
+\item \textbf{(C)} Implement Algorithm~\ref{alg:bfs} for
+  $2\times2\times3$ tensors over $\F_2$ and $\F_3$. What are the
+  maximal ranks, and how many tensors attain them? (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(C)} Use meet-in-the-middle over $\F_2$ to show that
+  $\rk_{\F_2}M_{\langle2\rangle}\le7$ (you already know a
+  decomposition) and estimate how long it would take to confirm
+  $\rk_{\F_2}M_{\langle 2\rangle}>6$ by this method.
+\end{exercises}
+
+\section{The Hardness of Rank}
+
+Exhaustive search takes exponential time. Is there a much better algorithm? We need three words from complexity theory. A yes--no
+problem is in \emph{NP}\index{NP} if every ``yes'' has a certificate that can be checked in polynomial time. For rank at most $r$ over a finite field, a
+decomposition is such a certificate. A problem is \emph{NP-hard}\index{NP-hard} if every problem in NP can be translated into it in polynomial time, and \emph{NP-complete}
+if it is also in NP. Håstad (1990) proved that deciding whether $\rk_kT\le r$ for a given
+$T\in k^{a\times b\times c}$ and integer $r$ is NP-complete when $k$ is
+a finite field, and NP-hard when $k=\Q$. Hillar and Lim (2013) extended
+this to $\R$ and $\C$ and to many related problems. So, unless $\mathrm P=\mathrm{NP}$, no
+algorithm decides rank in polynomial time. In contrast,
+matrix rank is computable in polynomial time over every field. The
+third index costs us not only field-independence but also tractability.
+
+We now prove a stronger statement, due to Shitov (2016) and to
+Schaefer and \v Stefankovi\v c (2018): \emph{computing tensor rank over $k$ is as hard as solving polynomial
+equations with integer coefficients over $k$}. The proof follows Shitov. It has two steps, and the
+second one is geometry in the plane.
+
+\emph{Step 1: from matrix completion to tensors.} A \emph{partial matrix}\index{partial matrix}\label{gl:partial-matrix} is a matrix in which some
+entries are unknown, marked by stars. A \emph{completion}\index{completion of a partial matrix}\label{gl:completion-of-a-partial-matrix} over $k$ replaces
+each star by an element of $k$. How small can its rank be? In
+this section we cut tensors along the \emph{third} index: the slices of $T$ are the $a\times b$
+matrices $(t_{ijl})_{i,j}$, one for each $l$. The next
+proposition, an observation of Derksen (2016), says that this is a question about tensor rank.
+
+\begin{proposition}\label{prop:completion}
+Let $M$ be a partial matrix with $m$ stars. Let $N$ be the matrix with
+the stars replaced by $0$, and let $E_1,\dots,E_m$ be the matrices that
+have a single $1$, at the position of the respective star. Let $T_M$ be the tensor
+with the slices $N,E_1,\dots,E_m$. Then
+\[
+  \rk_kT_M=m+\min_{c\in k^m}\rk\,(N+c_1E_1+\dots+c_mE_m).
+\]
+So $\rk_kT_M$ is $m$ plus the smallest rank of a completion of $M$ over $k$.
+\end{proposition}
+
+\begin{proof}
+The rank of a tensor is the smallest number of rank-one matrices
+whose span contains all its slices: in $\sum_su_s\ot v_s\ot w_s$ every slice is a
+combination of the matrices $u_sv_s^{\mathsf T}$, with the entries of the $w_s$ as
+coefficients, and conversely such coefficients define the $w_s$. If
+$N+\sum c_iE_i$ is a sum of $\rho$ rank-one matrices, then these and
+$E_1,\dots,E_m$ span a space that contains all slices. This proves ``$\le$''.
+
+Conversely, let $R_1,\dots,R_r$ be rank-one matrices with $r=\rk_kT_M$ and
+$N=\sum_s\nu_sR_s$, $E_i=\sum_s\gamma_{is}R_s$. As the $E_i$ are linearly independent, the
+$m\times r$ matrix $(\gamma_{is})$ has rank $m$. So it has $m$ columns that form an
+invertible matrix. Hence we can choose $c_1,\dots,c_m$ such that
+$\nu_s+\sum_ic_i\gamma_{is}=0$ for these $m$ values of $s$. Then $N+\sum c_iE_i$ is a
+combination of the other $r-m$ matrices $R_s$, and has rank at most $r-m$.
+\end{proof}
+
+\begin{egs}
+\yes $M=\begin{pmatrix}1&*\\ *&1\end{pmatrix}$ has the completion of
+  rank $1$ with all entries $1$. So the $2\times2\times3$ tensor with slices
+  $I,E_{12},E_{21}$ has rank $3$.
+\yes $M=\begin{pmatrix}1&1\\0&*\end{pmatrix}$ has the completion of rank $1$ with
+  $*=0$, so $\rk T_M=2$. For $\begin{pmatrix}0&1\\1&*\end{pmatrix}$ the determinant is always
+  $-1$, so the rank is $3$.
+\no The stars are independent of each other. We cannot ask for two \emph{equal} unknown entries. To force
+  equalities is the task of Step~2.
+\end{egs}
+
+\emph{Step 2: from equations to matrix completion.} Consider points $p=(X,Y,1)$ and
+lines in the plane. The row vector $l=(l_1,l_2,l_3)$ stands for the line
+$l_1X+l_2Y+l_3=0$, and $p$ lies on $l$ exactly when $l\cdot p=0$. Suppose that lines $l_1,\dots,l_g$
+and points $p_1,\dots,p_h$ are given, written as the rows of a matrix $L$ and as the columns of a
+matrix $Q$. Then
+\begin{equation}\label{eq:incidence}
+  \begin{pmatrix}I_3\\L\end{pmatrix}\begin{pmatrix}I_3&Q\end{pmatrix}=
+  \begin{pmatrix}I_3&Q\\L&LQ\end{pmatrix}
+\end{equation}
+has rank $3$. Conversely, a matrix of rank $3$ with the block $I_3$ in the upper
+left corner has the form \eqref{eq:incidence}. So we can
+prescribe some coordinates of points and lines, put stars for the others, prescribe that certain
+points lie on certain lines by zeros in the block $LQ$, and put stars in the rest of that block. The completions of
+rank $3$ are exactly the configurations of points and lines with these properties.
+
+It remains to do arithmetic with points and lines. We represent the value of a variable
+$x$ by four lines:
+\[
+\begin{array}{lll}
+U_x:\ X=x & (1,0,-x), & \text{pattern }(1,0,*);\\
+V_x:\ Y=x & (0,1,-x), & \text{pattern }(0,1,*);\\
+D_x:\ X+Y=x & (1,1,-x), & \text{pattern }(1,1,*);\\
+R_x:\ Y=xX & (x,-1,0), & \text{pattern }(*,-1,0).
+\end{array}
+\]
+The stars could be filled with four different numbers. Three auxiliary
+points make them equal: a point $(*,0)$ on $U_x$ and $D_x$, a point $(0,*)$ on
+$D_x$ and $V_x$, and a point $(1,*)$ on $V_x$ and $R_x$. For example, the first
+point is $(x,0)$ since it lies on $U_x$, and it lies on the line $X+Y=d$ only for $d=x$.
+Now equations become points on three lines, with both coordinates unknown:
+\begin{align*}
+  x+y=z&\iff U_x,\ V_y,\ D_z\text{ have a common point, namely }(x,y);\\
+  xy=z&\iff U_y,\ V_z,\ R_x\text{ have a common point, namely }(y,z).
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=1.05,lab/.style={font=\scriptsize}]
+  \draw[->,gray] (-0.3,0)--(3.4,0); \draw[->,gray] (0,-0.3)--(0,2.9);
+  \draw[thick] (1.4,-0.3)--(1.4,2.5) node[lab,above] {$U_x$};
+  \draw[thick] (-0.3,1)--(3,1) node[lab,right] {$V_y$};
+  \draw[thick] (-0.2,2.6)--(2.7,-0.3) node[lab,right] {$D_z$};
+  \fill (1.4,1) circle (1.8pt) node[lab,above right] {$(x,y)$};
+  \node[lab,below left] at (1.4,0) {$x$}; \node[lab,below left] at (0,1) {$y$};
+  \node[lab,below left] at (2.4,0) {$z$};
+  \node[lab] at (1.5,-0.75) {$x+y=z$};
+  \begin{scope}[xshift=5.6cm]
+  \draw[->,gray] (-0.3,0)--(3.4,0); \draw[->,gray] (0,-0.3)--(0,2.9);
+  \draw[thick] (2,-0.3)--(2,2.5) node[lab,above] {$U_y$};
+  \draw[thick] (-0.3,1.5)--(3,1.5) node[lab,right] {$V_z$};
+  \draw[thick] (-0.35,-0.2625)--(3.1,2.325) node[lab,right] {$R_x$};
+  \fill (2,1.5) circle (1.8pt) node[lab,below right] {$(y,z)$};
+  \node[lab,below left] at (2,0) {$y$}; \node[lab,above left] at (0,1.5) {$z$};
+  \draw[dashed] (1,-0.05)--(1,0.75); \node[lab,below] at (1,0) {$1$};
+  \node[lab,right] at (1,0.38) {$x$};
+  \node[lab] at (1.5,-0.75) {$xy=z$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+The equation $x=1$ is prescribed by writing $-1$ for the star of $U_x$.
+
+We collect this in one partial matrix. Let $\mathcal S$ be a finite system of equations of the forms $x=1$, $x+y=z$ and
+$xy=z$. The partial matrix $M_{\mathcal S}$ has the shape of the right side of \eqref{eq:incidence}, with these blocks:
+\begin{itemize}
+\item the upper left block is $I_3$;
+\item the lower left block has the four rows $U_x$, $V_x$, $D_x$, $R_x$ for each variable $x$, with the patterns above; if $x=1$ is
+  in $\mathcal S$, the star of $U_x$ is replaced by $-1$;
+\item the upper right block has the three columns $(*,0,1)$, $(0,*,1)$, $(1,*,1)$ for each variable, and one column
+  $(*,*,1)$ for each equation $x+y=z$ or $xy=z$;
+\item the lower right block has a $0$ wherever a point was required to lie on a line, and stars elsewhere.
+\end{itemize}
+
+\begin{lemma}\label{lem:configuration}
+Let $k$ be a field. Every completion of $M_{\mathcal S}$ over $k$ has rank at least $3$. The completions of rank $3$ correspond
+one to one to the solutions of $\mathcal S$ in $k$.
+\end{lemma}
+
+\begin{proof}
+\emph{(This is one of the three proofs that the Preface singles out for an independent check.)} A completion contains $I_3$, so its rank is
+at least $3$. Let $L$, $Q$ and $P$ be its lower left, upper right and lower right blocks. Subtracting $L$ times the first three rows from the
+others turns $P$ into $P-LQ$ and the lower left block into $0$. So the rank is $3$ exactly when $P=LQ$. In that case the entry of $P$ for a line $l$ and a point $p$ is
+$l\cdot p$, and the prescribed zeros say that $p$ lies on $l$.
+
+\emph{From a completion of rank $3$ to a solution.} For a variable $x$, let the lines be filled in as
+\[
+  U_x:\ X=u,\qquad V_x:\ Y=v,\qquad D_x:\ X+Y=d,\qquad R_x:\ Y=\rho X,
+\]
+where so far $u,v,d,\rho\in k$ may be different. The first auxiliary point $(*,0)$ lies on $U_x$, so it is $(u,0)$, and it lies on $D_x$, so $u=d$. The second,
+$(0,*)$, lies on $D_x$, so it is $(0,d)$, and it lies on $V_x$, so $d=v$. The third, $(1,*)$, lies on $V_x$, so it is $(1,v)$, and it lies on
+$R_x$, so $v=\rho$. Hence all four numbers are equal. Call them $\xi_x$. If $x=1$ is in $\mathcal S$, then $\xi_x=1$. The point for an equation
+$x+y=z$ lies on $U_x$ and $V_y$, so it is $(\xi_x,\xi_y)$, and it lies on $D_z$, so $\xi_x+\xi_y=\xi_z$. The point for $xy=z$ lies on
+$U_y$ and $V_z$, so it is $(\xi_y,\xi_z)$, and it lies on $R_x$, so $\xi_z=\xi_x\xi_y$. So the $\xi_x$ solve $\mathcal S$. We
+also see that they determine all stars in $L$ and $Q$, hence also $P=LQ$. So different completions of rank $3$ give different solutions.
+
+\emph{From a solution to a completion.} Given a solution $(\xi_x)$, fill the stars of $L$ with $u=v=d=\rho=\xi_x$, and take the points
+$(\xi_x,0)$, $(0,\xi_x)$, $(1,\xi_x)$ for each variable, $(\xi_x,\xi_y)$ for each $x+y=z$, and $(\xi_y,\xi_z)$ for each $xy=z$. All of them lie on the required
+lines, so $LQ$ has zeros at the prescribed places. Fill the other places of the last block with the entries of $LQ$. The result
+has the form \eqref{eq:incidence}, so its rank is $3$, and it gives back the solution $(\xi_x)$.
+\end{proof}
+
+The proof uses only additions and multiplications in $k$ and no division. So it holds in every characteristic, also
+in characteristic $2$, where $-1=1$. The matrix $M_{\mathcal S}$ does not depend on $k$. The variables in an equation may coincide, as in $z+z=z$ or $x\cdot x=z$.
+
+\begin{theorem}[Shitov 2016; Schaefer--\v Stefankovi\v c 2018]\label{thm:rankhard}\index{NP-hardness of rank}\label{gl:np-hardness-of-rank}
+Let $\mathcal S$ be a finite system of equations of the forms $x=1$, $x+y=z$ and $xy=z$. One
+can write down, in polynomial time, a tensor $T$ with entries in $\{0,1,-1\}$ and an integer
+$r$ such that for every field $k$:
+\[
+  \rk_kT\ge r,\qquad\text{and}\qquad
+  \rk_kT=r\iff\mathcal S\text{ has a solution in }k .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m$ be the number of stars of $M_{\mathcal S}$, let $T=T_M$ be the tensor of Proposition~\ref{prop:completion} for $M=M_{\mathcal S}$, and
+put $r=m+3$. By Lemma~\ref{lem:configuration} the smallest rank of a completion over $k$ is at least $3$, and it is $3$ if and only
+if $\mathcal S$ has a solution in $k$. Now use Proposition~\ref{prop:completion}. If $\mathcal S$ has $n$ variables and $e$ equations, $M_{\mathcal S}$ has $4n+3$ rows
+and at most $3n+e+3$ columns, so $T$ has polynomial size.
+\end{proof}
+
+The special form of $\mathcal S$ is no restriction. A polynomial with
+integer coefficients is computed by a sequence of additions and
+multiplications starting from $1$, and we introduce a variable for each intermediate
+result. The equation $z+z=z$ says $z=0$, and $x+y=z$ with $z=0$ gives $y=-x$.
+
+\begin{corollary}\label{cor:nphard}
+Over every field $k$, it is NP-hard to decide for a tensor $T$ with
+entries in $\{0,1,-1\}$ and an integer $r$ whether $\rk_kT\le r$.
+\end{corollary}
+
+\begin{proof}
+It is NP-complete to decide whether a graph is $3$-colourable, that is, whether its vertices can be
+coloured with three colours such that adjacent vertices get different colours.
+Take three variables $x_{v1},x_{v2},x_{v3}$ for each vertex $v$, and the equations
+\[
+  x_{v1}+x_{v2}+x_{v3}=1,\quad x_{vi}x_{vj}=0\ (i\ne j),\quad
+  x_{ui}x_{vi}=0\ (u,v\text{ adjacent}).
+\]
+The first two say that exactly one of the $x_{vi}$ is nonzero, and that it is $1$. This $i$ is the colour
+of $v$. The third says that adjacent vertices have different colours. So there is a solution in
+$k$ if and only if the graph is $3$-colourable. Apply Theorem~\ref{thm:rankhard}.
+\end{proof}
+
+The theorem says more than NP-hardness, because it holds for each field with the \emph{same}
+tensor.
+
+\begin{egs}
+\yes \emph{Rank can see any arithmetic.} For every polynomial $f\in\Z[x]$ there are a tensor $T$ and an integer $r$
+  such that $\rk_kT=r$ if $f$ has a root in $k$, and $\rk_kT>r$ if not. For $f=x^2+1$ our
+  construction gives a $19\times18\times241$ tensor with $r=243$. The rotation tensor
+  does the same with format $2\times2\times2$ and $r=2$, if $\operatorname{char}k\ne2$.
+\yes \emph{Finite fields.} Here the problem is in NP, so it is NP-complete.
+\yes \emph{Real and complex numbers.} Conversely, $\rk_kT\le r$ is itself a system of polynomial
+  equations, for the entries of the vectors in a decomposition. Over $\C$ and $\R$ such systems can be decided by algorithms, by
+  elimination and by Tarski's theorem. So rank over $\C$ and $\R$ is computable, though slowly.
+\no \emph{Rational numbers.} By the same argument, an algorithm for rank over $\Q$ exists if and only if there is an algorithm that decides
+  whether a system of polynomial equations with integer coefficients has a rational solution. This is \emph{Hilbert's tenth problem over $\Q$}\index{Hilbert's tenth problem}\label{gl:hilbert-s-tenth-problem}, which was
+  open for decades. In 2026 the preprint \emph{Hilbert's tenth problem over the rational numbers} (OpenAI, 6 October
+  2026) proposed a negative answer. Bhargava and Burungale (arXiv:2611.16130) then gave a proof, also in a preprint, that $\Z$ is a
+  Diophantine subset of $\Q$, which implies the same answer. Pasten and Vidaux regard the second proof as complete, but at the time of writing
+  neither preprint has been refereed. If they stand, then \emph{rank over $\Q$ is not computable at all}.
+\no The theorem does not say that rank is hard for a \emph{typical} tensor, or for
+  small formats. Algorithm~\ref{alg:rank222} and Section~5 of this chapter
+  show the opposite.
+\end{egs}
+
+\begin{exercises}
+\item\sol{ch7-np}Show that the decision problem ``is $\rk_{\F_q}T\le r$?'' is in
+  NP. (\emph{Hint:} a certificate is a decomposition: $r$ triples of
+  vectors over $\F_q$. How long is it, and how fast can it be checked?)
+\item Generalize Proposition~\ref{prop:completion}: replace $E_1,\dots,E_m$ by any linearly
+  independent matrices of rank one. Show by an example that ``rank one''
+  cannot be omitted.
+\item Write the equation $x^2=2$ as a system of the form in
+  Theorem~\ref{thm:rankhard}. Draw the points and lines for the solution $x=\sqrt2$. For which primes $p\le 13$ is there a
+  solution in $\F_p$?
+\item Which three of the lines $U$, $V$, $D$, $R$ must have a common point to express $x-y=z$?
+  And $x=yz+z$, with one more variable?
+\item \textbf{(C)} Run \texttt{code/hardness.py}. Use its function
+  \texttt{partial\_matrix} to answer: how many stars does the partial matrix have for
+  the graph with two vertices and one edge in Corollary~\ref{cor:nphard}?
+\end{exercises}
+
+\section{Equations by Elimination}
+
+\subsection*{From algebraic geometry to algorithms}
+Chapters 3 and~4 were geometry, but they contain a recipe for computing:
+\begin{enumerate}
+\item The tensors of rank one are parametrized by $u\ot v\ot w$, and sums of $r$ of them by $r$ such triples.
+\item Elimination turns the parametrization into equations. For $r=1$ this gave the $2\times2\times2$ Segre ideal
+  (Example~\ref{ex:segre222}), and for larger $r$ it gives equations of the secant variety $\sigma_r$.
+\item To test a tensor, evaluate the equations. If one of them is not zero, then $T\notin\sigma_r$, and $T$ has rank more
+  than $r$ over every field that contains its entries.
+\end{enumerate}
+The first two steps are done once, for a format and an $r$. The third is only arithmetic in the entries of $T$. But the recipe answers a question about
+\emph{border} rank. If all equations of $\sigma_r$ vanish at $T$, then $T$ lies in $\sigma_r$, and its rank can still be larger, as it
+is for $W$. And equations do not see the field: over $\C$ both the rotation tensor and $G$ lie in $\sigma_2$, and only the test for a square in
+Algorithm~\ref{alg:rank222} tells them apart over $\R$.
+
+In step~2 we use Theorem~\ref{thm:implicit}, which turns a parametrization into equations. It
+works for secant varieties as it did for the Segre variety.
+
+\begin{example}[Binary quartics of border rank two]
+Parametrize sums of two fourth powers by
+\[
+  a_i=\lambda_1u_1^{4-i}v_1^i+\lambda_2u_2^{4-i}v_2^i,\qquad
+  i=0,\dots,4,
+\]
+which is \eqref{eq:binaryform} for $f=\lambda_1(u_1x+v_1y)^4+
+\lambda_2(u_2x+v_2y)^4$. Elimination of the six parameters:
+\begin{lstlisting}
+from sympy import symbols, groebner
+a = symbols('a0:5')
+u1, v1, u2, v2, l1, l2 = symbols('u1 v1 u2 v2 l1 l2')
+eqs = [a[i] - (l1*u1**(4-i)*v1**i + l2*u2**(4-i)*v2**i)
+       for i in range(5)]
+G = groebner(eqs, l1, l2, u1, v1, u2, v2, *a, order='lex')
+print([g for g in G.exprs if g.free_symbols <= set(a)])
+\end{lstlisting}
+returns the single cubic
+$a_0a_2a_4-a_0a_3^2-a_1^2a_4+2a_1a_2a_3-a_2^3$, which is the determinant
+of the catalecticant $H_2$ from Chapter~6. The computation takes well
+under a second.
+\end{example}
+
+Elimination is exact and works over $\Q$, so the equations it finds
+have rational coefficients and hold over every extension. Its weakness
+is cost: Gröbner bases can be doubly exponential in the number of
+variables in the worst case, and eliminating the parameters of
+$\sigma_r$ for $3\times3\times3$ tensors is already out of reach of
+naive methods. Modern approaches combine elimination with
+representation theory (Landsberg's book) or with numerical algebraic
+geometry.
+
+\begin{exercises}
+\item \textbf{(C)} Use elimination to find the equations of the
+  secant variety $\sigma_2$ for binary quintics. Compare with the
+  $3\times3$ minors of $H_2$.
+  (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(C)} Show by elimination that $\sigma_2$ of
+  $2\times2\times2$ tensors is all of $\C^8$: the elimination ideal is
+  zero. (\texttt{code/check\_exercises.py} shows instead that the parametrization has
+  Jacobian rank~$8$, so its image is dense.)
+\item \textbf{(C)} Eliminate the parameters of
+  $T=\sum_{s=1}^2u_s\ot v_s\ot w_s$ for $2\times2\times3$ tensors.
+  Which equations do you find, and are they flattening minors? (\texttt{code/check\_exercises.py} checks that the
+  $3\times3$ minors of the $3\times4$ flattening vanish on $\sigma_2$, and that both have dimension~$10$.)
+\end{exercises}
+
+\section{Unique Decompositions: Kruskal's Theorem}
+
+A matrix of rank $r\ge2$ can be written as a sum of $r$ matrices of rank
+one in many ways. For tensors the opposite is typical: a short
+decomposition is often the only one. Chapter~2 used this for Galois
+descent, and applications depend on it, because a unique decomposition can be
+interpreted. We first treat the case that comes with a fast algorithm, and
+then prove the general theorem. Let $k$ be any field.
+
+Write a decomposition as
+\begin{equation}\label{eq:cpd}
+  T=\sum_{s=1}^ra_s\ot b_s\ot c_s ,
+\end{equation}
+and let $A$, $B$, $C$ be the matrices with columns $a_s$, $b_s$, $c_s$.
+\emph{Unique} always means: up to the order of the terms. The single
+vectors are determined only up to scalars, since $a\ot b\ot c=(\lambda a)\ot(\lambda^{-1}b)\ot c$
+for every $\lambda\ne0$ in $k$.
+
+\subsection*{Decomposition by eigenvectors}
+As in \S3 we cut $T$ along the third index. For a vector $x$ of length $c$
+let $T_x$ be the combination of these slices with coefficients $x_l$, that is, the $a\times b$ matrix with
+entries $\sum_lt_{ijl}x_l$. From \eqref{eq:cpd},
+\[
+  T_x=A\,D_x\,B^{\mathsf T},\qquad
+  D_x=\operatorname{diag}(x\cdot c_1,\dots,x\cdot c_r).
+\]
+Suppose that $A$ and $B$ are invertible $r\times r$ matrices, and that $T_y$ is
+invertible. Then
+\[
+  T_xT_y^{-1}=A\,D_xD_y^{-1}A^{-1}.
+\]
+So the $a_s$ are eigenvectors of a matrix that we can compute from $T$
+alone, with eigenvalues $(x\cdot c_s)/(y\cdot c_s)$. This is the idea of the
+proof of Theorem~\ref{thm:222}, now for $r$ terms.
+
+\begin{algorithm}[Jennrich; Leurgans, Ross and Abel 1993]\label{alg:jennrich}\index{Jennrich's algorithm}\label{gl:jennrich-s-algorithm}
+\emph{Input:} $T\in k^{r\times r\times c}$, $k$ infinite, that has a
+decomposition \eqref{eq:cpd} with $A$, $B$ invertible and no two of
+the $c_s$ parallel. \emph{Output:} the terms of the decomposition.
+\begin{enumerate}
+\item Choose $x,y\in k^c$ at random and compute $M=T_xT_y^{-1}$.
+\item Compute the eigenvectors $a_1,\dots,a_r$ of $M$, and let $P$ be the matrix
+  with these columns.
+\item Multiply the first factor of $T$ by $P^{-1}$. The $s$-th slice of the
+  result along the first index is a matrix $R_s$ of rank one. Return the tensors $a_s\ot R_s$.
+\end{enumerate}
+\end{algorithm}
+
+For almost all $x,y$ the matrix $T_y$ is invertible and the $r$ eigenvalues are distinct. Indeed,
+$x\cdot c_s=0$ and $(x\cdot c_s)(y\cdot c_t)=(x\cdot c_t)(y\cdot c_s)$ for $s\neq t$
+are nontrivial polynomial conditions on $(x,y)$, the second one
+because $c_s$ and $c_t$ are not parallel. Then the eigenvectors are
+determined up to scaling, and so are the terms. The cost is that of a few
+matrix operations. Compare this with the NP-hardness of rank: a problem that is
+hard in the worst case can be easy for the inputs one meets.
+
+\subsection*{The theorem}
+Kruskal found a condition that is symmetric in the three factors and
+reaches beyond the dimensions $a$, $b$, $c$.
+
+\begin{definition}
+The \emph{k-rank}\index{k-rank}\label{gl:k-rank} $\kappa_A$ of a matrix $A$ is the largest number $m$ such
+that \emph{every} choice of $m$ columns of $A$ is linearly independent.
+\end{definition}
+
+So $\kappa_A\le\rk A$. The k-rank is $0$ if some column is zero, and at most $1$ if
+two columns are parallel. It does not change when the field is
+extended, since it is described by determinants.
+
+\begin{theorem}[Kruskal 1977]\label{thm:kruskal}\index{Kruskal's theorem}\label{gl:kruskal-s-theorem}
+Let $r\ge2$ and let $T=\sum_{s=1}^ra_s\ot b_s\ot c_s$ with
+\[
+  \kappa_A+\kappa_B+\kappa_C\ge2r+2 .
+\]
+Then $\rk_kT=r$, and this is the only decomposition of $T$ with at most
+$r$ terms. Both statements remain true over every extension field of $k$.
+\end{theorem}
+
+\begin{egs}
+\yes If $A$, $B$, $C$ all have independent columns, the sum is
+  $3r\ge2r+2$. The conditions of Algorithm~\ref{alg:jennrich} give
+  $\kappa_A=\kappa_B=r$ and $\kappa_C\ge2$, so the sum is at least $2r+2$.
+\yes Let $v_t=(1,t,t^2,t^3)$ and $T=\sum_{t=0}^4v_t^{\ot3}\in\Q^{4\times4\times4}$.
+  Any four of the $v_t$ are independent (Vandermonde), so the sum is
+  $12=2\cdot5+2$. Hence $T$ has rank $5$ over $\Q$ and over $\C$. No
+  flattening can show this, since all of them have rank at most $4$.
+\no One less is not enough. In $e_1\ot(e_1\ot e_1+e_2\ot e_2)$ we have $r=2$ and
+  k-ranks $1,2,2$ with sum $5=2r+1$. The decomposition is not unique
+  (Chapter~2). Derksen (2013) gave such examples for all $r\ge2$.
+\no The condition is sufficient, not necessary. And it says nothing
+  about large ranks. As $\kappa_A\le a$ and so on, it needs $r\le\frac12(a+b+c)-1$.
+  For $n\times n\times n$ this is linear in $n$, while the typical rank grows like $n^2/3$.
+\end{egs}
+
+\subsection*{A proof by splitting}
+The original proof is long. We use a shorter way through a theorem of Lovitz and Petrov (2023) about
+arbitrary families of rank-one tensors.
+
+Let $(x_i)_{i\in I}$ be a finite family of nonzero vectors, with
+repetitions allowed. For $J\subseteq I$ write $X_J$ for the span of the $x_i$,
+$i\in J$. The family \emph{splits} if $I=J\sqcup J'$ with $J,J'$ nonempty and
+$X_J\cap X_{J'}=0$. Otherwise it is \emph{connected}\index{connected family}\label{gl:connected-family}. Splitting as long as
+possible, we get $I=P_1\sqcup\dots\sqcup P_m$ with
+$X_I=X_{P_1}\oplus\dots\oplus X_{P_m}$ and all parts connected.
+
+\begin{lemma}\label{lem:split2}
+Let $a_i\in U$, $b_i\in V$ be nonzero vectors, and suppose that $(a_i\ot b_i)_{i\in I}$ is
+connected. Let $U_I$ and $V_I$ be the spans of the $a_i$ and of the $b_i$. Then
+\[
+  \dim\operatorname{span}\{a_i\ot b_i\}\ \ge\ \dim U_I+\dim V_I-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{(This is one of the three proofs that the Preface singles out for an independent check.)} Put $x_i=a_i\ot b_i$. We use induction on $\dim V_I$. If it is $1$, all $b_i$ are parallel, and
+both sides equal $\dim U_I$.
+
+Let $\dim V_I\ge2$. Fix one of the $b_i$, call it $b$, and let $I_0$ be the set of all
+$i$ with $b_i$ parallel to $b$. Pass to the quotient $\overline V=V/\langle b\rangle$. The $x_i$ with $i\in I_0$
+become zero. The others become $\bar x_i=a_i\ot\bar b_i\ne0$. Split them into connected parts $P_1,\dots,P_m$. By induction, and since the $\bar b_i$ span a space of dimension $\dim V_I-1$,
+\begin{equation}\label{eq:splitind}
+  \dim\overline X=\sum_{l=1}^m\dim\overline X_{P_l}\ge
+  \sum_{l=1}^m(\dim U_{P_l}-1)+\dim V_I-1 .
+\end{equation}
+The kernel of $X_I\to\overline X$ is $L\ot b$ for the subspace
+$L=\{u\in U_I:u\ot b\in X_I\}$, which contains $a_i$ for all $i\in I_0$.
+
+We claim that $L\cap U_{P}\ne0$ for each part $P=P_l$. As $I_0$ is not empty,
+$P\ne I$. Since $(x_i)$ is connected, there is a $z\ne0$ in $X_P\cap X_{I\setminus P}$. Its image lies in
+$\overline X_P\cap\overline X_{I\setminus P}=0$, because the parts form a
+direct sum. So $z=u\ot b$ with $0\ne u\in L$. As also $z\in U_P\ot V$, we have $u\in U_P$.
+
+By the claim, adding $U_{P}$ to a space $X$ that contains $L$ raises the dimension by at
+most $\dim U_P-1$, because $X\cap U_P$ contains $L\cap U_P\ne0$. Together, $L$ and the $U_{P_l}$ span $U_I$. Hence
+$\dim U_I\le\dim L+\sum_l(\dim U_{P_l}-1)$. Now add $\dim L$ to
+\eqref{eq:splitind}:
+$\dim X_I=\dim L+\dim\overline X\ge\dim U_I+\dim V_I-1$.
+\end{proof}
+
+\begin{theorem}[Lovitz--Petrov 2023, three factors]\label{thm:splitting}
+If the family $(a_i\ot b_i\ot c_i)_{i\in I}$ of rank-one tensors is connected, and
+$d_1$, $d_2$, $d_3$ are the dimensions of the spans of the $a_i$, the
+$b_i$ and the $c_i$, then
+\[
+  \dim\operatorname{span}\{a_i\ot b_i\ot c_i\}\ \ge\ d_1+d_2+d_3-2 .
+\]
+\end{theorem}
+
+\begin{proof}
+The family $(b_i\ot c_i)$ is connected too. For if it splits, with spans
+$Y\cap Y'=0$, then $(U\ot Y)\cap(U\ot Y')=0$, and the given family splits.
+Apply the lemma to $b_i\ot c_i$, and then to $a_i\ot(b_i\ot c_i)$. The
+dimension is at least $d_1+(d_2+d_3-1)-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kruskal}]
+Every k-rank is at most $r$, so by the hypothesis every k-rank is at
+least $2$. Let $x_1,\dots,x_r$ be the given terms, and let
+$T=y_1+\dots+y_q$ with $q\le r$ be any decomposition into rank-one tensors.
+Consider the family of the $r+q$ tensors
+$x_1,\dots,x_r,-y_1,\dots,-y_q$. Its sum is zero. Split it into connected parts. As their
+spans form a direct sum, \emph{the sum over each part is zero}.
+
+Consider a part with $p$ of the $x$'s and $p'$ of the $y$'s, where $p'\le p$.
+Suppose $p\ge2$. The $p+p'$ tensors have sum zero, so their span has
+dimension at most $p+p'-1\le2p-1$. The $p$ vectors $a_s$ in this part
+span a space of dimension at least $\min(\kappa_A,p)$, and likewise for
+$b$ and $c$. By Theorem~\ref{thm:splitting},
+\[
+  \min(\kappa_A,p)+\min(\kappa_B,p)+\min(\kappa_C,p)\le2p+1 .
+\]
+But the left side is at least $2p+2$. To see this, count how many of the three k-ranks are
+less than $p$. If none is, it is $3p\ge2p+2$. If one is, it is at least $2p+2$, as
+all k-ranks are at least $2$. If two are, say
+$\kappa_B$ and $\kappa_C$, it is $p+\kappa_B+\kappa_C$. Subtracting $\kappa_A$ from the hypothesis
+$\kappa_A+\kappa_B+\kappa_C\ge2r+2$ and using $\kappa_A\le r$, we get
+$\kappa_B+\kappa_C\ge2r+2-\kappa_A\ge r+2\ge p+2$, so again it is at least $2p+2$. If all three
+are, it is $\kappa_A+\kappa_B+\kappa_C\ge2r+2\ge2p+2$. This contradiction shows $p\le1$.
+
+A part cannot consist of a single nonzero tensor, because its sum is zero. So a part
+with $p'\le p$ has $p=p'=1$, and says that $x_s=y_t$ for some $s$, $t$. All other parts
+have $p'>p$. Since the total numbers satisfy $q\le r$, there are no such
+parts. Hence $q=r$, and the $y$'s are the $x$'s in some order. Nothing changes over an
+extension field, because the k-ranks stay the same.
+\end{proof}
+
+\subsection*{Back to arithmetic}
+Kruskal's condition is a finite computation with determinants, so it can be
+certified exactly. Together with Proposition~\ref{prop:descent} it turns
+one decomposition over a big field into a statement about the small one.
+
+\begin{corollary}\label{cor:kruskaldescent}
+Let $K/k$ be a finite Galois extension and $T\in k^{a\times b\times c}$.
+Suppose that $T$ has a decomposition over $K$ with $r$ terms that satisfies
+Kruskal's condition. Then $\rk_KT=r$. Moreover $\rk_kT=r$ if every term is fixed
+by $\operatorname{Gal}(K/k)$, and $\rk_kT>r$ otherwise.
+\end{corollary}
+
+\begin{proof}
+The decomposition is unique over $K$. If every term is fixed, use
+Proposition~\ref{prop:descent}. If $\rk_kT\le r$, then a decomposition over $k$ with at most
+$r$ terms is also one over $K$, so it is the given one, and all terms are
+fixed.
+\end{proof}
+
+\begin{example}
+Let $\alpha=\sqrt2$, $u=(1,\alpha)$ and $u'=(1,-\alpha)$. The tensor
+$T=u^{\ot3}+u'^{\ot3}$ has entries in $\Q$. All k-ranks are $2$, and $6=2\cdot2+2$. The
+Galois group of $\Q(\sqrt2)$ exchanges the terms. So $\rk_{\Q(\sqrt2)}T=2$ and $\rk_\Q T>2$. By
+Theorem~\ref{thm:222}, $\rk_\Q T=3$. The hyperdeterminant is not needed.
+\end{example}
+
+\begin{exercises}
+\item\sol{ch7-krank}Compute the k-rank of
+  $\begin{pmatrix}1&0&1&1\\0&1&1&2\\0&0&0&1\end{pmatrix}$ over $\Q$, and
+  compare it with the rank.
+\item\sol{ch7-vandermonde}Let $t_1,\dots,t_r\in k$ be distinct and $v_t=(1,t,\dots,t^{n-1})$ with $r\ge n\ge2$.
+  Show that $\sum_sv_{t_s}^{\ot3}$ has rank $r$ if $2r+2\le3n$. For which
+  $n$ does this give a rank larger than $n$? (\emph{Hint:} any $n$ of
+  the vectors $v_{t_s}$ form an invertible Vandermonde matrix, so the
+  k-ranks are all $n$. Apply Theorem~\ref{thm:kruskal}.)
+\item Show directly that the decomposition in
+  Algorithm~\ref{alg:jennrich} is unique, without
+  Theorem~\ref{thm:kruskal}. Show also: if $k$ is infinite and $T$ has such a
+  decomposition over an extension field, then it has one over $k$ if and only if $T_xT_y^{-1}$
+  is diagonalizable over $k$ for almost all $x,y\in k^c$.
+\item Where does the proof of Theorem~\ref{thm:kruskal} use that $\kappa_A$,
+  $\kappa_B$ and $\kappa_C$ are all at least $2$? What goes wrong for $e_1\ot(e_1\ot
+  e_1+e_2\ot e_2)$?
+\item Show that Lemma~\ref{lem:split2} is an equality for every connected
+  family of three rank-one matrices. Find a connected family of five rank-one
+  $2\times2$ matrices for which it is strict.
+\item \textbf{(C)} Run \texttt{code/kruskal.py}. It checks
+  Theorem~\ref{thm:kruskal} for all sets of three rank-one tensors in
+  $\F_2^{3\times3\times2}$. Then use its function \texttt{jennrich} on a tensor for
+  which two of the $c_s$ are nearly parallel. What happens to the error?
+\end{exercises}
+
+\section{Decompositions and Their Fields of Definition}
+
+Suppose an algorithm, numerical or exact, has produced a minimal
+decomposition of $T\in\Q^{a\times b\times c}$ over $\C$. When can we
+conclude something about $\rk_\Q T$?
+
+\begin{algorithm}[Descent of a unique decomposition]\label{alg:descent}
+\emph{Input:} $T\in\Q^{a\times b\times c}$ and a decomposition
+$T=\sum_{s=1}^rR_s$ over a number field $K$, known to be the unique
+minimal decomposition over $\C$ (for example by
+Theorem~\ref{thm:kruskal}). \emph{Output:} information about
+$\rk_\Q T$.
+\begin{enumerate}
+\item Compute the Galois closure $L$ of $K$ and the action of
+  $\operatorname{Gal}(L/\Q)$ on the set $\{R_1,\dots,R_r\}$.
+\item If every $R_s$ is fixed, then all $R_s$ are rational and
+  $\rk_\Q T=r$.
+\item Otherwise, $\rk_\Q T>r$: any decomposition of length $r$ over
+  $\Q$ would be a minimal decomposition over $\C$, hence equal to
+  $\{R_s\}$, contradicting the existence of a non-rational term.
+\item Each orbit $O$ of the Galois group gives a tensor
+  $T_O=\sum_{s\in O}R_s$ with rational entries, and
+  $\rk_\Q T\le\sum_O\rk_\Q T_O$.
+\end{enumerate}
+\end{algorithm}
+
+For the rotation tensor, $K=\Q(i)$, the two terms of
+\eqref{eq:galoispair} form one orbit, step 3 shows $\rk_\Q T>2$, and
+step 4 only recovers $T$ itself. Theorem~\ref{thm:222} then supplies
+the upper bound $3$.
+
+\subsection*{Numerical methods}
+In applications (signal processing, chemometrics, machine learning)
+tensor decompositions are computed numerically, typically by
+\emph{alternating least squares}\index{alternating least squares}\label{gl:alternating-least-squares}: fix all factors but one and solve a
+linear least-squares problem for it, then cycle. Such methods find
+approximate decompositions over $\R$ or $\C$ quickly, but they cannot
+by themselves decide rank over $\Q$, and near tensors like $W$ they can
+fail to converge, for the reasons explained in Chapter~4. A
+practical strategy combines the two worlds: compute numerically,
+recognize the entries as algebraic numbers (for instance with the LLL
+algorithm), and then verify the decomposition exactly.
+
+\begin{exercises}
+\item Apply Algorithm~\ref{alg:descent} to the tensor
+  $(I\mid M)$ with $M=\begin{pmatrix}0&2\\1&0\end{pmatrix}$.
+\item Construct a tensor in $\Q^{3\times3\times3}$ of rank $3$ over
+  $\C$ whose unique complex decomposition has three terms permuted
+  cyclically by the Galois group of $\Q(\zeta_7+\zeta_7^{-1})$, where
+  $\zeta_7=e^{2\pi i/7}$. What can you say about its rank over $\Q$?
+  (\emph{Hint:} the number $\zeta_7+\zeta_7^{-1}$ is a root of
+  $x^3+x^2-2x-1$, whose three roots $\theta_1,\theta_2,\theta_3$ are
+  real and permuted cyclically by the Galois group. Take
+  $T=\sum_sv_{\theta_s}^{\ot3}$ with $v_\theta=(1,\theta,\theta^2)$, and
+  use Exercise~2 of \S5 and Proposition~\ref{prop:descent}.)
+\item \textbf{(C)} Implement alternating least squares for
+  $2\times2\times2$ tensors over $\R$ with $r=2$, and run it on $W$.
+  Plot the norms of the factors against the iteration number.
+\item \textbf{(E)} Rank is NP-hard to compute (\S3), yet \S1 computes the rank of every $2\times2\times2$ tensor quickly. Explain why these two facts do not contradict each other.
+\item \textbf{(R)} Fawzi and coauthors (2022) used reinforcement learning to search for decompositions of matrix multiplication tensors. Find out what they found for $4\times4$ matrices over $\F_2$, and how their search space relates to the exhaustive search of \S2.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+For the rotation tensor\index{rotation tensor}, every algorithm of this chapter separates into two parts. One part is linear algebra or
+elimination, and does not care about the field: compute $\Det(T)=-4$, or the characteristic polynomial $x^2+1$ of $J$. The
+other part asks whether an equation has a solution \emph{in $k$}. For $T$ this is easy. For general
+tensors the second part can be any system of polynomial equations, and Theorem~\ref{thm:rankhard} says that this is exactly
+why rank is hard. Kruskal's theorem adds that over $\Q(i)$ the decomposition of $T$ is unique, so its
+field of definition is a property of $T$, and not of our choice.
+
+\section*{Summary}
+\begin{itemize}
+\item The rank of a $2\times2\times2$ tensor can be computed over any field
+  (Algorithm~\ref{alg:rank222}). Over $\F_q$ every small rank can be found by search
+  (Algorithm~\ref{alg:bfs}).
+\item In general, deciding $\rk_kT\le r$ is as hard as solving polynomial equations over $k$
+  (Theorem~\ref{thm:rankhard}). In particular it is NP-hard (Corollary~\ref{cor:nphard}).
+\item Elimination gives equations for secant varieties, such as the determinant of the catalecticant $H_2$ for binary quartics of border rank two.
+\item Kruskal's theorem (Theorem~\ref{thm:kruskal}) gives unique decompositions, proved here by
+  splitting families of rank-one tensors. Jennrich's algorithm finds them. Uniqueness
+  decides the field of definition (Corollary~\ref{cor:kruskaldescent}).
+\end{itemize}
+\noindent\emph{Next.} The exact rank of one tensor is hard, because it asks for the shortest of all decompositions, and small irregularities decide.
+Can we say more about many copies, $T,T^{\ot2},T^{\ot3},\dots$, where only the growth of the rank counts? Chapter~8 shows that the
+irregularities average out: the answers have a clean theory, and the field matters less.

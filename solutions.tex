@@ -1,0 +1,321 @@
+\chapter{Solutions to Selected Exercises}\label{app:solutions}
+
+This appendix solves some of the pencil-and-paper exercises, two to five from each of
+Chapters 1--8. In the text they are marked with a dagger, \textsuperscript{\dag}. They were chosen
+because they practise a method that is used again later. Try each one before reading
+its solution. The number of an exercise gives its chapter, its section and its place
+in the list, so Exercise~1.2.2 is the second exercise of \S2 of Chapter~1.
+
+The program \texttt{code/check\_solutions.py} checks the claims of these solutions by computer:
+exactly where they are finite, for instance ranks over small finite fields, and symbolically or on
+random instances otherwise. Only Exercises 4.1.2, 4.1.4 and 7.3.1, which are pure arguments, have
+nothing to compute. A passing check is evidence, not a proof. The solutions themselves were written
+by the AI coauthor and have not been read by anyone else.
+
+\section*{Chapter 1}
+
+\solution{ch1-equal}
+If $u'=\lambda u$, $v'=\mu v$ and $w'=\nu w$, then $u'\ot v'\ot w'=\lambda\mu\nu\,u\ot v\ot w$,
+which is $u\ot v\ot w$ when $\lambda\mu\nu=1$. Conversely, suppose the two tensors are equal.
+This means
+$u_iv_jw_k=u'_iv'_jw'_k$ for all $i,j,k$. Choose $j$ and $k$ with $v_jw_k\ne0$. Since $u\ne0$, the numbers $u_iv_jw_k$ are not all zero,
+so $v'_jw'_k\ne0$, and $u'_i=\lambda u_i$ for all $i$ with $\lambda=v_jw_k/(v'_jw'_k)\neq0$. In the same way $v'=\mu v$ and $w'=\nu w$ with
+$\mu,\nu\ne0$. Then $u'\ot v'\ot w'=\lambda\mu\nu\,u\ot v\ot w$. This equals $u\ot v\ot w$, which has a nonzero entry, so
+$\lambda\mu\nu=1$.
+
+\solution{ch1-min}
+$T_{(1)}$ is an $a\times bc$ matrix, and the rank of a matrix is at most its number of rows and
+its number of columns. For multilinear ranks $(1,2,2)$ take $T=e_1\ot(e_1\ot e_1+e_2\ot e_2)$,
+that is, $T=(I\mid 0)$. The first flattening has a single nonzero row, so its rank is $1$. In the
+second flattening the only nonzero entries, $t_{111}=t_{122}=1$, lie in different rows and
+different columns, so its rank is $2$. The third flattening is similar.
+
+\solution{ch1-product}
+Let $V'\subseteq k^b$ be the column space of $T_{(2)}$ and $W'\subseteq k^c$ the column space of
+$T_{(3)}$, of dimensions $r_2$ and $r_3$. Fix $i$ and look at the slice $T_i=(t_{ijk})_{j,k}$, a
+$b\times c$ matrix. Its columns $(t_{ijk})_j$ are columns of $T_{(2)}$, so they lie in $V'$. Its
+rows $(t_{ijk})_k$ are columns of $T_{(3)}$, so they lie in $W'$. Choose matrices $P$ and $Q$
+whose columns are bases of $V'$ and $W'$. A matrix whose columns lie in $V'$ has the form $PY$,
+and if its rows also lie in $W'$ then $Y=XQ^{\mathsf T}$, so it is $PXQ^{\mathsf T}$ with $X$ of
+size $r_2\times r_3$. These matrices form a space of dimension $r_2r_3$, and it contains all the
+slices $T_i$. The rows of $T_{(1)}$ are the slices $T_i$, written as vectors, so
+$r_1=\rk T_{(1)}\le r_2r_3$.
+
+\solution{ch1-decide}
+In the first tensor $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}=(1,2)^{\mathsf T}(1,2)$ and $B=3A$. So
+$T=(1,3)\ot(1,2)\ot(1,2)$, as one checks entry by entry: $t_{ijk}=u_iv_jw_k$ with $u=(1,3)$ and
+$v=w=(1,2)$. In the second tensor the slice $\begin{pmatrix}3&6\\6&13\end{pmatrix}$ has
+determinant $39-36=3\neq0$, so it has rank $2$. Every slice of a rank-one tensor $u\ot v\ot w$
+is $u_i\,vw^{\mathsf T}$, of rank at most one, so the second tensor does not have rank one.
+
+\solution{ch1-flat}
+The tensor $T=e_1\ot(e_1\ot e_1+e_2\ot e_2)$ of Exercise~1.3.2 has $\rk T_{(1)}=1$ but
+$\rk T_{(2)}=2$, so it does not have rank one. For the second question the answer is no. If
+$T_{(1)}$ has rank one, then $T=u\ot M$, that is $t_{ijk}=u_iM_{jk}$, with $u\neq0$. The rows
+of $T_{(3)}$ are indexed by $k$ and its columns by $(i,j)$, and the entry is $u_iM_{jk}$. Its
+column $(i,j)$ is $u_i$ times the $j$-th row of $M$, so $\rk T_{(3)}=\rk M$. If $T_{(3)}$ also
+has rank one, then $M=v\ot w$ and $T=u\ot v\ot w$. The same holds for $T_{(2)}$: any two
+flattenings of rank one force rank one.
+
+\section*{Chapter 2}
+
+\solution{ch2-G}
+The decomposition $G=e_1^{\ot3}+e_2^{\ot3}$ gives $\rk G\le2$. The flattening $G_{(1)}$ has the
+two rows $e_1\ot e_1$ and $e_2\ot e_2$, which are linearly independent, so $\rk G_{(1)}=2$ and
+$\rk G\ge2$ by Proposition~\ref{prop:basic}(b). None of this depends on the field.
+
+\solution{ch2-sqrt2}
+Here $A=I$ and $A^{-1}B=M=\begin{pmatrix}0&2\\1&0\end{pmatrix}$, with characteristic polynomial
+$x^2-2$. It has no root in $\Q$, so $M$ has no eigenvector over $\Q$ and is not diagonalizable.
+By Theorem~\ref{thm:222}, $\rk_\Q T=3$. Over $\F_p$ with $p$ odd, $x^2-2$ has two distinct roots
+if $2$ is a square modulo $p$, and none otherwise. Two distinct roots make $M$ diagonalizable.
+By the second supplement to quadratic reciprocity, $2$ is a square modulo an odd prime $p$
+exactly when $p\equiv\pm1\pmod8$. For $p=2$, $M$ becomes $\begin{pmatrix}0&0\\1&0\end{pmatrix}$,
+which is nilpotent and nonzero, hence not diagonalizable. So the rank over $\F_p$ is $2$ exactly
+for $p\equiv\pm1\pmod8$.
+
+\solution{ch2-W}
+The slices of $W=e_1\ot e_1\ot e_2+e_1\ot e_2\ot e_1+e_2\ot e_1\ot e_1$ are
+$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Here $A$ is
+invertible with $A^{-1}=A$, and $A^{-1}B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$. This matrix is
+nonzero but its square is $0$. A diagonalizable matrix with square $0$ has all eigenvalues $0$, so
+it is $0$. Hence $A^{-1}B$ is not diagonalizable over any field, and $\rk_kW=3$ by
+Theorem~\ref{thm:222}.
+
+\solution{ch2-matmul}
+Index the three factors of $k^{n^2}$ by pairs, so that
+$M_{\langle n\rangle}=\sum_{i,j,l}e_{(i,j)}\ot e_{(j,l)}\ot e_{(l,i)}$. In the first flattening,
+the row $(i,j)$ has the entry $1$ in the $n$ columns $\bigl((j,l),(l,i)\bigr)$, $l=1,\dots,n$, and
+$0$ elsewhere. A column $\bigl((j,l),(l,i)\bigr)$ determines $j$ from its first pair and $i$ from
+its second, so different rows have their nonzero entries in different columns. The $n^2$ rows are
+therefore linearly independent, $\rk(M_{\langle n\rangle})_{(1)}=n^2$, and
+$\rk M_{\langle n\rangle}\ge n^2$ by Proposition~\ref{prop:basic}(b).
+
+\solution{ch2-F9}
+Since $3\equiv3\pmod 4$, the polynomial $x^2+1$ has no root in $\F_3$, so
+$\F_9=\F_3(i)$ with $i^2=-1$. The characteristic polynomial $x^2+1$ of $J$ has the two roots
+$\pm i$ in $\F_9$, and they are distinct because $2i\neq0$ in characteristic $3$. So $J$ is
+diagonalizable over $\F_9$, and $\rk_{\F_9}T=2$ by Theorem~\ref{thm:222}.
+
+\section*{Chapter 3}
+
+\solution{ch3-linear}
+Every polynomial in $I_m$ vanishes on the image of the parametrization, that is, on every tensor
+$u\ot v\ot w$. Suppose $p=c+\sum c_{ijk}t_{ijk}$ lies in $I_m$. The zero tensor is $0\ot v\ot w$,
+so $p(0)=c=0$. The tensor $e_i\ot e_j\ot e_k$ has a single entry $1$, so $p(e_i\ot e_j\ot
+e_k)=c_{ijk}=0$. Hence $p=0$.
+
+\solution{ch3-degree}
+The quadric is $Q=\{t_{11}t_{22}-t_{12}t_{21}=0\}$. A line in $\PP^3$ consists of the points
+$[sp+tq]$, $[s:t]\in\PP^1$, for two independent vectors $p,q$. Substituting gives a binary
+quadratic form in $s,t$. If the line does not lie in $Q$, the form is nonzero and has two roots
+in $\PP^1(\C)$, counted with multiplicity. They are distinct when its discriminant is nonzero,
+which is an open condition on the line. It is not empty: the line $t_{12}=t_{21}=0$ meets $Q$
+where $t_{11}t_{22}=0$, in the two points $[1:0:0:0]$ and $[0:0:0:1]$. So a general line meets $Q$
+in exactly two points, and the degree is $2$.
+
+\solution{ch3-matrices}
+A matrix of rank one is $uv^{\mathsf T}$ with $u\in\F_q^m$ and $v\in\F_q^n$ nonzero, and there are
+$(q^m-1)(q^n-1)$ such pairs. As in Exercise~1.2.2, $uv^{\mathsf T}=u'v'^{\mathsf T}$ exactly when
+$u'=\lambda u$ and $v'=\lambda^{-1}v$ for some $\lambda\in\F_q^\times$. So each matrix comes from
+exactly $q-1$ pairs, and the count is $(q^m-1)(q^n-1)/(q-1)$.
+
+\section*{Chapter 4}
+
+\solution{ch4-closed}
+A $2\times2$ matrix has rank at most $1$ exactly when its determinant is $0$. The determinant is a
+polynomial, hence a continuous function on $\R^{2\times2}$, and the zero set of a continuous
+function is closed.
+
+\solution{ch4-multilinear}
+Let $T=\lim_nT_n$ with $\rk T_n\le r$. Taking the first flattening is a linear map, hence
+continuous, so $T_{(1)}=\lim_n(T_n)_{(1)}$. By Proposition~\ref{prop:basic}(b),
+$\rk(T_n)_{(1)}\le\rk T_n\le r$. The matrices of rank at most $r$ are the common zeros of the
+$(r+1)\times(r+1)$ minors, so they form a closed set, and $T_{(1)}$ lies in it. The same argument
+works for the other two flattenings. So every multilinear rank of $T$ is at most $\brk T$.
+
+\solution{ch4-disc}
+Write $f(x,y)=(x,y)\,S\,(x,y)^{\mathsf T}$ with $S=\begin{pmatrix}\alpha&\beta/2\\\beta/2&\gamma
+\end{pmatrix}$, so that $\operatorname{disc}(f)=\beta^2-4\alpha\gamma=-4\det S$. Then
+$g(x,y)=(x,y)\,PSP^{\mathsf T}\,(x,y)^{\mathsf T}$, so $g$ has the matrix $PSP^{\mathsf T}$ and
+$\operatorname{disc}(g)=-4\det(PSP^{\mathsf T})=(\det P)^2\operatorname{disc}(f)$. The computation divides by
+$2$, but both sides are polynomials in $\alpha,\beta,\gamma$ and the entries of $P$ with integer
+coefficients, and they agree as polynomials. So the identity holds in every characteristic.
+
+\solution{ch4-mod8}
+Take $T=(I\mid M)$ with $M=\begin{pmatrix}0&2\\1&0\end{pmatrix}$, the tensor of Exercise~2.2.2.
+Then $\Det(T)=(\operatorname{tr}M)^2-4\det M=0-4\cdot(-2)=8=2\cdot2^2$. For an odd prime $p$ this
+is nonzero, and it is a square modulo $p$ exactly when $2$ is, that is, when $p\equiv\pm1\pmod8$.
+By Theorem~\ref{thm:hyperrank}, $\rk_{\F_p}T=2$ exactly for these primes.
+
+\section*{Chapter 5}
+
+\solution{ch5-limit}
+By Proposition~\ref{prop:matrixcount},
+\[
+  \frac{\#\GL_n(\F_q)}{q^{n^2}}=\prod_{i=0}^{n-1}\frac{q^n-q^i}{q^n}=\prod_{i=0}^{n-1}(1-q^{i-n})
+  =\prod_{j=1}^{n}(1-q^{-j}).
+\]
+The partial products decrease, and they stay positive because $\sum_jq^{-j}$ converges. So they
+converge to the infinite product $\prod_{j\ge1}(1-q^{-j})$. For $q=2$ its value is
+$0.28878\ldots$: only about $29\%$ of large square matrices over $\F_2$ are invertible.
+
+\solution{ch5-WZeta}
+The count $N_W=q(q^2-1)^3$ of \S2 holds for every prime power (see the remark after Theorem~\ref{thm:rankdist}), in particular for $q^m$. So
+$\#X_W(\F_{q^m})=q^m(q^{2m}-1)^3=q^{7m}-3q^{5m}+3q^{3m}-q^m$. A term $c\,q^{jm}$ of $N_m$
+contributes $\exp\bigl(c\sum_m(q^jT)^m/m\bigr)=(1-q^jT)^{-c}$ to the zeta function, so
+\[
+  Z_{X_W}(T)=\frac{(1-qT)(1-q^5T)^3}{(1-q^7T)(1-q^3T)^3}.
+\]
+
+\section*{Chapter 6}
+
+\solution{ch6-polar}
+Write $T(x,y,z)=\sum t_{ijk}x_iy_jz_k$. It is linear in each argument and, because $T$ is
+symmetric, unchanged under permutations of $x,y,z$. Expanding $f(x+y+z)=T(x+y+z,x+y+z,x+y+z)$
+gives the sum of $T(a,b,c)$ over all $27$ choices of $a,b,c\in\{x,y,z\}$. In the combination
+\[
+  f(x+y+z)-f(x+y)-f(x+z)-f(y+z)+f(x)+f(y)+f(z),
+\]
+inclusion and exclusion cancel every term in which one of $x,y,z$ is missing. What remains are
+the six terms in which $a,b,c$ are $x,y,z$ in some order, each equal to $T(x,y,z)$. So the
+combination equals $6\,T(x,y,z)$, and $T$ is determined by $f$ when $6$ is invertible.
+
+\solution{ch6-vandermonde}
+An invertible linear change of variables is an invertible linear map on the forms of degree $d$,
+so it preserves linear independence, and it maps powers of linear forms to powers of linear forms.
+Since the $\ell_s$ are pairwise non-proportional, we may therefore assume that no $\ell_s$ is a
+multiple of $x$. Then $\ell_s=\beta_s(t_sx+y)$ with $\beta_s\neq0$ and distinct $t_s\in k$. Now
+\[
+  (t_sx+y)^d=\sum_{i=0}^d\binom di\,t_s^{\,i}\,x^iy^{d-i}.
+\]
+So the coefficient vectors are the rows $(1,t_s,\dots,t_s^d)$ of a Vandermonde matrix, with its
+columns multiplied by the binomial coefficients. Under the standing assumption on the
+characteristic these coefficients are nonzero. Since the $t_s$ are distinct and $r\le d+1$, the
+rows are linearly independent.
+
+\solution{ch6-primes}
+For every $p>3$,
+\[
+  x^3+3xy^2=\tfrac12(x+y)^3+\tfrac12(x-y)^3,
+\]
+as one sees by expanding, so the Waring rank is at most $2$. It is not $1$: a form $\lambda\ell^3$
+has a single root of multiplicity $3$ over $\overline{\F}_p$, while $x(x^2+3y^2)$ has the simple
+root $x=0$, because $3\neq0$. So the rank is $2$ for all primes $p>3$. This cubic is a sum of two
+cubes over every such field, unlike $x^3-3xy^2$, whose rank depends on $p$ modulo~$4$.
+
+\solution{ch6-cubictable}
+Let $p\in\{5,7\}$. The Waring rank does not change under an invertible linear change of
+coordinates, and $\rk^{\mathrm W}(\mu f)=\rk^{\mathrm W}f$ for $\mu\ne0$, because $\mu$ can be absorbed
+into the scalars $\lambda_s$. Up to scalars there are $p+1$ linear forms, and the nonzero cubics of
+each type number
+\[
+  \underbrace{(p+1)}_{\ell^3},\quad
+  \underbrace{(p+1)p}_{\ell_1\ell_2^2},\quad
+  \underbrace{\tbinom{p+1}3}_{\ell_1\ell_2\ell_3},\quad
+  \underbrace{(p+1)\tfrac{p^2-p}2}_{\ell q},\quad
+  \underbrace{\tfrac{p^3-p}3}_{\text{irreducible}}
+\]
+times $p-1$. The cubics of rank $1$ are the $\lambda\ell^3$, which is the first type.
+
+\emph{Rank $2$.} Let $f=\lambda_1\ell_1^3+\lambda_2\ell_2^3$ with $\ell_1,\ell_2$ not proportional.
+Taking $\ell_1=x$ and $\ell_2=y$ as coordinates, $f=\lambda_1(x^3+\lambda y^3)$ with $\lambda=\lambda_2/\lambda_1$.
+Neither $x$ nor $y$ divides $f$, and $x+cy$ divides it exactly when $\lambda=c^3$. Then
+\[
+  x^3+c^3y^3=(x+cy)(x^2-cxy+c^2y^2),
+\]
+and the quadratic factor has discriminant $-3c^2\ne0$ and does not vanish at $x=-cy$, where it
+takes the value $3c^2$. So it splits into two further distinct factors exactly when $-3$ is a
+square. In particular a cubic of rank $2$ never has a repeated factor. Over $\F_5$ every element
+is a cube, since $3$ is prime to $4$, and $-3=2$ is not a square: every cubic of rank $2$ has
+type $\ell q$. Over $\F_7$ the nonzero cubes are $\pm1$, and $-3=4=2^2$ is a square: a cubic of
+rank $2$ has type $\ell_1\ell_2\ell_3$ if $\lambda=\pm1$ and is irreducible otherwise.
+
+\emph{Counting.} A cubic $f$ of rank $2$ has only one decomposition, up to order. The kernel of
+$g\mapsto g(\partial)f$ on quadratic forms is one-dimensional: its matrix $H_2(f)$ has two rows,
+and if they were proportional, $f$ would be a multiple of a cube. By Theorem~\ref{thm:sylvester},
+$\ell_1$ and $\ell_2$ are determined by the generator of this kernel, and then $\lambda_1,\lambda_2$ by
+Exercise~\ref{ex:ch6-vandermonde}. So there are exactly $\binom{p+1}2(p-1)^2$ cubics of rank $2$:
+$240$ over $\F_5$ and $1008$ over $\F_7$. These are exactly the numbers of cubics of type $\ell q$
+over $\F_5$, which is $6\cdot10\cdot4$, and of the types $\ell_1\ell_2\ell_3$ and irreducible over
+$\F_7$, which is $(56+112)\cdot6$. So every cubic of those types has rank $2$.
+
+\emph{Rank $3$.} The remaining cubics have rank at least $3$. For the types $\ell_1\ell_2^2$ and
+$\ell_1\ell_2\ell_3$ the identities
+\[
+  6x^2y=(x+y)^3-(x-y)^3-2y^3,\qquad 3(x^2y+xy^2)=(x+y)^3-x^3-y^3
+\]
+give rank at most $3$, since any three distinct linear forms can be moved to $x$, $y$, $x+y$ by a
+change of coordinates. For the irreducible cubics over $\F_5$, one example suffices: over $\F_5$,
+\[
+  f=x^3+x^2y+xy^2+3y^3=2(x+y)^3-x^3+y^3,
+\]
+and $f$ has no root, since $t^3+t^2+t+3$ takes the values $3,1,2,2,2$ at $t=0,\dots,4$; so $f$ is
+irreducible. Every irreducible cubic is a scalar multiple of $f$ after a change of coordinates.
+Indeed, an irreducible cubic is determined up to a scalar by one of its roots $\theta\in\PP^1(\F_{125})$,
+which is not in $\PP^1(\F_5)$; there are $126-6=120$ such points. The group
+$\mathrm{PGL}_2(\F_5)$ of changes of coordinates up to scalars has $5\cdot24=120$ elements and acts
+on them by M\"obius transformations. An element fixing $\theta$ also fixes the conjugates
+$\theta^5$ and $\theta^{25}$, because its coefficients lie in $\F_5$. A M\"obius transformation with
+three distinct fixed points is the identity, so the orbit of $\theta$ has $120$ elements and the
+action is transitive.
+
+\section*{Chapter 7}
+
+\solution{ch7-np}
+A certificate for ``$\rk_{\F_q}T\le r$'' is a decomposition: $r$ triples $(u_s,v_s,w_s)$ of vectors
+over $\F_q$. We may assume $r<abc$, since every tensor has rank at most $abc$. Then the certificate
+consists of $r(a+b+c)$ field elements, each written with $O(\log q)$ bits. This is polynomial in
+the size of $T$, which is $abc$ field elements. To check it, compute $\sum_su_s\ot v_s\ot w_s$
+with $r\cdot abc$ multiplications and additions in $\F_q$, and compare with $T$. This takes time
+polynomial in the input size, so the problem is in NP.
+
+\solution{ch7-krank}
+The columns are $c_1=(1,0,0)$, $c_2=(0,1,0)$, $c_3=(1,1,0)$ and $c_4=(1,2,1)$. No two of them are
+proportional, so every two columns are linearly independent and $\kappa\ge2$. But $c_3=c_1+c_2$,
+so $c_1,c_2,c_3$ are dependent, and $\kappa=2$. The rank is $3$, since $c_1,c_2,c_4$ are
+independent. So the k-rank is strictly smaller than the rank.
+
+\solution{ch7-vandermonde}
+Let $A=B=C$ be the $n\times r$ matrix with columns $v_{t_1},\dots,v_{t_r}$. Any $n$ of the columns
+form a Vandermonde matrix with distinct nodes, which is invertible, so any $n$ columns are
+independent. Any $n+1$ columns in $k^n$ are dependent. Since $r\ge n$, this gives
+$\kappa_A=\kappa_B=\kappa_C=n$. If $2r+2\le3n$, then $\kappa_A+\kappa_B+\kappa_C\ge2r+2$, and
+Theorem~\ref{thm:kruskal} (with $r\ge n\ge2$) gives rank exactly $r$. The rank exceeds $n$ if we
+can take $r=n+1$, that is, if $2(n+1)+2\le3n$, which means $n\ge4$. For example, $n=4$ and $r=5$
+give a tensor in $k^{4\times4\times4}$ of rank $5$, when $k$ has at least $5$ elements.
+
+\section*{Chapter 8}
+
+\solution{ch8-mult}
+If $S=\sum_{s=1}^pu_s\ot v_s\ot w_s$ and $T=\sum_{t=1}^qu'_t\ot v'_t\ot w'_t$, then by
+bilinearity of the Kronecker product
+\[
+  S\ot T=\sum_{s,t}(u_s\ot u'_t)\ot(v_s\ot v'_t)\ot(w_s\ot w'_t),
+\]
+a sum of $pq$ tensors of rank at most one. So $\rk(S\ot T)\le\rk S\cdot\rk T$. For subrank, let
+$r=\operatorname Q(S)$ and $s=\operatorname Q(T)$, so that $\langle r\rangle\le S$ and
+$\langle s\rangle\le T$. By Exercise~8.1.1, $\langle r\rangle\ot\langle s\rangle\le S\ot T$. Since
+$e_i^{\ot3}\ot e_j^{\ot3}=(e_i\ot e_j)^{\ot3}$ and the $e_i\ot e_j$ form a basis of $k^{rs}$,
+$\langle r\rangle\ot\langle s\rangle=\langle rs\rangle$. So $\operatorname Q(S\ot T)\ge rs$.
+
+\solution{ch8-QW}
+Since $W\neq0$, $\operatorname Q(W)\ge1$. Suppose $\operatorname Q(W)\ge2$. Then $\langle 2\rangle\le
+W$, because $\langle2\rangle\le\langle r\rangle$ for $r\ge2$ and restriction is transitive. So
+$G=\langle2\rangle=(A,B,C)\cdot W$ for some $2\times2$ matrices $A,B,C$. By Exercise~1.3.4 (and its
+analogues for the other flattenings), $G_{(1)}=AW_{(1)}(B\ot C)^{\mathsf T}$. The left side has
+rank $2$, so $A$ has rank $2$. In the same way $B$ and $C$ are invertible. By
+Proposition~\ref{prop:hyperinvariant}, $\Det(G)=(\det A\det B\det C)^2\Det(W)$. But $\Det(W)=0$,
+while $\Det(G)=1$: the slices of $G$ give $\det(xA+yB)=xy$, with discriminant $1$. This is a
+contradiction, so $\operatorname Q(W)=1$.
+
+\solution{ch8-diag}
+Index the factors of $k^{n^2}$ by pairs, so that
+$M_{\langle n\rangle}=\sum_{i,j,l}e_{(i,j)}\ot e_{(j,l)}\ot e_{(l,i)}$. Let $D\in k^{n\times n^2}$
+be the matrix with $De_{(i,j)}=e_i$ if $i=j$ and $De_{(i,j)}=0$ otherwise. It keeps the diagonal
+of a matrix. By \eqref{eq:equivariant},
+\[
+  (D,D,D)\cdot M_{\langle n\rangle}=\sum_{i,j,l}De_{(i,j)}\ot De_{(j,l)}\ot De_{(l,i)}.
+\]
+A term is nonzero only if $i=j$, $j=l$ and $l=i$, so the sum is $\sum_ie_i\ot e_i\ot
+e_i=\langle n\rangle$.

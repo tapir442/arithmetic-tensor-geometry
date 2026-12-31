@@ -1,0 +1,479 @@
+\chapter{Tensors as Arrays and as Multilinear Maps}
+
+Throughout the book $k$ denotes a field. Most of the time $k$ will be
+one of $\Q$, $\R$, $\C$, or a finite field $\F_q$ with $q$ elements, and
+the interplay between these choices is the theme of the book. In this
+first chapter, however, nothing depends on $k$.
+
+\begin{objectives}
+\begin{itemize}
+\item read a tensor in three ways: as a three-dimensional array, as a multilinear map, and as an element of a tensor product;
+\item form the three flattenings of a tensor and compute its multilinear ranks;
+\item recognize the tensors of rank one by the vanishing of the $2\times2$ minors of their flattenings.
+\end{itemize}
+\end{objectives}
+
+\section{Tensors as Arrays}
+
+\begin{definition}
+Let $a,b,c\ge 1$ be integers. A \emph{tensor of format $a\times b\times
+c$ over $k$} is a three-dimensional array
+\[
+  T=(t_{ijk}),\qquad 1\le i\le a,\ 1\le j\le b,\ 1\le k\le c,
+\]
+of elements of $k$. The set of all such tensors is denoted
+$k^{a\times b\times c}$; it is a vector space over $k$ of dimension
+$abc$, with entrywise addition and scalar multiplication.
+\end{definition}
+
+\begin{egs}
+\yes $t_{ijk}=ijk$ and $t_{ijk}=i+j+k$ define tensors of every format
+  over $\Q$. We call them the \emph{product array} and the \emph{sum
+  array}.
+\yes A tensor of format $a\times b\times1$ is an $a\times b$ matrix, and
+  one of format $a\times1\times1$ is a vector.
+\no A $2\times2$ matrix stacked on a $2\times3$ matrix is not a tensor:
+  all layers must have the same format.
+\no An array of integers is not yet a tensor \emph{over a field}. We
+  must say how to read it. The array with $t_{111}=t_{222}=2$ and zeros
+  elsewhere is a nonzero tensor over $\Q$, but over $\F_2$ it is $0$.
+\end{egs}
+
+It helps to draw a tensor as a stack of matrices. Fixing the first index
+$i$ gives the $b\times c$ matrix $T_i=(t_{ijk})_{j,k}$, called the $i$-th
+\emph{slice}\index{slice}\label{gl:slice} of $T$. A $2\times2\times2$ tensor is thus a pair of
+$2\times2$ matrices
+\begin{equation}\label{eq:slices}
+  T_1=\begin{pmatrix}t_{111}&t_{112}\\t_{121}&t_{122}\end{pmatrix},\qquad
+  T_2=\begin{pmatrix}t_{211}&t_{212}\\t_{221}&t_{222}\end{pmatrix}.
+\end{equation}
+We shall often write $T=(T_1\mid T_2)$. Pictorially, the eight entries
+sit at the corners of a cube:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6,every node/.style={font=\small}]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.6,0);
+  \coordinate (C) at (1.6,1.6); \coordinate (D) at (0,1.6);
+  \coordinate (E) at (0.7,0.5); \coordinate (F) at (2.3,0.5);
+  \coordinate (G) at (2.3,2.1); \coordinate (H) at (0.7,2.1);
+  \draw (A)--(B)--(C)--(D)--cycle;
+  \draw (D)--(H)--(G)--(C); \draw (B)--(F)--(G);
+  \draw[dashed] (A)--(E)--(F); \draw[dashed] (E)--(H);
+  \node[below left] at (A) {$t_{121}$}; \node[below right] at (B) {$t_{122}$};
+  \node[above left] at (D) {$t_{111}$}; \node[below left] at (C) {$t_{112}$};
+  \node[above left] at (H) {$t_{211}$}; \node[above right] at (G) {$t_{212}$};
+  \node[right] at (F) {$t_{222}$}; \node[above right] at (E) {$t_{221}$};
+\end{tikzpicture}
+\end{center}
+The front face is the slice $T_1$, the back face is $T_2$.
+
+\begin{example}\label{ex:W}
+Two tensors will follow us through the whole book. The first is
+\[
+  G=\left(\begin{pmatrix}1&0\\0&0\end{pmatrix}\,\middle|\,
+          \begin{pmatrix}0&0\\0&1\end{pmatrix}\right),
+\]
+whose only nonzero entries are $t_{111}=t_{222}=1$. The second is
+\[
+  W=\left(\begin{pmatrix}0&1\\1&0\end{pmatrix}\,\middle|\,
+          \begin{pmatrix}1&0\\0&0\end{pmatrix}\right),
+\]
+whose nonzero entries are $t_{112}=t_{121}=t_{211}=1$. In quantum
+information theory, where $2\times2\times2$ tensors describe states of
+three qubits, these are the \emph{GHZ state}\index{GHZ tensor}\label{gl:ghz-tensor} and the \emph{W state}\index{W tensor}\label{gl:w-tensor}. ``GHZ'' stands
+for Greenberger, Horne and Zeilinger\index{Greenberger--Horne--Zeilinger}. In 1989 they used a state of this kind,
+for four particles, to show that quantum mechanics contradicts every local
+deterministic theory in a single run of an experiment, with no inequality
+needed. With Shimony they gave the three-particle form in 1990. The name W
+is due to D\"ur, Vidal and Cirac (2000). We
+will see that $G$ and $W$ look alike but behave very differently. (The tensor on the
+cover is $W$ in disguise. The explanation after the title page says why.)
+\end{example}
+
+\subsection*{Changing coordinates}
+Given matrices $A\in k^{a'\times a}$, $B\in k^{b'\times b}$, $C\in
+k^{c'\times c}$, we define a new tensor $(A,B,C)\cdot T$ of format
+$a'\times b'\times c'$ by
+\begin{equation}\label{eq:action}
+  \bigl((A,B,C)\cdot T\bigr)_{i'j'k'}=\sum_{i,j,k}A_{i'i}\,B_{j'j}\,
+  C_{k'k}\,t_{ijk}.
+\end{equation}
+When $A,B,C$ are invertible square matrices, this is a change of basis
+in each of the three ``directions'' of the array. We then write $(A,B,C)\cdot T\cong T$: the two arrays are the same
+tensor in different coordinates. The group
+\[
+  G_{a,b,c}(k)=\GL_a(k)\times\GL_b(k)\times\GL_c(k)
+\]
+acts on $k^{a\times b\times c}$ by \eqref{eq:action}. On slices, the
+action of $(I,B,C)$ is easy to describe: it sends each slice $T_i$ to
+$BT_iC^{\mathsf T}$. The action of $(A,I,I)$ replaces the slices by the
+linear combinations $\sum_i A_{i'i}T_i$.
+
+\begin{egs}
+\yes With $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $(A,I,I)\cdot
+  (T_1\mid T_2)=(T_2\mid T_1)$: swapping slices is a change of basis.
+\yes The matrices in \eqref{eq:action} may be rectangular. With
+  $A=(1\ \ 1)$, $(A,I,I)\cdot(T_1\mid T_2)$ is the single slice
+  $T_1+T_2$.
+\no Exchanging two \emph{factors}, $t_{ijk}\mapsto t_{jik}$, is linear
+  and invertible, but it is not of the form $(A,B,C)\cdot T$ with fixed
+  $A,B,C$. We prove this at the end of \S3, where we have the right tool.
+\no Squaring every entry is not a change of basis either. It is not even
+  linear.
+\end{egs}
+
+\begin{exercises}
+\item Write down all eight entries of the tensor $(A,I,I)\cdot W$, where
+  $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, and describe its slices.
+\item Show that \eqref{eq:action} defines a group action of
+  $G_{a,b,c}(k)$ on $k^{a\times b\times c}$; that is, check that
+  $(A,B,C)\cdot\bigl((A',B',C')\cdot T\bigr)=(AA',BB',CC')\cdot T$.
+\item Show that the action of $(\lambda I,\mu I,\nu I)$ is
+  multiplication by $\lambda\mu\nu$. Conclude that the subgroup
+  $\{(\lambda I,\mu I,\nu I):\lambda\mu\nu=1\}$ acts trivially.
+\item A tensor of format $a\times b\times 1$ is the same thing as an
+  $a\times b$ matrix. What does the action \eqref{eq:action} become in
+  this case?
+\end{exercises}
+
+\section{Tensor Products and Multilinear Maps}
+
+Arrays are concrete, but they depend on choices of bases. To see what is
+intrinsic we describe tensors in two other ways.
+
+\subsection*{Trilinear forms}
+To $T\in k^{a\times b\times c}$ we attach the polynomial
+\[
+  T(x,y,z)=\sum_{i,j,k}t_{ijk}\,x_iy_jz_k\in k[x_1,\dots,x_a,
+  y_1,\dots,y_b,z_1,\dots,z_c].
+\]
+It is linear in each of the three groups of variables separately; that
+is, it is a \emph{trilinear form}\index{trilinear form}\label{gl:trilinear-form} on $k^a\times k^b\times k^c$.
+Conversely, every trilinear form is of this shape, with $t_{ijk}$ the
+value of the form on the triple of standard basis vectors
+$(e_i,e_j,e_k)$. So tensors of format $a\times b\times c$ and trilinear
+forms on $k^a\times k^b\times k^c$ are the same thing.
+
+For example, $G(x,y,z)=x_1y_1z_1+x_2y_2z_2$ and
+$W(x,y,z)=x_1y_1z_2+x_1y_2z_1+x_2y_1z_1$.
+
+\begin{egs}
+\yes The determinant of a $3\times3$ matrix with rows $x,y,z$ is a
+  trilinear form. Its tensor has entries $0,\pm1$, with $t_{ijk}$ the
+  sign of the permutation $(i,j,k)$, or $0$ if an index repeats.
+\no $x_1y_1+z_1$ is not trilinear: every monomial must contain exactly
+  one variable from each group.
+\no $x_1^2y_1$ has degree three, but it is quadratic in $x$ and does not
+  involve $z$.
+\end{egs}
+
+\subsection*{The tensor product}
+Given vectors $u\in k^a$, $v\in k^b$, $w\in k^c$, their \emph{tensor
+product} is the tensor
+\[
+  u\ot v\ot w=(u_iv_jw_k)_{i,j,k}\in k^{a\times b\times c}.
+\]
+Its trilinear form is $(u\cdot x)(v\cdot y)(w\cdot z)$, the product of
+three linear forms. The map $(u,v,w)\mapsto u\ot v\ot w$ is itself
+trilinear. We write $v^{\ot3}$ for $v\ot v\ot v$. In the same way, the tensor product of \emph{two} vectors is
+$v\ot w=(v_jw_k)_{j,k}\in k^{b\times c}$, which is the matrix $vw^{\mathsf T}$. If $e_1,\dots,e_n$ denotes the standard basis of $k^n$ (we
+use the same letter in every dimension), then
+\[
+  T=\sum_{i,j,k}t_{ijk}\;e_i\ot e_j\ot e_k,
+\]
+so the $abc$ tensors $e_i\ot e_j\ot e_k$ form a basis of
+$k^{a\times b\times c}$. For this reason one writes
+$k^{a\times b\times c}=k^a\ot k^b\ot k^c$, and likewise $k^{b\times c}=k^b\ot k^c$, and we shall use the two
+notations interchangeably. For instance,
+\[
+  G=e_1\ot e_1\ot e_1+e_2\ot e_2\ot e_2,\qquad
+  W=e_1\ot e_1\ot e_2+e_1\ot e_2\ot e_1+e_2\ot e_1\ot e_1.
+\]
+
+\begin{egs}
+\yes $(1,2)\ot(1,3)\ot(1,0)=\left(\begin{pmatrix}1&0\\3&0\end{pmatrix}
+  \,\middle|\,\begin{pmatrix}2&0\\6&0\end{pmatrix}\right)$.
+\yes The product array is $u\ot v\ot w$ with $u=(1,\dots,a)$,
+  $v=(1,\dots,b)$, $w=(1,\dots,c)$.
+\no The factors are not determined by the product:
+  $2u\ot v\ot w=u\ot2v\ot w$.
+\no The order of the factors matters: $e_1\ot e_2\ot e_1\ne
+  e_2\ot e_1\ot e_1$.
+\no A sum of tensor products need not be a tensor product. The tensor
+  $G$ is not one, as \S4 will show.
+\end{egs}
+
+The action of $G_{a,b,c}(k)$ is compatible with tensor products:
+\begin{equation}\label{eq:equivariant}
+  (A,B,C)\cdot(u\ot v\ot w)=Au\ot Bv\ot Cw.
+\end{equation}
+
+\begin{remark}
+Readers who know the abstract tensor product $U\ot_k V\ot_k W$ of
+vector spaces will recognize $k^a\ot k^b\ot k^c$ as a coordinate
+version of it. We do not need the abstract construction: all our
+vector spaces come with bases.
+\end{remark}
+
+\subsection*{Tensors as linear maps}
+A third point of view will be the most useful. A tensor $T$ defines a
+linear map
+\[
+  T^{(1)}\colon (k^a)^*\longrightarrow k^b\ot k^c,\qquad
+  \alpha\longmapsto\sum_i\alpha_i\,T_i,
+\]
+sending a linear form $\alpha$ on $k^a$ to the corresponding linear
+combination of slices. Its image is the \emph{span of the slices}
+$\langle T_1,\dots,T_a\rangle\subseteq k^{b\times c}$. Similarly there
+are maps $T^{(2)}$ and $T^{(3)}$, obtained by slicing in the second or
+third direction.
+
+\begin{exercises}
+\item Show that $u\ot v\ot w=0$ if and only if one of $u,v,w$ is zero.
+\item\sol{ch1-equal}Let $u,u'\in k^a$, $v,v'\in k^b$, $w,w'\in k^c$ be nonzero.
+  Prove that $u\ot v\ot w=u'\ot v'\ot w'$ if and only if there are
+  $\lambda,\mu,\nu\in k^\times$ with $\lambda\mu\nu=1$ and
+  $u'=\lambda u$, $v'=\mu v$, $w'=\nu w$. (\emph{Hint:} compare entries:
+  $u_iv_jw_k=u'_iv'_jw'_k$ for all $i,j,k$. Fix $j$ and $k$ with $v_jw_k\ne0$ to see that $u'=\lambda u$.)
+\item Prove \eqref{eq:equivariant}.
+\item Write the trilinear form of the tensor $T=(I\mid J)$ from the
+  preface, with $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+\item Show that the trilinear form of $T$ is a product of three linear
+  forms if and only if $T=u\ot v\ot w$ for some $u,v,w$. (\emph{Hint:}
+  give the variables $x$, $y$, $z$ the degrees $(1,0,0)$, $(0,1,0)$,
+  $(0,0,1)$. Every factor of a polynomial that is homogeneous for this
+  grading is itself homogeneous, so each linear factor involves only one
+  of the three groups of variables.)
+\end{exercises}
+
+\section{Flattenings}
+
+The most important tool for studying a tensor is to turn it back into
+matrices. For matrices we have the rank of linear algebra: $\rk M$ is the dimension of the span of the
+rows of $M$, or equally of its columns. In this section ``rank'' always means this rank of a \emph{matrix}. The
+rank of a \emph{tensor} is a different notion, and it has to wait: \S4 defines tensors of rank one, and Chapter~2 the rank in general.
+
+\begin{definition}
+The \emph{flattenings}\index{flattening}\label{gl:flattening} of $T\in k^{a\times b\times c}$ are the three
+matrices
+\begin{align*}
+  T_{(1)}&\in k^{a\times bc}, & (T_{(1)})_{i,(j,k)}&=t_{ijk},\\
+  T_{(2)}&\in k^{b\times ac}, & (T_{(2)})_{j,(i,k)}&=t_{ijk},\\
+  T_{(3)}&\in k^{c\times ab}, & (T_{(3)})_{k,(i,j)}&=t_{ijk},
+\end{align*}
+where the column pairs are ordered lexicographically. The triple of
+matrix ranks
+\[(\rk T_{(1)},\ \rk T_{(2)},\ \rk T_{(3)})\]
+is the triple of \emph{multilinear ranks}\index{multilinear rank}\label{gl:multilinear-rank} of $T$.
+\end{definition}
+
+\begin{egs}
+\yes For the $2\times2\times2$ sum array,
+  $T_{(1)}=\begin{pmatrix}3&4&4&5\\4&5&5&6\end{pmatrix}$. By symmetry all
+  three flattenings are equal, and over every field the multilinear ranks
+  are $(2,2,2)$.
+\yes The multilinear ranks need not be equal: a nonzero $a\times b\times1$
+  tensor, that is, a matrix of rank $r$, has multilinear ranks $(r,r,1)$.
+\no A slice is not a flattening. Both slices of $G$ have rank $1$, but
+  $\rk G_{(1)}=2$.
+\no Not every triple occurs. No tensor has multilinear ranks $(1,1,2)$,
+  since each is at most the product of the other two (Exercise~3).
+\no Equal multilinear ranks do not make two tensors equivalent under
+  change of basis. $G$ and $W$ both have $(2,2,2)$, and Chapter~2 tells
+  them apart.
+\end{egs}
+
+The rows of $T_{(1)}$ are the slices $T_1,\dots,T_a$, each written out
+as a row vector of length $bc$. So $\rk T_{(1)}$ is the dimension of
+the span of the slices, that is, the rank of the linear map $T^{(1)}$.
+
+\begin{example}
+For the W tensor of Example~\ref{ex:W},
+\[
+  W_{(1)}=\begin{pmatrix}0&1&1&0\\1&0&0&0\end{pmatrix},\quad
+  W_{(2)}=\begin{pmatrix}0&1&1&0\\1&0&0&0\end{pmatrix},\quad
+  W_{(3)}=\begin{pmatrix}0&1&1&0\\1&0&0&0\end{pmatrix}.
+\]
+(The three are equal because $W$ is symmetric under permutations of
+the indices.) All multilinear ranks of $W$ equal $2$. The same is true
+for $G$.
+\end{example}
+
+\begin{proposition}\label{prop:flatinvariant}
+If $A,B,C$ are invertible, then $T$ and $(A,B,C)\cdot T$ have the same
+multilinear ranks.
+\end{proposition}
+
+\begin{proof}
+One checks from \eqref{eq:action} that
+\[
+  \bigl((A,B,C)\cdot T\bigr)_{(1)}=A\,T_{(1)}\,(B\ot C)^{\mathsf T},
+\]
+where $B\ot C$ is the Kronecker product of $B$ and $C$, the
+$bc\times bc$ matrix with entries $(B\ot C)_{(j',k'),(j,k)}=B_{j'j}
+C_{k'k}$. The Kronecker product of invertible matrices is invertible
+(its inverse is $B^{-1}\ot C^{-1}$), and multiplying a matrix by
+invertible matrices on either side does not change its rank. The other
+two flattenings are handled in the same way.
+\end{proof}
+
+This settles a claim of \S1: exchanging two factors, $t_{ijk}\mapsto t_{jik}$, is not of the form
+$T\mapsto(A,B,C)\cdot T$ with fixed $A,B,C$. The exchange turns multilinear ranks $(1,2,2)$ into $(2,1,2)$. But the formula in the proof
+holds for all matrices $A,B,C$, invertible or not, so the rank of the first flattening can never go up.
+
+\begin{exercises}
+\item Compute the three flattenings of $G$ and of $T=(I\mid J)$.
+\item\sol{ch1-min}Show that the matrix $T_{(1)}$ satisfies $\rk T_{(1)}\le\min(a,bc)$, and give an example of a
+  $2\times2\times2$ tensor with multilinear ranks $(1,2,2)$.
+\item\sol{ch1-product}Prove that for every tensor, each multilinear rank is at most the
+  product of the other two. (\emph{Hint:} $T_{(1)}$ factors through
+  the span of the columns of $T_{(2)}$ and of $T_{(3)}$.)
+\item Verify the formula $\bigl((A,B,C)\cdot T\bigr)_{(1)}=A\,T_{(1)}\,
+  (B\ot C)^{\mathsf T}$ for $2\times2\times2$ tensors.
+\item \textbf{(C)} Write a Python function that takes a nested list
+  \texttt{T[i][j][k]} and returns the three flattenings as SymPy
+  matrices. A version for any number of factors is \texttt{code/flattenings.py}.
+\item \textbf{(C)} Compute the multilinear ranks $(r_1,r_2,r_3)$ of all $256$ tensors in
+  $\F_2^{2\times2\times2}$. Which triples occur, and how often? Check that every triple
+  satisfies the inequality of Exercise~3. (Checked by \texttt{code/check\_exercises.py}.)
+\end{exercises}
+
+\section{Tensors of Rank One}
+
+\begin{definition}
+A tensor $T$ has \emph{rank one}\index{rank-one tensor}\label{gl:rank-one-tensor} if $T\neq 0$ and $T=u\ot v\ot w$ for
+some vectors $u,v,w$.
+\end{definition}
+
+\begin{egs}
+\yes The product array has rank one, and so does the array with all
+  entries equal to $1$. For $a=b=c$ it is $(1,\dots,1)^{\ot3}$.
+\no The zero tensor is $0\ot v\ot w$, but it is excluded.
+\no It is not enough that every slice has rank at most one. All six
+  slices of $G$, in the three directions, have rank one, but
+  $\rk G_{(1)}=2$.
+\no Changing one entry can destroy the property. If all entries are $1$
+  except $t_{222}=2$, then $T_{(1)}$ has rows $(1,1,1,1)$ and $(1,1,1,2)$
+  and rank $2$.
+\no The sum array does not have rank one (for $a,b,c\ge2$), since its
+  flattenings have rank $2$.
+\end{egs}
+
+For matrices the analogous statement, $M=uv^{\mathsf T}$, is
+characterized by the vanishing of all $2\times 2$ minors. Tensors
+behave in the same way.
+
+\begin{theorem}\label{thm:rankone}
+Let $T\in k^{a\times b\times c}$ be nonzero. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $T$ has rank one;
+  \item all three flattenings of $T$ have rank one;
+  \item $T_{(1)}$ and $T_{(2)}$ have rank one;
+  \item all $2\times2$ minors of $T_{(1)}$, $T_{(2)}$ and $T_{(3)}$
+    vanish.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii): If $T=u\ot v\ot w$ then
+$T_{(1)}=u\,(v\ot w)^{\mathsf T}$, where $v\ot w$ is the vector of
+length $bc$ with entries $v_jw_k$. This is a nonzero matrix of the form
+column times row, so it has rank one. The other flattenings are
+similar.
+
+(ii)$\Rightarrow$(iii) is trivial, and (ii)$\Leftrightarrow$(iv)
+because a nonzero matrix has rank one exactly when its $2\times2$ minors
+vanish.
+
+(iii)$\Rightarrow$(i): Since $\rk T_{(1)}=1$, we can write
+$T_{(1)}=u\,m^{\mathsf T}$ with $u\in k^a$, $m\in k^{bc}$ nonzero.
+Arrange $m$ as a $b\times c$ matrix $M$. Then every slice is a multiple
+of the same matrix: $T_i=u_iM$. Now look at the second flattening. Its
+columns, indexed by pairs $(i,k)$, are the vectors $u_i\,M e_k$, that
+is, $u_i$ times the $k$-th column of $M$. Pick $i$ with $u_i\ne0$:
+then every column of $M$ appears, up to the factor $u_i$, as a column of
+$T_{(2)}$, so $\rk M\le\rk T_{(2)}=1$. As $M\neq0$, $M=vw^{\mathsf T}$
+for nonzero $v,w$, and
+\[
+  t_{ijk}=u_i\,M_{jk}=u_iv_jw_k,
+\]
+so $T=u\ot v\ot w$.
+\end{proof}
+
+Notice that the proof works over every field, and that it never left
+$k$: if a tensor with entries in $k$ has rank one over some larger
+field $K$, it already has rank one over $k$, since condition (iv) does
+not mention the field. For a long while this is the last time in the book that the
+choice of field will be irrelevant.
+
+\begin{corollary}\label{cor:rankoneset}
+The set of tensors of rank at most one in $k^{a\times b\times c}$ is
+the common zero set of the $2\times2$ minors of the three flattenings.
+These are homogeneous quadratic polynomials in the entries $t_{ijk}$.
+\end{corollary}
+
+This is our first glimpse of geometry: a set of tensors, described by
+polynomial equations. Chapter~3 will study this set, the Segre variety,
+in detail.
+
+\begin{example}
+For $2\times2\times2$ tensors, the $2\times2$ minors of $T_{(1)}$ are
+the six polynomials $t_{1\beta}t_{2\gamma}-t_{1\gamma}t_{2\beta}$,
+where $\beta<\gamma$ run over the four pairs $11,12,21,22$. For
+instance $t_{111}t_{212}-t_{112}t_{211}$. Together with the minors of
+$T_{(2)}$ and $T_{(3)}$ we get $18$ quadrics, but they span only a
+$9$-dimensional space of polynomials; see Exercise~3.
+\end{example}
+
+\begin{exercises}
+\item\sol{ch1-decide}Decide which of the following tensors have rank one, and find a
+  decomposition $u\ot v\ot w$ when there is one:
+  \[
+  \left(\begin{pmatrix}1&2\\2&4\end{pmatrix}\,\middle|\,
+        \begin{pmatrix}3&6\\6&12\end{pmatrix}\right),\qquad
+  \left(\begin{pmatrix}1&2\\2&4\end{pmatrix}\,\middle|\,
+        \begin{pmatrix}3&6\\6&13\end{pmatrix}\right).
+  \]
+\item\sol{ch1-flat}Find a tensor $T\neq0$ for which $T_{(1)}$ has rank one but $T$
+  does not. Can you find one for which $T_{(1)}$ and $T_{(3)}$ have rank
+  one but $T$ does not? (\emph{Hint:} $T_{(1)}$ has rank one exactly
+  when $T=u\ot M$ for a nonzero $u$ and a matrix $M$. For the second
+  question, ask what rank one of $T_{(3)}$ says about $M$.)
+\item \textbf{(C)} List the $18$ minors of the three flattenings of a
+  $2\times2\times2$ tensor and show that they span a vector space of
+  dimension $9$. (\emph{Hint:} each minor is a binomial
+  $t_{ijk}t_{i'j'k'}-t_{\dots}t_{\dots}$; write each as a vector in the
+  space of quadratic polynomials, and compute the rank.) (Checked by \texttt{code/check\_exercises.py}.)
+\item Generalize Theorem~\ref{thm:rankone} to tensors with $d$ indices,
+  $T\in k^{n_1\times\cdots\times n_d}$. How many flattenings need to
+  have rank one? (\emph{Hint:} induct on $d$. If the first flattening
+  has rank one, then $T=u\ot T'$ with $T'$ having $d-1$ indices, and the
+  flattenings of $T'$ can be read off from those of $T$.)
+\item Show that if $T$ has rank one then so does $(A,B,C)\cdot T$
+  whenever the latter is nonzero.
+\item \textbf{(C)} Count the tensors of rank one in $\F_2^{2\times2\times3}$ in two ways: by
+  listing all products $u\ot v\ot w$ and removing repetitions, and by testing all $2^{12}$ tensors with
+  condition~(iii) of Theorem~\ref{thm:rankone}. Compare with Proposition~\ref{prop:segrepoints} in Chapter~3. (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(E)} A matrix is a tensor of format $a\times b\times1$. Explain which notions of this chapter (flattenings, multilinear ranks, rank one) become familiar notions of linear algebra in that case, and which carry no information.
+\item \textbf{(R)} In physics a tensor is often defined by the way its components change under a change of coordinates. Find such a definition, for example in a textbook on relativity, and explain in a page how it matches the multilinear maps of \S2.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+Near its end, each of Chapters 1--8 returns to one tensor, the rotation
+tensor\index{rotation tensor} $T=(I\mid J)$ of the preface, and to one question: \emph{what changes when
+the field changes?} So far, nothing does. The entries of $T$ are $0$, $1$ and $-1$, so $T$ makes sense
+over every field. All its flattenings have rank $2$ over every field. Hence $T$
+is not of rank one over any field, and the $2\times2$ minors that show it
+are the same polynomials everywhere. The field enters when we ask how many terms $T$ needs.
+
+\section*{Summary}
+\begin{itemize}
+\item A tensor is an array $(t_{ijk})$ and, equivalently, a trilinear form or an element of
+  $U\ot V\ot W$. A change of basis in each factor is the action of $(A,B,C)$.
+\item The three flattenings turn a tensor into matrices. Their ranks, the multilinear ranks,
+  do not change under the action (Proposition~\ref{prop:flatinvariant}).
+\item A nonzero tensor has rank one exactly when its flattenings have rank one, so the tensors of rank at most one are
+  cut out by quadrics, the $2\times2$ minors (Theorem~\ref{thm:rankone}).
+\end{itemize}
+\noindent\emph{Next.} Chapter~2 builds every tensor from rank-one tensors and asks how many it takes.

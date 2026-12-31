@@ -1,0 +1,386 @@
+\chapter{Counting Tensors over Finite Fields}
+
+Over a finite field, every question about rank has a numerical shadow:
+\emph{how many} tensors have rank $r$? In this chapter we answer it
+completely for $2\times2\times2$ tensors over $\F_q$. The answer is a
+set of polynomials in $q$, and their shape tells us about the geometry
+of Chapter~4.
+
+\begin{objectives}
+\begin{itemize}
+\item how to count the matrices of each rank over $\F_q$;
+\item the exact number of $2\times2\times2$ tensors of each rank over $\F_q$, and why half of them have rank $3$;
+\item what zeta functions and point counts say about a variety.
+\end{itemize}
+\end{objectives}
+
+\section{Warm-up: Matrices}
+
+\begin{proposition}\label{prop:matrixcount}
+For $0\le r\le\min(m,n)$, the number of $m\times n$ matrices of rank $r$ over $\F_q$ is
+\[
+  \prod_{i=0}^{r-1}\frac{(q^m-q^i)(q^n-q^i)}{q^r-q^i}.
+\]
+For $r=0$ the product is empty and equals $1$: only the zero matrix has rank $0$.
+\end{proposition}
+
+\begin{proof}
+A matrix of rank $r$ is determined by its column space $U$, an
+$r$-dimensional subspace of $\F_q^m$, together with a surjective linear
+map $\F_q^n\to U$. Once a basis of $U$ is fixed, a surjection is an
+$r\times n$ matrix of rank $r$, and there are $\prod_{i=0}^{r-1}
+(q^n-q^i)$ of these: choose the rows one at a time, each outside the
+span of the previous ones. The number of $r$-dimensional subspaces is
+$\prod_{i=0}^{r-1}(q^m-q^i)/(q^r-q^i)$, by counting ordered bases of
+the subspace and dividing by the number of ordered bases of $\F_q^r$.
+\end{proof}
+
+For $2\times2$ matrices: $(q-1)(q+1)^2$ of rank one and
+$|\GL_2(\F_q)|=q(q-1)^2(q+1)$ of rank two. Note that
+$1+(q-1)(q+1)^2+q(q-1)^2(q+1)=q^4$, as it must.
+
+Two features will recur. The counts are polynomials in $q$, and the
+largest stratum, the invertible matrices, has a count whose leading term
+is $q^4$, the size of the whole space. The matrices of lower rank form a
+proper subvariety, the zero set of $\det$, and there are only about
+$q^3$ of them.
+
+\begin{exercises}
+\item Check Proposition~\ref{prop:matrixcount} for $2\times2$ matrices
+  over $\F_2$ by listing all $16$ matrices.
+\item\sol{ch5-limit}Show that the fraction of invertible $n\times n$ matrices over
+  $\F_q$ tends to $\prod_{i\ge1}(1-q^{-i})$ as $n\to\infty$. Evaluate
+  this numerically for $q=2$. (\emph{Hint:} by
+  Proposition~\ref{prop:matrixcount},
+  $\#\GL_n(\F_q)=\prod_{i=0}^{n-1}(q^n-q^i)$. Divide by $q^{n^2}$.)
+\end{exercises}
+
+\section{The Rank Distribution of \texorpdfstring{$2\times2\times2$}{2×2×2} Tensors}
+
+There are $q^8$ tensors in $\F_q^{2\times2\times2}$. We already know
+from Chapter~3 that $1$ of them has rank $0$ and
+\[
+  N_1=(q-1)(q+1)^3
+\]
+have rank $1$. By Theorem~\ref{thm:222} and Exercise~6 of \S2 in
+Chapter~2, all others have rank $2$ or $3$. We count them by sorting
+the tensors into the families of the table in Chapter~4.
+
+\subsection*{Generic tensors with rational eigenvalues}
+Call a tensor \emph{split generic}\index{split generic tensor}\label{gl:split-generic-tensor} if it can be written
+$T=u_1\ot v_1\ot w_1+u_2\ot v_2\ot w_2$ with $u_1,u_2$ linearly
+independent, and likewise $v_1,v_2$ and $w_1,w_2$. These are exactly
+the tensors with $\Det(T)$ a nonzero square when $q$ is odd.
+
+\begin{egs}
+\yes $G$ is split generic over every $\F_q$. The rotation tensor is split
+  generic over $\F_5$, where $2^2=-1$.
+\no The rotation tensor over $\F_3$ is not: $\Det=-4=2$ is not a
+  square there.
+\no Rank $2$ is not enough. $e_1\ot e_1\ot e_1+e_1\ot e_2\ot e_2$ has rank
+  $2$, but $u_1=u_2$.
+\end{egs}
+
+\begin{proposition}
+The number of split generic tensors is
+\[
+  N_{\mathrm{split}}=\tfrac12\,q^3(q-1)^2(q+1)^3.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose the first term $R_1=u_1\ot v_1\ot w_1$: there are $N_1=(q-1)
+(q+1)^3$ choices. The second term $R_2=u_2\ot v_2\ot w_2$ must have
+$u_2\notin\langle u_1\rangle$, and similarly for $v_2$ and $w_2$. There
+are $q^2-q$ choices for each vector, and by Exercise~2 of \S2 in
+Chapter~1 each rank-one tensor arises from $(q-1)^2$ triples of
+vectors; so there are $(q^2-q)^3/(q-1)^2=q^3(q-1)$ choices for $R_2$.
+Finally, the decomposition is unique up to the order of the terms
+(Exercise~1 of \S4 in Chapter~2; or Theorem~\ref{thm:kruskal}, since all k-ranks are $2$). So no other pair
+$\{R_1,R_2\}$ gives the same tensor, and we divide by $2$.
+\end{proof}
+
+\subsection*{Generic tensors with conjugate eigenvalues}
+Now suppose $q$ is odd and $\Det(T)$ is a nonsquare in $\F_q$. Then
+$\rk_{\F_q}T=3$, but over the quadratic extension $\F_{q^2}$, where
+every element of $\F_q$ is a square, $\rk_{\F_{q^2}}T=2$. By
+Proposition~\ref{prop:descent}, the two terms of the decomposition over
+$\F_{q^2}$ are exchanged by the Frobenius automorphism $x\mapsto x^q$:
+\[
+  T=R+\overline R,\qquad\overline R=\text{Frobenius applied to }R.
+\]
+This suggests counting these tensors from the other side.
+
+\begin{egs}
+\yes Over $\F_3$, the rotation tensor is $R+\overline R$, with $R$ the
+  first term of \eqref{eq:galoispair}, read over $\F_9=\F_3(i)$.
+\no Not every $R$ gives such a tensor. If $R$ already has entries in
+  $\F_q$, then $R+\overline R=2R$ has rank one.
+\no If one factor of $R=e_1\ot v\ot w$ is rational, then
+  $R+\overline R=e_1\ot(v\ot w+\overline v\ot\overline w)$ has
+  first multilinear rank at most $1$ and $\Det=0$. All three factors must
+  be non-rational.
+\end{egs}
+
+\begin{proposition}
+The number of tensors $T\in\F_q^{2\times2\times2}$ of the form
+$R+\overline R$, with $R$ of rank one over $\F_{q^2}$ and $R$,
+$\overline R$ forming a split generic pair over $\F_{q^2}$, is
+\[
+  N_{\mathrm{nonsplit}}=\tfrac12\,q^3(q-1)^4(q+1).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $R=u\ot v\ot w$ with $u,v,w\in\F_{q^2}^2$. The condition that $u$
+and $\overline u$ be linearly independent says that the line
+$\langle u\rangle$ is not defined over $\F_q$. Of the $q^2+1$ lines in
+$\F_{q^2}^2$, exactly $q+1$ are defined over $\F_q$, so $q^2-q$ are not.
+A rank-one tensor over $\F_{q^2}$ is determined by its three lines and a
+nonzero scalar in $\F_{q^2}$. The pair $R,\overline R$ is split generic exactly when none of the three
+lines is defined over $\F_q$, so the number of admissible $R$ is
+$(q^2-q)^3(q^2-1)$. The tensor $R+\overline R$ is fixed by Frobenius,
+hence lies in $\F_q^{2\times2\times2}$, and determines the unordered
+pair $\{R,\overline R\}$ by uniqueness of the decomposition. Dividing
+by $2$ gives
+\[
+  \tfrac12(q^2-q)^3(q^2-1)=\tfrac12q^3(q-1)^4(q+1).\qedhere
+\]
+\end{proof}
+
+\subsection*{Biseparable tensors}
+Recall from Chapter~4 that these are the tensors $u\ot M$, with $u\neq0$ and $M$ an invertible
+$2\times2$ matrix, together with their two analogues in which the
+second or third factor is split off.
+
+\begin{egs}
+\yes $e_1\ot(e_1\ot e_2+e_2\ot e_1)$ is biseparable, with
+  $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+\no If $M\ne0$ is singular, then $u\ot M$ has rank one and is not counted
+  here.
+\no $G$ and $W$ are not biseparable: no multilinear rank equals $1$.
+\end{egs}
+
+\begin{proposition}
+The number of biseparable tensors is $N_{\mathrm{bisep}}=3\,q(q-1)^2
+(q+1)^2$.
+\end{proposition}
+
+\begin{proof}
+The pairs $(u,M)$ and $(\lambda u,\lambda^{-1}M)$ give the same tensor,
+and this is the only ambiguity. So there are $(q^2-1)\,|\GL_2(\F_q)|
+/(q-1)=q(q-1)^2(q+1)^2$ tensors of the form $u\ot M$. The three
+families are disjoint, since their multilinear ranks are $(1,2,2)$,
+$(2,1,2)$ and $(2,2,1)$.
+\end{proof}
+
+\subsection*{The W family}
+The last family is the $\GL_2(\F_q)^3$-orbit of $W$. We first show that nothing is missing: \emph{for every prime
+power $q$, even or odd, each nonzero tensor $T$ has rank one or belongs to exactly one of the four families.}
+
+If some multilinear rank of $T$ is $1$, then $T$ has rank one or is biseparable. Otherwise all three are $2$, and
+$\det(xA+yB)$ is not the zero polynomial (Exercise~5 of \S2 in Chapter~2). As a quadratic form it vanishes
+at no more than two of the $q+1\ge3$ points $[x:y]$ of $\PP^1(\F_q)$. So after a change of basis in the
+first factor $A$ is invertible, and $T$ is equivalent to $(I\mid M)$. Here $M$ is not a scalar matrix, since
+$\rk T_{(1)}=2$. There are three cases for the eigenvalues of $M$.
+\begin{itemize}
+\item They are distinct and lie in $\F_q$. Then $T$ is split generic, by \eqref{eq:rank2decomp}.
+\item They do not lie in $\F_q$. Then they are distinct, and Frobenius exchanges them, so
+  \eqref{eq:rank2decomp} over $\F_{q^2}$ has the form $T=R+\overline R$. This $T$ is not split generic over $\F_q$,
+  because the decomposition over $\F_{q^2}$ is unique and $R$ is not rational.
+\item They are equal. Then the eigenvalue $\lambda$ lies in $\F_q$, also for even $q$, where every element of
+  $\F_q$ is a square. So $M$ is conjugate to $\lambda I+N$ with $N\ne0$ nilpotent, and $T$ is equivalent to
+  $(I\mid N)$, which is $W$ in another basis.
+\end{itemize}
+So we can count the W family by subtraction:
+\[
+  N_W=q^8-1-N_1-N_{\mathrm{split}}-N_{\mathrm{nonsplit}}-
+  N_{\mathrm{bisep}}=q(q-1)^3(q+1)^3=q(q^2-1)^3.
+\]
+
+\begin{theorem}\label{thm:rankdist}
+The number of tensors of each rank in $\F_q^{2\times2\times2}$ is:
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+rank & number of tensors\\
+\midrule
+$0$ & $1$\\
+$1$ & $(q-1)(q+1)^3$\\
+$2$ & $\tfrac12q^3(q-1)^2(q+1)^3+3q(q-1)^2(q+1)^2$\\
+$3$ & $\tfrac12q^3(q-1)^4(q+1)+q(q-1)^3(q+1)^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The formulas hold for every prime power $q$: the hyperdeterminant helped us to find the families for odd $q$, but
+the counts and the case distinction do not use it. Since $N_W$ came from a subtraction, the four counts add up to $q^8$
+by construction, and this sum checks nothing. Independent checks are the direct count of the W family in
+Exercise~3 and brute force. For $q=2$, $3$ and~$4$ a computer finds eight orbits of $\GL_2(\F_q)^3$ on the $q^8$ tensors,
+with exactly the sizes above (\texttt{code/check\_exercises.py}); the biseparable tensors form three orbits, and $0$ is one. For small primes
+\texttt{code/brute.py} counts the ranks directly:
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & rank 0 & rank 1 & rank 2 & rank 3\\
+\midrule
+2 & 1 & 27 & 162 & 66\\
+3 & 1 & 128 & 4\,032 & 2\,400\\
+5 & 1 & 864 & 224\,640 & 165\,120\\
+7 & 1 & 3\,072 & 3\,209\,472 & 2\,552\,256\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Half and half}
+The leading terms of the rank-$2$ and rank-$3$ counts are both
+$\tfrac12q^8$. So as $q\to\infty$:
+\[
+  \operatorname{Prob}(\rk T=2)\to\tfrac12,\qquad
+  \operatorname{Prob}(\rk T=3)\to\tfrac12.
+\]
+The picture shows the two proportions for the prime powers $q\le13$,
+computed from Theorem~\ref{thm:rankdist}.
+\begin{center}
+\begin{tikzpicture}[scale=0.85,lab/.style={font=\scriptsize}]
+  \draw[->,gray] (0,0)--(8.6,0) node[lab,right,black] {$q$};
+  \draw[->,gray] (0,0)--(0,5.2);
+  \foreach \p in {0.2,0.3,0.4,0.5,0.6,0.7}
+    \draw[gray] (-0.08,{10*(\p-0.2)})--(0.08,{10*(\p-0.2)})
+      node[lab,left,black,xshift=-3pt] {$\p$};
+  \foreach \q in {2,3,4,5,7,8,9,11,13}
+    \draw[gray] ({0.6*\q},-0.08)--({0.6*\q},0.08) node[lab,below,black,yshift=-5pt] {$\q$};
+  \draw[dashed,gray] (0,3)--(8.4,3);
+  \draw (1.20,4.33)--(1.80,4.15)--(2.40,3.91)--(3.00,3.75)--(4.20,3.57)--(4.80,3.51)--(5.40,3.46)--(6.60,3.39)--(7.80,3.33);
+  \draw (1.20,0.58)--(1.80,1.66)--(2.40,2.04)--(3.00,2.23)--(4.20,2.43)--(4.80,2.49)--(5.40,2.54)--(6.60,2.61)--(7.80,2.67);
+  \fill (1.20,4.33) circle (1.6pt); \fill (1.80,4.15) circle (1.6pt); \fill (2.40,3.91) circle (1.6pt); \fill (3.00,3.75) circle (1.6pt); \fill (4.20,3.57) circle (1.6pt); \fill (4.80,3.51) circle (1.6pt); \fill (5.40,3.46) circle (1.6pt); \fill (6.60,3.39) circle (1.6pt); \fill (7.80,3.33) circle (1.6pt);
+  \draw[fill=white] (1.20,0.58) circle (1.6pt); \draw[fill=white] (1.80,1.66) circle (1.6pt); \draw[fill=white] (2.40,2.04) circle (1.6pt); \draw[fill=white] (3.00,2.23) circle (1.6pt); \draw[fill=white] (4.20,2.43) circle (1.6pt); \draw[fill=white] (4.80,2.49) circle (1.6pt); \draw[fill=white] (5.40,2.54) circle (1.6pt); \draw[fill=white] (6.60,2.61) circle (1.6pt); \draw[fill=white] (7.80,2.67) circle (1.6pt);
+  \node[lab,anchor=west] at (8.2,3.45) {rank $2$};
+  \node[lab,anchor=west] at (8.2,2.55) {rank $3$};
+\end{tikzpicture}
+\end{center}
+Over $\C$, almost every tensor has rank $2$; over $\F_q$, half of them
+have rank $3$. The reason is arithmetic, not geometric: a random
+element of $\F_q^\times$ is a square with probability one half, and by
+Theorem~\ref{thm:hyperrank} the rank of a generic tensor is decided by
+whether $\Det(T)$ is a square. The W family, which over $\C$ is the
+reason rank is not closed, contributes only $q(q^2-1)^3\approx q^7$
+tensors: it is the hypersurface $\Det=0$, of dimension $7$.
+
+Compare this with the real case of Chapter~4, where the two typical
+ranks had probabilities $\pi/4$ and $1-\pi/4$. Over $\R$, ``being a
+square'' means ``being positive'', and the probability depends on the
+distribution of the entries; over $\F_q$ the uniform distribution
+gives exactly one half in the limit.
+
+\begin{exercises}
+\item Verify the factorization $N_W=q(q^2-1)^3$, by adding up the four counts in
+  Theorem~\ref{thm:rankdist}.
+\item Show that the number of $T$ with $\Det(T)\neq0$ is
+  $q^3(q-1)^2(q+1)(q^2+1)$. (\emph{Hint:} for $q$ odd, the tensors with
+  $\Det(T)\neq0$ are exactly the split generic and the nonsplit ones, by
+  Theorem~\ref{thm:hyperrank}. Add $N_{\mathrm{split}}$ and
+  $N_{\mathrm{nonsplit}}$ and factor.)
+\item Count the W family directly, for every $q$. Show that the stabilizer of $W$ in $\GL_2(\F_q)^3$ has
+  $q^2(q-1)^3$ elements, and get $N_W$ from the orbit--stabilizer theorem. (\emph{Hint:} contract the first
+  factor of $W$ with a linear form $f$. The resulting matrix is singular exactly when $f(e_1)=0$. So each of
+  $A$, $B$, $C$ maps $e_1$ to a multiple of itself. Now compare the entries of $(A,B,C)\cdot W$ and $W$.)
+\item Let $q=2$. Which matrices $M$ over $\F_2$ belong to each of the three cases for $(I\mid M)$ in the text? Compute the size of
+  each of the four families, and check the table for $q=2$ by hand or by computer.
+\item \textbf{(C)} Write a program that computes the rank of every
+  tensor in $\F_p^{2\times2\times2}$ by brute force, as in
+  Appendix~A, and reproduce the table for $p=2,3,5$. (Checked by \texttt{code/brute.py}.)
+\item \textbf{(C)} Use the program of Chapter~7 to estimate the rank
+  distribution of $2\times2\times3$ tensors over $\F_3$. What is the
+  largest rank? (Checked by \texttt{code/check\_exercises.py}.)
+\end{exercises}
+
+\section{Zeta Functions and Point Counts}
+
+The counts of Theorem~\ref{thm:rankdist} are polynomials in $q$. This
+is not an accident. Each of the families is a \emph{locally closed}
+subset of $\overline\F_q^{\,8}$ defined by equations and inequations
+with integer coefficients, and for many such sets the number of
+$\F_q$-points is a polynomial in $q$.
+
+The \emph{zeta function}\index{zeta function}\label{gl:zeta-function} of such a set $X$ over $\F_q$ is
+\[
+  Z_X(T)=\exp\Bigl(\sum_{m\ge1}\#X(\F_{q^m})\,\frac{T^m}{m}\Bigr).
+\]
+For $X=\F_q^n$ itself, $\#X(\F_{q^m})=q^{mn}$ and
+$Z_X(T)=1/(1-q^nT)$. When $\#X(\F_{q^m})=P(q^m)$ for a polynomial
+$P(x)=\sum_ic_ix^i$ with integer coefficients, the same computation gives
+\[
+  Z_X(T)=\prod_i(1-q^iT)^{-c_i},
+\]
+a rational function. Weil conjectured that the zeta function of every variety over a finite
+field is rational, and that for a variety defined over $\Z$ its zeros and
+poles encode the topology of the corresponding complex variety. Dwork
+proved rationality in 1960. The cohomology theory of Grothendieck and his
+school explained the link with topology, and Deligne completed the proof
+in 1974. The polynomial point counts of this chapter are the
+simplest instances of this philosophy: the exponent $8$ of the leading
+term of $N_{\mathrm{split}}$ is the complex dimension of the generic
+orbit, and the exponent $7$ of $N_W$ is the dimension of the
+hypersurface $\Det=0$.
+
+\begin{egs}
+\yes For a point, $\#X(\F_{q^m})=1$ and $Z_X(T)=1/(1-T)$. For $X=\PP^1$,
+  $\#X(\F_{q^m})=q^m+1$ and $Z_X(T)=1/\bigl((1-T)(1-qT)\bigr)$.
+\yes Negative coefficients give zeros: for $X=\{x\ne0\}$ in the line,
+  $\#X(\F_{q^m})=q^m-1$ and $Z_X(T)=(1-T)/(1-qT)$.
+\no Point counts need not be polynomials in $q$. The variety $x^2+1=0$ has
+  $2$ points over $\F_q$ if $q\equiv1\pmod4$, and none if
+  $q\equiv3\pmod4$. Over $\F_3$ the numbers for $m=1,2,3,\dots$ are
+  $0,2,0,2,\dots$, and $Z_X(T)=1/(1-T^2)$. This is still rational, but its
+  pole $-1$ is not of the form $q^{-i}$.
+\no One number does not determine the zeta function. Over $\F_3$, the
+  variety $x^2+1=0$ and the empty set both have no points over $\F_3$, but
+  their zeta functions are $1/(1-T^2)$ and $1$.
+\end{egs}
+
+There is one subtlety. The rank-$3$ tensors over $\F_q$ do not form a
+variety ``defined over $\Z$'' in the naive sense, because whether $T$ has
+rank $3$ depends on whether $\Det(T)$ is a square, which is not a
+polynomial condition. Over $\F_{q^2}$ every element of $\F_q$ becomes a
+square, so a tensor of rank $3$ over $\F_q$ in the nonsplit family has
+rank $2$ over $\F_{q^2}$. The rank-$3$ locus changes with the field;
+the geometric families do not.
+
+\begin{exercises}
+\item Compute the zeta function of the Segre cone $\widehat
+  X_{2,2,2}$ over $\F_q$.
+\item\sol{ch5-WZeta}Let $X_W$ be the W family. Show that $\#X_W(\F_{q^m})=
+  q^m(q^{2m}-1)^3$ and compute $Z_{X_W}(T)$.
+\item Let $X_{\mathrm{nonsplit}}(\F_{q^m})$ be the nonsplit tensors over
+  $\F_{q^m}$. Is $m\mapsto\#X_{\mathrm{nonsplit}}(\F_{q^m})$ given by a
+  polynomial in $q^m$? What about the number of tensors with $\Det\ne0$?
+\item \textbf{(C)} Count the $2\times2$ matrices of rank at most one over $\F_p$ for $p\le7$ by brute
+  force, and find the polynomial in $p$. Compute the zeta function of this variety, and check that it
+  is the rational function $(1-qT)/\bigl((1-q^2T)(1-q^3T)\bigr)$.
+  (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(E)} The proportion of $2\times2\times2$ tensors of rank $3$ is close to $\tfrac12$ over a large $\F_q$, it is $0$ over $\C$, and it is $1-\pi/4$ for Gaussian tensors over $\R$ (Exercises for \S3 of Chapter~4). Explain in your own words which property of each field is responsible.
+\item \textbf{(R)} Find out what the Weil conjectures say and how they were proved (Dwork, Grothendieck, Deligne). Explain in a page what they predict for the zeta function of the Segre variety, and check the prediction against \S3.
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+Over $\F_q$ the rotation tensor\index{rotation tensor} visits three of the families of this chapter. It is split generic
+for $q\equiv1\pmod4$, non-split generic for $q\equiv3\pmod4$, and in the W family for even $q$. One
+array of integers, reduced modulo different primes, lands in different families. For a fixed odd $q$ about half
+of all tensors behave in each of the first two ways. For the fixed tensor $T$ about half of
+all primes do, by Dirichlet's theorem on primes in arithmetic progressions.
+
+\section*{Summary}
+\begin{itemize}
+\item Matrices of each rank over $\F_q$ are counted by a product formula
+  (Proposition~\ref{prop:matrixcount}).
+\item Sorting $2\times2\times2$ tensors into split, non-split, biseparable and W-type
+  families gives the number of tensors of each rank as a polynomial in $q$
+  (Theorem~\ref{thm:rankdist}). About half of all tensors have rank $2$, and half have rank $3$.
+\item Such polynomial counts are explained by zeta functions of the families, which are
+  rational functions.
+\end{itemize}
+\noindent\emph{Next.} So far a tensor was cut into arbitrary rank-one terms. What if the tensor is symmetric and the terms must be symmetric too?
+Chapter~6 asks how the field enters then, and binary forms make everything explicit.

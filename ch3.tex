@@ -1,0 +1,456 @@
+\chapter{The Segre Variety}
+
+Corollary~\ref{cor:rankoneset} described the tensors of rank at most one
+by quadratic equations. In this chapter we take the geometric point of
+view seriously: the set of such tensors is an \emph{affine variety}\index{variety!affine}, and
+its projective version is the \emph{Segre variety}\index{Segre variety}\label{gl:segre-variety}. We compute its ideal
+by elimination, its dimension, its degree, and its number of points over
+a finite field.
+
+\begin{objectives}
+\begin{itemize}
+\item the language of affine and projective varieties and their ideals;
+\item how to find the equations of a parametrized set by elimination;
+\item the Segre variety: its equations, its dimension and its degree;
+\item how to count its points over a finite field.
+\end{itemize}
+\end{objectives}
+
+\section{Affine Varieties and Ideals}
+
+We recall a little language; see Chapter~1 of Cox, Little and O'Shea for
+details. Let $k[t_1,\dots,t_n]$ be the polynomial ring over $k$.
+
+\begin{definition}
+For polynomials $f_1,\dots,f_s\in k[t_1,\dots,t_n]$, the \emph{affine
+variety} they define is
+\[
+  \V(f_1,\dots,f_s)=\{p\in k^n: f_1(p)=\dots=f_s(p)=0\}.
+\]
+For a subset $X\subseteq k^n$, the \emph{ideal of $X$}\index{ideal of a set}\label{gl:ideal-of-a-set} is
+$\Iid(X)=\{f\in k[t_1,\dots,t_n]:f(p)=0\text{ for all }p\in X\}$.
+\end{definition}
+
+\begin{egs}
+\yes A point $p\in k^n$ is the variety $\V(t_1-p_1,\dots,t_n-p_n)$. The
+  singular $2\times2$ matrices form the variety
+  $\V(t_{11}t_{22}-t_{12}t_{21})\subset k^4$.
+\no $\Z\subset\R$ is not a variety, because a nonzero polynomial in one
+  variable has only finitely many zeros. For the same reason
+  $\C\setminus\{0\}$ is not a variety in $\C$.
+\no The tensors of rank at most $2$ in $\C^{2\times2\times2}$ do not form a
+  variety. Chapter~4 shows that every polynomial vanishing on them is
+  zero, yet $W$ is not among them.
+\yes $\Iid(\{0\})=\langle t\rangle\subset k[t]$, and $\Iid(k)=\{0\}$ when
+  $k$ is infinite.
+\no Over $\F_q$, $\Iid(\F_q)\ne\{0\}$: it contains $t^q-t$.
+\no The ideal of $\V(f)$ can be larger than $\langle f\rangle$. For
+  $f=t^2$, $\V(f)=\{0\}$ and $\Iid(\V(f))=\langle t\rangle$.
+\end{egs}
+
+A variety depends on the field in which we look for solutions. When we
+want to stress this, we write $\V_K(f_1,\dots,f_s)\subseteq K^n$ for a
+field $K\supseteq k$. For example, $\V_\R(t_1^2+t_2^2)=\{0\}$ while
+$\V_\C(t_1^2+t_2^2)$ is the union of two lines. Over a finite field,
+every subset of $\F_q^n$ is a variety (Exercise~2), so the geometry is
+better seen through the equations, viewed over the algebraic closure
+$\overline{\F}_q$, together with the count of points over each $\F_{q^m}$.
+
+\begin{definition}
+The \emph{affine Segre cone}\index{Segre variety!affine cone} $\widehat{X}_{a,b,c}(K)\subseteq
+K^{a\times b\times c}$ is the set of tensors of rank at most one over
+$K$:
+\[
+  \widehat{X}_{a,b,c}(K)=\{u\ot v\ot w:u\in K^a,v\in K^b,w\in K^c\}.
+\]
+\end{definition}
+
+\begin{egs}
+\yes $0$ and the product array lie in the Segre cone. For $c=1$ it is the
+  set of $a\times b$ matrices of rank at most one, and for $b=c=1$ it is
+  all of $K^a$.
+\no It is not a vector subspace once at least two of $a,b,c$ exceed $1$.
+  For example, $e_1^{\ot3}$ and $e_2^{\ot3}$ lie in $\widehat X_{2,2,2}$,
+  but their sum $G$ does not.
+\no The sum array is not in $\widehat X_{2,2,2}$: its minor
+  $t_{111}t_{221}-t_{121}t_{211}=3\cdot5-4\cdot4=-1$ is not zero, over any
+  field.
+\end{egs}
+
+By Corollary~\ref{cor:rankoneset}, $\widehat X_{a,b,c}(K)=\V_K(\mathcal
+M)$, where $\mathcal M$ is the set of $2\times2$ minors of the three
+flattenings. This holds for every field $K$, and the equations have
+integer coefficients.
+
+\begin{exercises}
+\item Show that $\widehat X_{a,b,c}(K)$ is closed under multiplication
+  by scalars in $K$. Why is it called a cone?
+\item Show that every finite subset of $k^n$ is an affine variety.
+  (\emph{Hint:} begin with a single point.)
+\item Show that $\widehat{X}_{a,b,c}(K)\cap k^{a\times b\times c}=
+  \widehat{X}_{a,b,c}(k)$ for every extension $K\supseteq k$.
+  (\emph{Hint:} by Corollary~\ref{cor:rankoneset}, a tensor has rank at
+  most one exactly when the $2\times2$ minors of its flattenings vanish,
+  and this condition does not mention the field.)
+\end{exercises}
+
+\section{Implicitization}
+
+The Segre cone comes to us in two forms: \emph{parametrically}, as the
+image of the map
+\[
+  \phi\colon k^a\times k^b\times k^c\longrightarrow k^{a\times b\times
+  c},\qquad (x,y,z)\longmapsto x\ot y\ot z,
+\]
+and \emph{implicitly}, as the zero set of the minors. Passing from the
+first description to the second is the \emph{implicitization problem}\index{implicitization}\label{gl:implicitization},
+and Gröbner bases solve it.
+
+\subsection*{Gröbner bases in brief}
+We recall what we need; for proofs see Chapters 2 and~3 of Cox, Little and O'Shea. Put the variables in an order, say
+$x_1>\dots>x_m>t_1>\dots>t_n$. In the \emph{lexicographic order}\index{lexicographic order}, one monomial is larger than another if it has
+the higher power of the first variable in which the two differ. For example $x_1>t_1^5$ and $t_1t_2>t_1$. The largest monomial of a nonzero polynomial, with its coefficient, is
+its \emph{leading term}. Other \emph{monomial orders} are possible; they must be total, compatible with multiplication, and
+have $1$ as the smallest monomial.
+
+A \emph{Gröbner basis}\index{Gröbner basis}\label{gl:groebner-basis} of an ideal $I$ is a finite set $G\subseteq I$ of nonzero polynomials such that the leading
+term of every nonzero $f\in I$ is divisible by the leading term of some $g\in G$. Then $G$ generates $I$. Every ideal has a Gröbner basis for every monomial order, and
+Buchberger's algorithm computes one.
+
+Why does this help to eliminate variables? In the lexicographic order above, every monomial that contains some $x_i$ is larger than all
+monomials in the $t_l$ alone. So if the leading term of $g$ contains no $x_i$, then $g$ contains no $x_i$ at all. The elements of $G$ without
+$x_i$ therefore describe the part of $I$ without $x_i$.
+
+\begin{example}[A cuspidal curve]
+Let $t_1=x^2$ and $t_2=x^3$. For $x>t_1>t_2$, a Gröbner basis of $\langle t_1-x^2,\,t_2-x^3\rangle$ over $\Q$ is
+\[
+  x^2-t_1,\quad xt_1-t_2,\quad xt_2-t_1^2,\quad t_1^3-t_2^2 .
+\]
+Only the last one is free of $x$. It is the equation of the curve.
+\end{example}
+
+\begin{theorem}[Implicitization]\label{thm:implicit}
+Let $k$ be infinite and let $\phi\colon k^m\to k^n$ be given by
+polynomials $t_l=g_l(x_1,\dots,x_m)$. Let
+\[
+  I=\langle t_1-g_1,\dots,t_n-g_n\rangle\subseteq k[x_1,\dots,x_m,
+  t_1,\dots,t_n],\qquad I_m=I\cap k[t_1,\dots,t_n].
+\]
+Then $\V(I_m)$ is the smallest variety containing $\phi(k^m)$, and
+$I_m=\Iid(\phi(k^m))$. If $G$ is a Gröbner basis of $I$ for the
+lexicographic order with $x_1>\dots>x_m>t_1>\dots>t_n$, then
+$G\cap k[t_1,\dots,t_n]$ is a Gröbner basis of $I_m$.
+\end{theorem}
+
+This combines the Elimination Theorem and the Polynomial
+Implicitization Theorem of Cox, Little and O'Shea (Chapter~3), together
+with the observation that $I_m$ is the kernel of the ring homomorphism
+$k[t]\to k[x]$, $t_l\mapsto g_l$. The ideal
+$I_m$ is \emph{prime}, because it is the kernel of a homomorphism into
+an integral domain.
+
+\begin{example}\label{ex:segre222}
+Take $a=b=c=2$: the parameters are $x_1,x_2,y_1,y_2,z_1,z_2$, and
+$t_{ijk}=x_iy_jz_k$. The following SymPy session computes the
+elimination ideal.
+\begin{lstlisting}
+from itertools import product
+from sympy import symbols, Symbol, groebner
+
+idx = list(product((1, 2), repeat=3))
+t = {key: Symbol('t%d%d%d' % key) for key in idx}
+x = symbols('x1 x2'); y = symbols('y1 y2'); z = symbols('z1 z2')
+params = list(x + y + z)
+ideal = [t[i, j, k] - x[i-1]*y[j-1]*z[k-1] for (i, j, k) in idx]
+G = groebner(ideal, *params, *t.values(), order='lex')
+E = [g for g in G.exprs if not g.free_symbols & set(params)]
+print(len(E))
+for g in E:
+    print(g)
+\end{lstlisting}
+The output is a list of $9$ binomials:
+\begin{gather*}
+t_{111}t_{122}-t_{112}t_{121},\quad
+t_{111}t_{212}-t_{112}t_{211},\quad
+t_{111}t_{221}-t_{121}t_{211},\\
+t_{111}t_{222}-t_{122}t_{211},\quad
+t_{112}t_{221}-t_{122}t_{211},\quad
+t_{112}t_{222}-t_{122}t_{212},\\
+t_{121}t_{212}-t_{122}t_{211},\quad
+t_{121}t_{222}-t_{122}t_{221},\quad
+t_{211}t_{222}-t_{212}t_{221}.
+\end{gather*}
+Each is a $2\times2$ minor of a flattening; for example the fifth is a
+minor of $T_{(2)}$. They are $9$ of the $18$ minors, and they span the same space.
+\end{example}
+
+So over $\Q$, the ideal of the Segre cone $\widehat X_{2,2,2}$ is
+generated by $9$ quadrics, and these $9$ quadrics span the same space as
+the $18$ minors of Exercise~3 in \S4 of Chapter~1. The same is true in
+general:
+
+\begin{theorem}\label{thm:segreideal}
+For every field $k$, the ideal of polynomials with coefficients in $k$
+vanishing on $\widehat{X}_{a,b,c}(\overline k)$ is generated by the
+$2\times2$ minors of the three flattenings. It is a prime ideal, and
+for a suitable monomial order these minors contain a Gröbner basis
+consisting of binomials of degree two.
+\end{theorem}
+
+This ideal is the kernel of the homomorphism $t_{ijk}\mapsto x_iy_jz_k$ from $k[t]$ to $k[x,y,z]$, because
+a polynomial that vanishes at all points over the infinite field $\overline k$ is zero.
+We call it the \emph{ideal of the Segre variety}. The points over $\overline k$ are needed here when $k$ is
+finite: $t_{111}^q-t_{111}$ vanishes at every tensor with entries in $\F_q$, but it is not in the ideal
+generated by the minors, whose nonzero elements have no terms of degree less than two.
+
+We do not prove the theorem here; see Sturmfels, \emph{Gröbner Bases and
+Convex Polytopes}, Chapter~14, where it appears as a special case of
+the theory of toric ideals. Exercise~4 checks the Gröbner basis claim
+in our example.
+
+\begin{exercises}
+\item Run the code of Example~\ref{ex:segre222}. How long does the
+  computation take? Repeat it for the Segre cone of $2\times2\times3$
+  tensors and count the generators.
+\item Show by hand that each of the nine binomials vanishes on
+  $x\ot y\ot z$.
+\item\sol{ch3-linear}Explain why the ideal $I_m$ in Theorem~\ref{thm:implicit} cannot
+  contain any polynomial of degree one in the case of the Segre map.
+  (\emph{Hint:} a polynomial of degree one in $I_m$ would be a linear
+  form vanishing at every $u\ot v\ot w$. Evaluate it at $e_i\ot e_j\ot
+  e_k$.)
+\item \textbf{(C)} Check that the nine binomials form a Gröbner basis
+  for the graded reverse lexicographic order with
+  $t_{111}>t_{112}>\dots>t_{222}$. What are their leading terms? (Checked by \texttt{code/check\_elimination.py}.)
+\item For $2\times2$ matrices, the analogous parametrization is
+  $t_{jk}=y_jz_k$. Compute its elimination ideal, and compare with the
+  determinant.
+\end{exercises}
+
+\section{Projective Space and the Segre Map}
+
+Since $\widehat{X}_{a,b,c}$ is a cone, it is natural to pass to
+projective space, where a tensor and its nonzero multiples are
+identified.
+
+Recall that $\PP^{n-1}(k)$ is the set of lines through the origin in
+$k^n$; a point is written $[p_1:\dots:p_n]$, its homogeneous
+coordinates being defined up to a common nonzero factor. A homogeneous
+polynomial does not have a well-defined value at a point of
+$\PP^{n-1}$, but whether it vanishes there is well defined.
+
+\begin{definition}
+The \emph{Segre map}\index{Segre map}\label{gl:segre-map} is
+\[
+  \sigma\colon\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1}\longrightarrow
+  \PP^{abc-1},\qquad ([u],[v],[w])\longmapsto[u\ot v\ot w].
+\]
+Its image $\Seg(\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1})$ is the
+\emph{Segre variety}.
+\end{definition}
+
+\begin{egs}
+\yes With coordinates in the order $t_{111},t_{112},t_{121},\dots,t_{222}$,
+  \[
+    \sigma([1:2],[1:3],[1:0])=[1:0:3:0:2:0:6:0].
+  \]
+\yes For two factors, $\sigma([y_1:y_2],[z_1:z_2])=[y_1z_1:y_1z_2:y_2z_1:
+  y_2z_2]$, and the Segre variety is the quadric surface
+  $t_{11}t_{22}=t_{12}t_{21}$ in $\PP^3$.
+\no $[G]$ and $[W]$ are points of $\PP^7$ outside the Segre variety.
+\no Not every formula in coordinates defines a map of projective spaces.
+  $([u],[v])\mapsto[u+v]$ is not well defined: replacing $u$ by $2u$
+  changes the line through $u+v$ in general, and $u+v$ may be $0$.
+\no The affine map $(u,v,w)\mapsto u\ot v\ot w$ is \emph{not} injective.
+  Only after passing to projective space do the scalars disappear.
+\end{egs}
+
+The real points of the quadric $t_{11}t_{22}=t_{12}t_{21}$ can be drawn.
+In suitable affine coordinates it is a hyperboloid of one sheet, and the
+Segre map explains its two families of lines: the images of
+$\{[y]\}\times\PP^1$ and of $\PP^1\times\{[z]\}$. Through every point pass
+exactly one line of each family, and two lines from the same family
+never meet.
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+  \foreach \t in {0,20,...,340}{
+    \draw[black!45] ({cos(\t)+1.1*sin(\t)},{0.35*(sin(\t)-1.1*cos(\t))-1.43})
+      -- ({cos(\t)-1.1*sin(\t)},{0.35*(sin(\t)+1.1*cos(\t))+1.43});
+    \draw[black!45] ({cos(\t)-1.1*sin(\t)},{0.35*(sin(\t)+1.1*cos(\t))-1.43})
+      -- ({cos(\t)+1.1*sin(\t)},{0.35*(sin(\t)-1.1*cos(\t))+1.43});
+  }
+  \draw[thick] (0,1.43) ellipse ({sqrt(2.21)} and {0.35*sqrt(2.21)});
+  \draw[thick] (0,-1.43) ellipse ({sqrt(2.21)} and {0.35*sqrt(2.21)});
+  \draw[very thick] ({cos(-90)+1.1*sin(-90)},{0.35*(sin(-90)-1.1*cos(-90))-1.43})
+      -- ({cos(-90)-1.1*sin(-90)},{0.35*(sin(-90)+1.1*cos(-90))+1.43});
+  \draw[very thick,dashed] ({cos(-90)-1.1*sin(-90)},{0.35*(sin(-90)+1.1*cos(-90))-1.43})
+      -- ({cos(-90)+1.1*sin(-90)},{0.35*(sin(-90)-1.1*cos(-90))+1.43});
+  \fill (0,-0.35) circle (1.8pt);
+  \node[font=\scriptsize,right] at (1.6,1.0) {$\sigma(\{[y]\}\times\PP^1)$};
+  \node[font=\scriptsize,right] at (1.6,-1.0) {$\sigma(\PP^1\times\{[z]\})$};
+  \draw[->,font=\scriptsize] (1.6,1.0)--(0.75,0.45);
+  \draw[->] (1.6,-1.0)--(0.62,-1.12);
+\end{tikzpicture}
+\end{center}
+
+
+By Exercise~2 of \S2 in Chapter~1, $\sigma$ is well defined and
+injective. Its image is the projective variety defined by the $2\times2$
+minors of the flattenings. So the Segre variety is a copy of the product
+$\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1}$ sitting inside a single
+projective space, cut out by quadrics.
+
+\subsection*{Dimension}
+The domain of $\sigma$ has dimension $(a-1)+(b-1)+(c-1)$, and $\sigma$
+is injective, so we expect
+\[
+  \dim\Seg(\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1})=a+b+c-3,\qquad
+  \dim\widehat X_{a,b,c}=a+b+c-2.
+\]
+To make this rigorous one needs a definition of dimension. The one in
+Cox, Little and O'Shea (Chapter~9) uses the \emph{Hilbert function}\index{Hilbert function}\label{gl:hilbert-function}.
+For a homogeneous ideal $I\subseteq k[t_1,\dots,t_n]$, let
+$H_I(d)=\dim_k\bigl(k[t]_d/I_d\bigr)$, where $k[t]_d$ is the space of
+homogeneous polynomials of degree $d$ and $I_d=I\cap k[t]_d$. For $d$
+large, $H_I(d)$ agrees with a polynomial, the \emph{Hilbert
+polynomial}, of degree equal to the dimension of the projective variety
+$\V(I)$. Its leading coefficient, multiplied by $(\dim\V(I))!$, is the
+\emph{degree} of the variety.
+
+\begin{egs}
+\yes For $I=0$ in $n$ variables, $H_I(d)=\binom{d+n-1}{n-1}$. So
+  $\PP^{n-1}$ has dimension $n-1$ and degree $1$.
+\yes For the conic $I=\langle t_1t_3-t_2^2\rangle\subset k[t_1,t_2,t_3]$,
+  $H_I(d)=\binom{d+2}2-\binom d2=2d+1$: dimension $1$, degree $2$.
+\no $H_I$ need not agree with the Hilbert polynomial for small $d$. For
+  three points of $\PP^2$ not on a line, $H_I(d)=3$ for $d\ge1$, but
+  $H_I(0)=1$.
+\no $H_I$ depends on the ideal and not only on the zero set. In $k[t_1,
+  t_2]$ the ideals $\langle t_1\rangle$ and $\langle t_1^2\rangle$ define
+  the same point of $\PP^1$, but their Hilbert polynomials are $1$ and
+  $2$. The degree of a \emph{variety} is computed from its full ideal
+  $\Iid(X)$.
+\end{egs}
+
+\begin{proposition}\label{prop:segrehilbert}
+Let $I$ be the ideal of $\Seg(\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1})$, as in
+Theorem~\ref{thm:segreideal}. Then
+\[
+  H_I(d)=\binom{d+a-1}{a-1}\binom{d+b-1}{b-1}\binom{d+c-1}{c-1}
+\]
+for all $d\ge0$. In particular the Segre variety has dimension
+$a+b+c-3$ and degree $\dfrac{(a+b+c-3)!}{(a-1)!\,(b-1)!\,(c-1)!}$.
+\end{proposition}
+
+\begin{proof}
+Since $I$ is the kernel of $t_{ijk}\mapsto x_iy_jz_k$, the quotient
+$k[t]_d/I_d$ is isomorphic to the image of $k[t]_d$, which is the span
+of the monomials of degree $d$ in each of the three groups of variables
+$x,y,z$. Every such monomial is a product of $d$ monomials $x_iy_jz_k$,
+so the image is spanned by all products of a degree-$d$ monomial in the
+$x$'s, one in the $y$'s and one in the $z$'s. Counting them gives the
+formula. The leading term in $d$ is
+$\dfrac{d^{a-1}}{(a-1)!}\cdot\dfrac{d^{b-1}}{(b-1)!}\cdot
+\dfrac{d^{c-1}}{(c-1)!}$.
+\end{proof}
+
+For $\PP^1\times\PP^1\times\PP^1\subset\PP^7$ we get $H_I(d)=(d+1)^3$,
+dimension $3$ and degree $3!=6$. As a check, $H_I(2)=27$, while there
+are $\binom{9}{2}=36$ quadrics in eight variables; the difference, $9$,
+is the number of quadrics we found in Example~\ref{ex:segre222}.
+
+\begin{exercises}
+\item Find all $([u],[v],[w])$ with $\sigma([u],[v],[w])=[1:1:1:1:1:1:1:1]$, and
+  check by hand that there is only one.
+\item\sol{ch3-degree}The \emph{degree} of a projective variety of dimension $m$ in
+  $\PP^n$ is the number of points in which it meets a general linear
+  subspace of dimension $n-m$, over $\C$. Intersect
+  $\Seg(\PP^1\times\PP^1)\subset\PP^3$ (a quadric surface) with a line
+  and confirm that its degree is $2$, as
+  Proposition~\ref{prop:segrehilbert} predicts for two factors.
+\item Compute the Hilbert function of the Segre variety
+  $\PP^1\times\PP^2\subset\PP^5$ and its degree.
+\item \textbf{(C)} Compute $H_I(d)$ for $d\le4$ directly from the
+  Gröbner basis of Example~\ref{ex:segre222}, by counting standard
+  monomials, and compare with $(d+1)^3$. (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(C)} In the chart $t_{22}=1$, the Segre quadric $\Seg(\PP^1\times\PP^1)\subset\PP^3$ of
+  $2\times2$ matrices of rank one is the surface $t_{11}=t_{12}t_{21}$. Plot it, with Matplotlib for example,
+  together with the lines $t_{12}=c$ and $t_{21}=c$ on it for several $c$. Which rank-one matrices
+  are these lines? Which points of the quadric are missing from the chart?
+\end{exercises}
+
+\section{Points over Finite Fields}
+
+Over $\F_q$, a variety is a finite set, and the most basic invariant is
+its number of points. For the Segre variety this is easy.
+
+\begin{proposition}\label{prop:segrepoints}
+Over $\F_q$,
+\[
+  \#\Seg(\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1})(\F_q)
+  =\frac{q^a-1}{q-1}\cdot\frac{q^b-1}{q-1}\cdot\frac{q^c-1}{q-1},
+\]
+and the number of tensors of rank exactly one in
+$\F_q^{a\times b\times c}$ is
+\[
+  N_1(a,b,c;q)=\frac{(q^a-1)(q^b-1)(q^c-1)}{(q-1)^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+$\#\PP^{n-1}(\F_q)=(q^n-1)/(q-1)$, since each of the $q^n-1$ nonzero
+vectors spans a line containing $q-1$ of them. The Segre map is a
+bijection onto its image, which gives the first formula. Each point of
+the Segre variety corresponds to $q-1$ nonzero tensors.
+\end{proof}
+
+For $2\times2\times2$ tensors, $N_1=(q^2-1)^3/(q-1)^2=(q-1)(q+1)^3$. For
+$q=2$ this is $27$.
+
+This simple count is the first step towards a much more interesting
+problem, the subject of Chapter~5: how many tensors over $\F_q$ have a
+given rank?
+
+\begin{exercises}
+\item List the $27$ rank-one tensors in $\F_2^{2\times2\times2}$.
+\item\sol{ch3-matrices}Show that the number of $m\times n$ matrices of rank one over
+  $\F_q$ is $(q^m-1)(q^n-1)/(q-1)$.
+\item Compare the leading term in $q$ of
+  $\#\Seg(\PP^{a-1}\times\PP^{b-1}\times\PP^{c-1})(\F_q)$ with the
+  dimension computed in \S3. Explain the agreement heuristically.
+\item Count the points of the Segre variety over $\F_{q^m}$ for all
+  $m\ge1$, and write the generating function
+  $Z(T)=\exp\bigl(\sum_{m\ge1}N_mT^m/m\bigr)$, where $N_m$ is the
+  number of points over $\F_{q^m}$. Show that it is a rational function
+  of $T$. (\emph{Hint:} each factor $(q^{ma}-1)/(q^m-1)$ equals
+  $\sum_{i=0}^{a-1}q^{mi}$. Expanding the product writes $N_m$ as
+  $\sum_jc_jq^{mj}$ with integers $c_j\ge0$, and
+  $\sum_{m\ge1}(q^jT)^m/m=-\log(1-q^jT)$.)
+\item \textbf{(C)} Count the points of $\Seg(\PP^1\times\PP^1\times\PP^1)$ over $\F_2$ and $\F_3$ by
+  brute force: run through all nonzero tensors in $\F_q^{2\times2\times2}$ up to scalars, and test the
+  $2\times2$ minors. Compare with Proposition~\ref{prop:segrepoints}. (Checked by \texttt{code/check\_exercises.py}.)
+\item \textbf{(E)} Explain the difference between the cone of tensors of rank at most one in $k^{a\times b\times c}$ and the Segre variety in projective space. What is lost, and what is gained, by passing to projective space?
+\item \textbf{(R)} The quadric surface $\Seg(\PP^1\times\PP^1)$ contains two families of lines (\S3). Find out which smooth surfaces in $\PP^3$ of higher degree contain lines, and write a page on the $27$ lines on a smooth cubic surface (Cayley and Salmon, 1849).
+\end{exercises}
+
+\section*{The Arithmetic Perspective}
+Geometry shows why two rational terms do not suffice for the rotation tensor\index{rotation tensor}. The two terms $R$, $\overline R$ of
+\eqref{eq:galoispair} give two points of the Segre variety, defined over $\Q(i)$. Complex conjugation
+exchanges them, so the line through them is defined over $\Q$, and it contains the rational point
+$[T]$. Every other point of this line has rank $2$ over $\C$, so
+the line meets the Segre variety only in these two points, and neither is rational. The \emph{equations} of the
+Segre variety are the same over every field. What depends on the field is which of
+its \emph{points} we may use.
+
+\section*{Summary}
+\begin{itemize}
+\item A parametrized set has equations, which elimination by a lexicographic Gröbner
+  basis computes (Theorem~\ref{thm:implicit}).
+\item The rank-one tensors form the Segre variety. Its ideal is generated by the
+  $2\times2$ minors of the flattenings and is prime, over every field (Theorem~\ref{thm:segreideal}).
+\item Its Hilbert function is a product of binomial coefficients, so it has dimension $a+b+c-3$
+  (Proposition~\ref{prop:segrehilbert}), and over $\F_q$ its points are counted by a product
+  of $q$-numbers (Proposition~\ref{prop:segrepoints}).
+\end{itemize}
+\noindent\emph{Next.} The Segre variety describes one term. What do sums of $r$ terms look like? They fill out a larger variety, the
+secant variety, and Chapter~4 shows that not all of its points have rank at most $r$.

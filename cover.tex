@@ -1,0 +1,96 @@
+% Cover: the 11x11x11 tensor t_ijk = i^2+j^2+k^2 over F_11, one colour per value.
+\definecolor{covbg}{HTML}{10182B}
+\definecolor{covfg}{HTML}{F6F1E4}
+\definecolor{covgold}{HTML}{E9B44C}
+\foreach \v/\h in {0/F9E7B0,1/F3CF7A,2/E9B44C,3/DE8F45,4/CB6A4A,5/A94F5B,
+  6/7F4468,7/574272,8/3D5080,9/34708F,10/4F9A9B}
+  {\xglobal\definecolor{cov\v}{HTML}{\h}}
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[covbg] (current page.south west) rectangle (current page.north east);
+  % --- title block
+  \begin{scope}[shift={(current page.north west)},text=covfg,
+      every node/.style={anchor=north west,inner sep=0pt,align=left}]
+    \node[font=\fontsize{46}{54}\selectfont\bfseries] at (2.2,-2.4)
+      {Tensors, Fields,\\and Algorithms};
+    \fill[covgold] (2.2,-6.75) rectangle (5.2,-6.65);
+    \node[font=\fontsize{18}{25}\selectfont] at (2.2,-7.4)
+      {An Introduction to Arithmetic Tensor Geometry\\for Undergraduates};
+  \end{scope}
+  % --- the tensor: near corner at the origin, i to the right, j to the left, k down
+  \begin{scope}[shift={([yshift=11.1cm]current page.south)},
+      x={(0.5716cm,0.33cm)},y={(-0.5716cm,0.33cm)},z={(0cm,-0.66cm)},
+      line width=0.5pt,draw=covbg,line join=round]
+    \foreach \a in {1,...,11} \foreach \b in {1,...,11} {
+      \pgfmathtruncatemacro{\v}{mod(\a*\a+\b*\b+1,11)}
+      \filldraw[fill=cov\v] (\a-1,\b-1,0)--(\a,\b-1,0)--(\a,\b,0)--(\a-1,\b,0)--cycle;
+      \filldraw[fill=cov\v!84!black] (\a-1,0,\b-1)--(\a,0,\b-1)--(\a,0,\b)--(\a-1,0,\b)--cycle;
+      \filldraw[fill=cov\v!66!black] (0,\a-1,\b-1)--(0,\a,\b-1)--(0,\a,\b)--(0,\a-1,\b)--cycle;
+    }
+  \end{scope}
+  % --- corner ribbon
+  \begin{scope}[shift={(current page.north east)},rotate=-45]
+    \fill[covgold] (-6,-4.55) rectangle (6,-3.45);
+    \node[text=covbg,font=\large\bfseries,rotate=-45] at (0,-4) {WORK IN PROGRESS};
+  \end{scope}
+  % --- foot
+  \node[anchor=base west,inner sep=0pt,text=covfg,font=\normalsize]
+    at ([shift={(2.2,1.7)}]current page.south west)
+    {With computational exercises in Python and SymPy};
+  \node[anchor=base east,inner sep=0pt,text=covgold,font=\normalsize]
+    at ([shift={(-2.2,1.7)}]current page.south east) {Draft, December 2026};
+\end{tikzpicture}
+\end{titlepage}
+% --- imprint
+\thispagestyle{empty}
+\null\vfill
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{0.7em}
+\textbf{Tensors, Fields, and Algorithms}\\
+An Introduction to Arithmetic Tensor Geometry for Undergraduates
+
+Martin Mayerhofer-Sch\"opf and Claude (an AI model made by Anthropic), with some ideas from ChatGPT and Mistral.
+
+Work in progress. Draft of December 2026.
+
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{An
+experiment.} This book is a purely fun and experimental attempt by its first author to
+understand arithmetic tensor geometry, written together with an AI model. It has been inspired by the question ``WTF is arithmetic tensor geometry?'',
+asked by almost every mathematician in December 2026, and by Edmund Weitz's periodic Christmas talk at HAW Hamburg, which accidentally also deals
+with matrix multiplication and Strassen's algorithm (\emph{The Art of Non-Computing}, in German, \url{https://youtu.be/v1cedJqgGf0}).\\
+
+It has not been peer reviewed and may contain errors. Please check
+anything you rely on against the original sources.}}
+
+\textcopyright\ 2026 Martin Mayerhofer-Sch\"opf (email: tapir\_at\_aon.at). This work is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0). You
+may share and adapt it, also commercially, if you give appropriate credit,
+link to the license, and indicate changes. License text:
+\url{https://creativecommons.org/licenses/by/4.0/}
+
+Typeset in Palatino with \LaTeX. The cover and the figures are drawn with
+Ti\emph{k}Z.
+
+\textbf{About the cover.} The cube is a tensor: the $11\times11\times11$
+array over the field $\F_{11}$ with entries
+\[
+  t_{ijk}=i^2+j^2+k^2,\qquad 1\le i,j,k\le11.
+\]
+Each of the eleven elements of $\F_{11}$ has its own colour. The three
+visible faces are the slices $k=1$ (top), $i=1$ (left) and $j=1$ (right),
+which meet at the entry $t_{111}=3$ in the corner nearest to the reader.
+The left and right faces are shaded to give depth.
+
+The mirror symmetries come from arithmetic. Since $i^2=(11-i)^2$ in
+$\F_{11}$, the pattern on each face repeats in reverse after the fifth
+row. Only the last row, where $i=11=0$, has no partner.
+
+The pattern looks complicated, but the tensor is simple. With
+$s=(1^2,2^2,\dots,11^2)$ and $\mathbf1=(1,1,\dots,1)$ it is
+\[
+  s\ot\mathbf1\ot\mathbf1+\mathbf1\ot s\ot\mathbf1+\mathbf1\ot\mathbf1\ot s,
+\]
+a sum of only three tensors of rank one. Two do not suffice: up to a
+change of coordinates and slices of zeros, this is the tensor $W$ of
+Example~\ref{ex:W}, whose rank is $3$ over every field (Chapter~2).
+\par\endgroup
+\clearpage

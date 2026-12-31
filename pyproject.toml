@@ -1,0 +1,29 @@
+[project]
+name = "arithmetic-tensor-geometry"
+version = "0.1.0"
+description = "Computations for the book Tensors, Fields, and Algorithms"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "more-itertools>=10",
+    "numpy>=1.26",
+    "sympy>=1.12",
+]
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=8",
+]
+
+# The scripts in code/ are run directly, not installed as a package.
+[tool.uv]
+package = false
+
+# Type checking: uv run pyright
+[tool.pyright]
+include = ["code", "tests"]
+extraPaths = ["code", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
