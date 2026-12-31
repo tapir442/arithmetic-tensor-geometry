@@ -134,45 +134,48 @@ function for tensor rank, which is no surprise after Chapter~7.
 
 \section{Notation}
 \begin{center}
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}llr@{}}
 \toprule
-$k$, $K$ & fields, usually $k\subseteq K$\\
-$\overline k$ & an algebraic closure of $k$\\
-$\F_q$ & the finite field with $q$ elements\\
+Symbol & Meaning & Page\\
+\midrule
+$k$, $K$ & fields, usually $k\subseteq K$ & \pageref{not:field}, \pageref{gl:rank}\\
+$\overline k$ & an algebraic closure of $k$ & \pageref{not:closure}\\
+$\F_q$ & the finite field with $q$ elements & \pageref{not:field}\\
 $k^{a\times b\times c}=k^a\ot k^b\ot k^c$ & tensors of format
-  $a\times b\times c$\\
-$e_i$ & standard basis vectors\\
-$u\ot v\ot w$, $v^{\ot3}$ & the tensor $(u_iv_jw_k)$, and $v\ot v\ot v$\\
-$S\cong T$ & $S=(A,B,C)\cdot T$ with invertible $A,B,C$\\
-$T^{\ot n}$ & Kronecker power of a tensor (Chapter~8)\\
-$T_i$ & the $i$-th slice $(t_{ijk})_{j,k}$\\
-$(A\mid B)$ & the $2\times2\times2$ tensor with slices $A$, $B$\\
-$T_{(1)},T_{(2)},T_{(3)}$ & flattenings\\
-$\rk_kT$ & rank over $k$\\
-$\brk T$ & border rank\\
-$\rk^{\mathrm W}_kf$ & Waring rank of a form over $k$\\
-$\Det(T)$ & Cayley's hyperdeterminant\\
-$G$, $W$ & the GHZ and W tensors (Example~\ref{ex:W})\\
-$J$ & the rotation matrix $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$\\
-$M_{\langle n\rangle}$ & the matrix multiplication tensor\\
-$\V(\cdot)$, $\Iid(\cdot)$ & variety of polynomials, ideal of a set\\
-$\sigma_r$ & the $r$-th secant variety\\
-$H_r(f)$ & catalecticant matrix of a binary form\\
-$S\le T$ & $S$ is a restriction of $T$ (Chapter~8)\\
-$\langle r\rangle$ & the unit tensor $\sum_{i=1}^re_i\ot e_i\ot e_i$\\
-$\operatorname Q(T)$ & subrank\\
-$\widetilde\rk(T)$, $\widetilde{\operatorname Q}(T)$ & asymptotic rank and subrank\\
-$\Delta(k)$ & the asymptotic spectrum of tensors over $k$\\
-$\zeta^\theta$ & Strassen's support functionals\\
-$F^\theta$, $\Pi(T)$ & quantum functionals, moment polytope\\
-$\alpha(G)$, $\Theta(G)$ & independence number and Shannon capacity of a graph\\
-$\operatorname{SR}(T)$ & slice rank\\
-$D_I(d)$ & shared index (diagonal) on a set $I$ of points\\
-$\Delta(I)$ & half the perimeter of the convex hull of $I$\\
-$w(Y)$ & weighted wire length (geometric cost)\\
+  $a\times b\times c$ & \pageref{not:format}\\
+$e_i$ & standard basis vectors & \pageref{not:basis}\\
+$u\ot v\ot w$, $v^{\ot3}$ & the tensor $(u_iv_jw_k)$, and $v\ot v\ot v$ & \pageref{not:otimes}\\
+$S\cong T$ & $S=(A,B,C)\cdot T$ with invertible $A,B,C$ & \pageref{not:cong}\\
+$T^{\ot n}$ & Kronecker power of a tensor & \pageref{gl:kronecker-product}\\
+$T_i$ & the $i$-th slice $(t_{ijk})_{j,k}$ & \pageref{gl:slice}\\
+$(A\mid B)$ & the $2\times2\times2$ tensor with slices $A$, $B$ & \pageref{not:pencil}\\
+$T_{(1)},T_{(2)},T_{(3)}$ & flattenings & \pageref{gl:flattening}\\
+$\rk_kT$ & rank over $k$ & \pageref{gl:rank}\\
+$\brk T$ & border rank & \pageref{gl:border-rank}\\
+$\rk^{\mathrm W}_kf$ & Waring rank of a form over $k$ & \pageref{gl:waring-rank}\\
+$\Det(T)$ & Cayley's hyperdeterminant & \pageref{gl:hyperdeterminant}\\
+$G$, $W$ & the GHZ and W tensors (Example~\ref{ex:W}) & \pageref{ex:W}\\
+$J$ & the rotation matrix $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ & \pageref{gl:rotation-tensor}\\
+$M_{\langle n\rangle}$ & the matrix multiplication tensor & \pageref{gl:matrix-multiplication-tensor}\\
+$\V(\cdot)$, $\Iid(\cdot)$ & variety of polynomials, ideal of a set & \pageref{gl:ideal-of-a-set}\\
+$\sigma_r$ & the $r$-th secant variety & \pageref{gl:secant-variety}\\
+$H_r(f)$ & catalecticant matrix of a binary form & \pageref{gl:catalecticant}\\
+$S\le T$ & $S$ is a restriction of $T$ & \pageref{gl:restriction}\\
+$\langle r\rangle$ & the unit tensor $\sum_{i=1}^re_i\ot e_i\ot e_i$ & \pageref{gl:unit-tensor}\\
+$\operatorname Q(T)$ & subrank & \pageref{gl:subrank}\\
+$\widetilde\rk(T)$, $\widetilde{\operatorname Q}(T)$ & asymptotic rank and subrank & \pageref{gl:asymptotic-rank}\\
+$\Delta(k)$ & the asymptotic spectrum of tensors over $k$ & \pageref{gl:asymptotic-spectrum}\\
+$\zeta^\theta$ & Strassen's support functionals & \pageref{not:zeta}\\
+$F^\theta$, $\Pi(T)$ & quantum functionals, moment polytope & \pageref{not:moment}\\
+$\alpha(G)$, $\Theta(G)$ & independence number and Shannon capacity of a graph & \pageref{gl:independence-number}\\
+$\operatorname{SR}(T)$ & slice rank & \pageref{gl:slice-rank}\\
+$D_I(d)$ & shared index (diagonal) on a set $I$ of points & \pageref{gl:shared-index}\\
+$\Delta(I)$ & half the perimeter of the convex hull of $I$ & \pageref{gl:shared-index}\\
+$w(Y)$ & weighted wire length (geometric cost) & \pageref{gl:weighted-wire-length}\\
 \bottomrule
 \end{tabular}
 \end{center}
+The last column gives the page where the symbol is introduced.
 
 \section{Notions of Rank Compared}\label{sec:rankcompare}\index{rank!notions compared}
 For matrices all the notions below give the same number. For tensors they differ. Here $T\in k^{a\times b\times c}$, and

@@ -1,6 +1,6 @@
 \chapter{Tensors as Arrays and as Multilinear Maps}
 
-Throughout the book $k$ denotes a field. Most of the time $k$ will be
+Throughout the book $k$ denotes a field\label{not:field}. Most of the time $k$ will be
 one of $\Q$, $\R$, $\C$, or a finite field $\F_q$ with $q$ elements, and
 the interplay between these choices is the theme of the book. In this
 first chapter, however, nothing depends on $k$.
@@ -22,7 +22,7 @@ c$ over $k$} is a three-dimensional array
   T=(t_{ijk}),\qquad 1\le i\le a,\ 1\le j\le b,\ 1\le k\le c,
 \]
 of elements of $k$. The set of all such tensors is denoted
-$k^{a\times b\times c}$; it is a vector space over $k$ of dimension
+$k^{a\times b\times c}$\label{not:format}; it is a vector space over $k$ of dimension
 $abc$, with entrywise addition and scalar multiplication.
 \end{definition}
 
@@ -99,7 +99,7 @@ $a'\times b'\times c'$ by
   C_{k'k}\,t_{ijk}.
 \end{equation}
 When $A,B,C$ are invertible square matrices, this is a change of basis
-in each of the three ``directions'' of the array. We then write $(A,B,C)\cdot T\cong T$: the two arrays are the same
+in each of the three ``directions'' of the array. We then write $(A,B,C)\cdot T\cong T$\label{not:cong}: the two arrays are the same
 tensor in different coordinates. The group
 \[
   G_{a,b,c}(k)=\GL_a(k)\times\GL_b(k)\times\GL_c(k)
@@ -176,7 +176,7 @@ product} is the tensor
 Its trilinear form is $(u\cdot x)(v\cdot y)(w\cdot z)$, the product of
 three linear forms. The map $(u,v,w)\mapsto u\ot v\ot w$ is itself
 trilinear. We write $v^{\ot3}$ for $v\ot v\ot v$. In the same way, the tensor product of \emph{two} vectors is
-$v\ot w=(v_jw_k)_{j,k}\in k^{b\times c}$, which is the matrix $vw^{\mathsf T}$. If $e_1,\dots,e_n$ denotes the standard basis of $k^n$ (we
+$v\ot w=(v_jw_k)_{j,k}\in k^{b\times c}$\label{not:otimes}, which is the matrix $vw^{\mathsf T}$. If $e_1,\dots,e_n$ denotes the standard basis\label{not:basis} of $k^n$ (we
 use the same letter in every dimension), then
 \[
   T=\sum_{i,j,k}t_{ijk}\;e_i\ot e_j\ot e_k,
