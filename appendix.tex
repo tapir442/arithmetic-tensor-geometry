@@ -158,3 +158,74 @@ $w(Y)$ & weighted wire length (geometric cost)\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\section{Notions of Rank Compared}\label{sec:rankcompare}\index{rank!notions compared}
+For matrices all the notions below give the same number. For tensors they differ. Here $T\in k^{a\times b\times c}$, and
+$\rk T_{(i)}$ is any one of the three multilinear ranks. Border rank is taken over $k=\R$ or $\C$. For the Waring rank, $T$ is symmetric with
+cubic form $f$, and $\operatorname{char}k\ne2,3$.
+
+\subsection*{How they are ordered}
+\[
+  \operatorname Q(T)\le\widetilde{\operatorname Q}(T)\le\min_i\rk T_{(i)}\le\max_i\rk T_{(i)}
+  \le\widetilde\rk(T)\le\brk T\le\rk T\le\rk^{\mathrm W}f,
+\]
+\[
+  \operatorname Q(T)\le\operatorname{SR}(T)\le\min_i\rk T_{(i)}.
+\]
+The flattening ranks are spectral points, so they lie between $\widetilde{\operatorname Q}$ and $\widetilde\rk$
+(Theorem~\ref{thm:duality}). For $\widetilde\rk(T)\le\brk T$ see Example~\ref{ex:Wasymp}. The last step of the first line holds because
+a Waring decomposition of $f$ is a decomposition of $T$ into symmetric terms. The second line is
+Proposition~\ref{prop:slicediag} and an exercise for \S4 of Chapter~8.
+
+\subsection*{How they behave}
+The column $S\oplus T$ compares the value on a direct sum with the sum of the values, and the column $S\ot T$ compares the
+value on a Kronecker product with the product. The sign $\le$ or $\ge$ means that this inequality always
+holds, and $=$ that equality always holds. The last column says what can happen to the value of a fixed tensor over $k$ when $k$ is replaced by a larger field $K$.
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.29\textwidth}ccl@{}}
+\toprule
+Notion & Meaning & $S\oplus T$ & $S\ot T$ & from $k$ to $K$\\
+\midrule
+subrank, $\operatorname Q$ & largest $r$ with $\langle r\rangle\le T$ & $\ge$ & $\ge$\,\textsuperscript{a} & can rise\,\textsuperscript{e}\\
+asymptotic subrank, $\widetilde{\operatorname Q}$ & $\lim\operatorname Q(T^{\ot n})^{1/n}$ & $\ge$\,\textsuperscript{b} & $\ge$\,\textsuperscript{b} & unchanged\,\textsuperscript{f}\\
+slice rank, $\operatorname{SR}$ & least number of terms (vector)${}\ot{}$(matrix) & $=$\,\textsuperscript{c} & neither\,\textsuperscript{d} & cannot rise\\
+multilinear rank, $\rk T_{(i)}$ & rank of a flattening & $=$ & $=$ & unchanged\\
+asymptotic rank, $\widetilde\rk$ & $\lim\rk(T^{\ot n})^{1/n}$ & $\le$\,\textsuperscript{b} & $\le$\,\textsuperscript{b} & unchanged\,\textsuperscript{f}\\
+border rank, $\brk$ & least $r$ with $T$ a limit of tensors of rank at most $r$ & $\le$ & $\le$ & can drop\,\textsuperscript{e}\\
+rank, $\rk$ & least $r$ with $T\le\langle r\rangle$ & $\le$\,\textsuperscript{g} & $\le$\,\textsuperscript{a} & can drop\,\textsuperscript{e}\\
+Waring rank, $\rk^{\mathrm W}$ & least number of terms $\lambda\ell^3$ & $\le$ & $\le$ & can drop\,\textsuperscript{e}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=\textsuperscript{\alph*},leftmargin=1.6em,itemsep=0.3ex]
+\item Chapter~8, \S1. Equality can fail: $\rk(W\ot W)=7<9$, and $\operatorname Q(W)=1$ although $\operatorname Q(W^{\ot n})$ is
+  unbounded.
+\item For a given pair, equality holds for $\oplus$ exactly when it holds for $\ot$ (Theorem~\ref{thm:addmult}). For the powers and
+  multiples of one tensor it always holds (Corollary~\ref{cor:onetensor}).
+\item Gowers (2021), for any two $3$-tensors over the same field.
+\item The slice rank of a product can be larger: $M_{\langle2\rangle}$ is a product of three tensors of slice
+  rank $1$, but $\operatorname{SR}(M_{\langle2\rangle})\ge\operatorname Q(M_{\langle2\rangle})\ge2$. It can also be smaller. Over $\C$,
+  $\operatorname{SR}(W)=2$, but $\operatorname{SR}(W^{\ot n})^{1/n}$ tends to $2^{h(1/3)}\approx1.89$ (Chapter~8, \S3), so
+  $\operatorname{SR}(W^{\ot n})<2^n$ for large $n$.
+\item The rotation tensor shows this for $\R\subset\C$; see the next table. If $[K:k]=d$ is finite, the rank drops by at most a factor $d^2$
+  (Proposition~\ref{prop:extension}).
+\item Strassen (1988); see Chapter~8, \S2. The value may still depend on the characteristic.
+\item Equality can fail over every infinite field (Shitov 2019), but no explicit example is given in this book.
+\end{enumerate}
+
+\subsection*{Three tensors to remember}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Tensor & $\operatorname Q$ & $\widetilde{\operatorname Q}$ & $\operatorname{SR}$ & $\rk T_{(i)}$ & $\widetilde\rk$ & $\brk$ & $\rk$ & $\rk^{\mathrm W}$\\
+\midrule
+$G=\langle2\rangle$ over $\R$ or $\C$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$\\
+$W$ over $\R$ or $\C$ & $1$ & $2^{h(1/3)}$ & $2$ & $2$ & $2$ & $2$ & $3$ & $3$\\
+$(I\mid J)$ over $\R$ & $1$ & $2$ & $2$ & $2$ & $2$ & $3$ & $3$ & $3$\\
+$(I\mid J)$ over $\C$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $(I\mid J)$ the last column is the Waring rank of $x^3-3xy^2$, the cubic form of $(I\mid J)$ after a sign change (Chapter~6).
