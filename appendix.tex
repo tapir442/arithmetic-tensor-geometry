@@ -8,7 +8,7 @@ for the Segre ideal (Chapter~3), the hyperdeterminant (Chapter~4) and
 the catalecticant (Chapter~7) appear where they are used, as does the
 rank algorithm for $2\times2\times2$ tensors over $\F_p$
 (Chapter~7). The following program computes the rank distribution of
-Chapter~5 by exhaustive search; for $p=7$ it runs in a few minutes.
+Chapter~5 by exhaustive search; for $p=7$ it runs in less than a second.
 \begin{lstlisting}
 from itertools import product
 import numpy as np
@@ -77,6 +77,12 @@ creates the environment, with the package versions fixed in
 \texttt{uv.lock}. The tests in \texttt{tests/} run
 every script and compare its output with the claims of the text. All
 random choices use fixed seeds, so the output is the same on every run.
+
+Most scripts finish within a few seconds on an ordinary computer. The slowest, \texttt{verify\_proofs.py} and
+\texttt{check\_solutions.py}, took between $10$ and $20$ seconds when we timed them. Be careful when you change the parameters,
+because an exhaustive search grows quickly. The program above stores one entry for each of the $p^8$ tensors and forms the sums of all pairs
+of rank-one tensors. For $p=7$ it took less than a second, and for $p=11$ about $7$ seconds and $2$ gigabytes of memory. For $p=17$
+the array of ranks alone would need $7$ gigabytes. So start with the smallest case, and set a time limit before you try a larger one.
 
 You can also work without \texttt{uv}, with Python~3.12 or later and \texttt{pip}. In the folder of the repository, type
 \begin{lstlisting}[language={}]

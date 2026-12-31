@@ -133,7 +133,8 @@ intersect.
 \item \textbf{(C)} Use meet-in-the-middle over $\F_2$ to show that
   $\rk_{\F_2}M_{\langle2\rangle}\le7$ (you already know a
   decomposition) and estimate how long it would take to confirm
-  $\rk_{\F_2}M_{\langle 2\rangle}>6$ by this method.
+  $\rk_{\F_2}M_{\langle 2\rangle}>6$ by this method. (\emph{Hint:} split the known decomposition into two halves; do not search for
+  it. For the second part, bound the size of $B_3$ before you write any code. The list will not fit into the memory of an ordinary computer.)
 \end{exercises}
 
 \section{The Hardness of Rank}
@@ -439,11 +440,13 @@ geometry.
 \item \textbf{(C)} Show by elimination that $\sigma_2$ of
   $2\times2\times2$ tensors is all of $\C^8$: the elimination ideal is
   zero. (\texttt{code/check\_exercises.py} shows instead that the parametrization has
-  Jacobian rank~$8$, so its image is dense.)
+  Jacobian rank~$8$, so its image is dense. A direct call of SymPy's \texttt{groebner} with all $20$ variables did not finish in
+  $100$ seconds when we tried it, so set a time limit, or use one of the systems in Appendix~A.)
 \item \textbf{(C)} Eliminate the parameters of
   $T=\sum_{s=1}^2u_s\ot v_s\ot w_s$ for $2\times2\times3$ tensors.
   Which equations do you find, and are they flattening minors? (\texttt{code/check\_exercises.py} checks that the
-  $3\times3$ minors of the $3\times4$ flattening vanish on $\sigma_2$, and that both have dimension~$10$.)
+  $3\times3$ minors of the $3\times4$ flattening vanish on $\sigma_2$, and that both have dimension~$10$. The advice of the previous exercise
+  applies here too.)
 \end{exercises}
 
 \section{Unique Decompositions: Kruskal's Theorem}

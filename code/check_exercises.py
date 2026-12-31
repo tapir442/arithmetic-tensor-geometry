@@ -92,10 +92,14 @@ T = sp.symbols('T')
 m = sp.symbols('m', positive=True, integer=True)
 # Z(T) = exp(sum_m N_m T^m / m) with N_m = poly(q^m); compare power series.
 N = lambda k: poly.subs(q, q ** k)
-logZ = sum(N(k) * T ** k / k for k in range(1, 8))
-target = (1 - q * T) / ((1 - q ** 2 * T) * (1 - q ** 3 * T))
-diff = sp.series(sp.exp(logZ) - target, T, 0, 8).removeO()
-print('zeta function = (1-qT)/((1-q^2T)(1-q^3T)) up to T^7:', sp.simplify(diff) == 0)
+# T Z' = Z * sum_m N_m T^m gives the coefficients: k z_k = N_1 z_(k-1) + ... + N_k z_0.
+z: list[Any] = [sp.Integer(1)]
+for k in range(1, 8):
+    z.append(sp.expand(sum(N(j) * z[k - j] for j in range(1, k + 1)) / k))
+# Z = (1-qT)/((1-q^2T)(1-q^3T)) up to T^7 iff Z (1-q^2T)(1-q^3T) - (1-qT) has no terms up to T^7.
+excess = sp.Poly(sum(c * T ** k for k, c in enumerate(z)) * (1 - q ** 2 * T) * (1 - q ** 3 * T) - (1 - q * T), T)
+print('zeta function = (1-qT)/((1-q^2T)(1-q^3T)) up to T^7:',
+      all(sp.expand(excess.coeff_monomial(T ** k)) == 0 for k in range(8)))
 
 
 # 3. Waring ranks of binary cubics over F_5 and F_7 -----------------------------
