@@ -454,7 +454,8 @@ First, there may be no such sum. Since $v_i^2=v_i$ in $\F_2$, every $v^{\ot3}$ h
 tensor $W$ has $t_{112}=1$ and $t_{122}=0$. It is symmetric, but it is not a sum of symmetric rank-one tensors over $\F_2$. This condition is the only one
 (Exercise~\ref{ex:ch6-F2span}).
 
-Second, the two ranks can differ, already in format $3\times3\times3$.
+Second, the two ranks can differ. This already happens for matrices (Friedland 2016): over $\F_2$ the matrix $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ has rank $2$, but
+as a sum of matrices $vv^{\mathsf T}$ it needs all three of them, for $v=(1,0)$, $(0,1)$ and $(1,1)$. For tensors the gap can be larger.
 \begin{example}[Rank $5$, but seven symmetric terms]\label{ex:F2comon}
 Let $S$ have the entry $1$ at the six positions where $i,j,k$ are all different, and $0$ elsewhere. If $6\ne0$, its form is $6xyz$, and four cubes are enough:
 \[
@@ -472,10 +473,13 @@ $v^{\ot3}$ are linearly independent, and $S$ is a sum of them in only one way. W
 \]
 and an exhaustive search shows that four do not (\texttt{code/check\_examples.py}). So over $\F_2$ the answer to Comon's question is no, and a small tensor shows it.
 Among the symmetric $3\times3\times3$ tensors it is the only one (Exercise~\ref{ex:ch6-F2count}).
+Both numbers are known. Stavrou (2015) computed the number of symmetric terms for all symmetric $3\times3\times3$ tensors over $\F_2$, and Krishna and Makam (2021)
+proved that the rank is $5$: over $\F_2$, $S$ is the tensor of the $3\times3$ determinant.
 \end{example}
 
 Sums of this kind have a practical use. Some quantum circuits\index{quantum circuit} are described by a symmetric tensor over $\F_2$. In a standard model the least number of terms
-$v^{\ot3}$ is the number of ``T gates'' the circuit needs, and these gates are the expensive ones. For large tensors this minimum is rarely known. Luo and Yang (2026)
+$v^{\ot3}$ is the number of ``T gates'' the circuit needs, and these gates are the expensive ones. The tensor $S$ itself belongs to a
+basic gate, called CCZ, and its seven terms are the seven T gates of the standard circuit (see Mazumder 2026). For large tensors this minimum is rarely known. Luo and Yang (2026)
 \claim{} find it for a tensor of format $59\times59\times59$ from a collection of test problems: it is $95$. Their list of $95$ vectors is printed in the paper, and
 we checked that it gives the tensor. That $94$ do not suffice is the hard half. The authors report a proof in Lean, which we have not checked.
 

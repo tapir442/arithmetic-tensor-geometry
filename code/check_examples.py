@@ -212,6 +212,9 @@ one2 = {mask(*t) for t in product(vecs, repeat=3)} | {0}
 two2 = {s ^ t for s in one2 for t in one2}
 check('F_2: four terms do not give S', len(one2) == 344 and not any(S2 ^ t in two2 for t in two2))
 check('F_2: W is not a sum of cubes', all(W[0, 0, 1] != W[0, 1, 1] and v[0]*v[0]*v[1] == v[0]*v[1]*v[1] for v in product((0, 1), repeat=2)))
+sq = [np.outer(v, v) for v in ((1, 0), (0, 1), (1, 1))]
+check('F_2: the matrix (0 1; 1 0) has rank 2 and needs all three vv^T', [n for n in range(4) for c in combinations(sq, n)
+      if np.array_equal(sum(c, np.zeros((2, 2), dtype=int)) % 2, [[0, 1], [1, 0]])] == [3])
 x6, y6, z6 = symbols('x6 y6 z6')
 check('24xyz is a sum of four cubes', expand((x6+y6+z6)**3 + (x6-y6-z6)**3 + (-x6+y6-z6)**3 + (-x6-y6+z6)**3 - 24*x6*y6*z6) == 0)
 print('all checks passed')
