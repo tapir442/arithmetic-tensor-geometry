@@ -133,6 +133,16 @@ $\mathbb F_p$, exhaustive search) proves the particular statement it
 checks. A floating-point computation (numerical rank, Monte Carlo,
 alternating least squares) is evidence, not proof.
 
+## Checking the proofs and reporting errors
+
+The book has not been peer reviewed, so careful readers are welcome.
+[`reviewer-guide.md`](reviewer-guide.md) lists the proofs of Chapters 7
+and 8 that matter most, with the steps to watch.
+[`proof-checklists.md`](proof-checklists.md) has line-by-line checklists
+for three of them. Please report errors, large or small, as an
+[issue](https://github.com/tapir442/arithmetic-tensor-geometry/issues),
+or write to the address on the copyright page of the book.
+
 ## Authors and license
 
 By Martin Mayerhofer-Schöpf and Claude (an AI model made by Anthropic). This is

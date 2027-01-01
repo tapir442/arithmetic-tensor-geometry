@@ -1,12 +1,17 @@
 # Guide for an independent reader: the proofs of Chapters 7 and 8
 
 *Tensors, Fields, and Algorithms.* Not part of the book. Theorem and page numbers are the printed ones
-in the PDF of 1 January 2027 (157 pages). Page ranges include the proofs.
+in the PDF of 1 January 2027 (157 pages). Page ranges include the proofs. If your PDF has a different number of pages,
+go by the theorem numbers.
+
+**Where to find everything.** The [repository](https://github.com/tapir442/arithmetic-tensor-geometry) contains the
+[book as a PDF](Arithmetic-Tensor-Geometry.pdf), the scripts in `code/`, and the [checklists](proof-checklists.md). The
+[README](README.md) says how to run the scripts. You do not need them to check the proofs.
 
 Thank you for reading. This guide says which proofs matter most, what each one rests on, and at which step a mistake would do
 the most damage. If you have little time, read group A only.
 
-**What has been checked so far.** An AI system reread the proofs and found no gap, and the scripts in `code/` test
+**What has been checked so far.** Claude, the AI system that is also a co-author of the book, reread the proofs and found no gap, and the scripts in `code/` test
 many statements in small cases. Neither replaces a reading by a mathematician. That is what we ask of you.
 
 **What we do not ask.** The research claims of 2026 (last section) are not proved in the book. You need not referee them, only check that
@@ -56,6 +61,8 @@ Line-by-line checklists for A1, for the lemma in A2 and for the lemma in B1 are 
    and passing from B to the submatrix must not increase the norm.
 4. **Step 4.** Replacing s by (1−ε²)r needs a positive numerator, which holds because q ≥ 1 and ε < 1.
 5. **The remark after the theorem** passes from the identity matrix to products of shared indices, in words only. Is that enough?
+6. **After Cor. 8.6.6 (p. 102),** the text says that 3n/2 + o(n) bits of wire are enough. This is new since 31 December. It uses only
+   Strassen's theorem that M_⟨2⟩ has asymptotic subrank 4 (cited), not the unproved Thm. 8.6.5.
 
 ### A4. The matrix case of the adelic comparison
 1. **Jensen's inequality.** The direction, and that the average is over all r invariants, including those not divisible by p.
@@ -93,7 +100,18 @@ transfer and adelic comparison theorems of §7. Cor. 8.6.6 is proved, but only *
 - a result marked "proved here" uses one of them, or
 - the text anywhere makes a claim sound like a theorem.
 
+Two passages were added on 1 January 2027. Here we relied on the introductions of the papers and did not check their proofs. If you know the
+literature, please tell us whether the book describes it fairly:
+
+- **Comon's conjecture** (Chapter 6, exercises for §3, p. 50). The book reports counterexamples over ℂ claimed by Shitov (2024) and Lovitz (2026), both in preprints. It knows
+  Shitov's claim only through Lovitz's paper.
+- **The exponent ω = 9/4** (Chapter 8, §8, p. 107). The book says that the upper bound has been proved again by other authors, and that it knows
+  no independent proof of the lower bound.
+
 ## What to send back
 
 For each result: **correct**, **correct after a small repair**, **gap**, or **not read**. For a gap, please give the step and, if you can, the smallest
 example where it fails. Please also say which cited theorems you know to be quoted correctly. A short list is enough.
+
+Please open an [issue](https://github.com/tapir442/arithmetic-tensor-geometry/issues) in the repository, or write to the address on the
+copyright page of the book. Issues are public, so use email if you prefer a private reply. Please name the date or the number of pages of your PDF.

@@ -112,6 +112,6 @@ statement as N → ∞ cannot be tested this way.
 
 ## If you find something
 
-Note the item and the smallest case where it fails. A real gap in list 1 would affect Kruskal's theorem and Corollary 7.5.6 on
+Note the item and the smallest case where it fails. The end of [`reviewer-guide.md`](reviewer-guide.md) says where to send it. A real gap in list 1 would affect Kruskal's theorem and Corollary 7.5.6 on
 fields of definition; in list 2, NP-hardness and the remarks on rank over ℚ; in list 3, the bound ω < 2.404 and the asymptotic subrank of W. The
 first two and the bound for ω are published theorems, so there the *results* would stand even if our proof did not.
