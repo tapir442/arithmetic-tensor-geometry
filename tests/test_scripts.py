@@ -48,6 +48,18 @@ def test_check_typical_ranks() -> None:
     assert agree == total
 
 
+def test_comon() -> None:
+    # Chapter 6, exercises for Section 3: the tensor of Lovitz (2026).
+    out = run('comon.py')
+    assert 'the 18 matrices are independent: True' in out
+    assert 'their sums are a_i^2 - c^2: True' in out
+    assert 'T has format (27, 27, 27) and is symmetric: True' in out
+    assert '55 rank one terms, sum equal to T: True' in out
+    assert '56 symmetric terms, sum equal to T: True' in out
+    assert 'A contains a tensor h x h x h over C: False (27 cubic equations' in out
+    assert 'control, T0 = a_1^3, which is such a tensor: True' in out
+
+
 def test_check_ch8() -> None:
     out = run('check_ch8.py')
     assert 'T(x)T equivalent to T(+)T over R: True' in out

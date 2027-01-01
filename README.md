@@ -118,6 +118,7 @@ the same way and run `.venv/bin/python -m pytest`.
 | `check_formulas.py` | Strassen's algorithm, the hyperdeterminant, a complex decomposition |
 | `check_elimination.py` | the Segre ideal and the catalecticant by elimination (Ch. 3, 7) |
 | `check_typical_ranks.py` | real ranks of random binary cubics (Ch. 6) |
+| `comon.py` | Lovitz's tensor, a claimed counterexample to Comon's conjecture (Ch. 6, exercises for §3) |
 | `check_ch8.py` | the computations of Chapter 8 |
 | `flattenings.py` | cut ranks of tensors with any number of factors |
 | `planar_geometry.py` | the gallery of planar configurations and the triangle example (Ch. 8, §§5–6) |

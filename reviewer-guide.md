@@ -100,13 +100,14 @@ transfer and adelic comparison theorems of §7. Cor. 8.6.6 is proved, but only *
 - a result marked "proved here" uses one of them, or
 - the text anywhere makes a claim sound like a theorem.
 
-Two passages were added on 1 January 2027. Here we relied on the introductions of the papers and did not check their proofs. If you know the
+Two passages were added on 1 January 2027. If you know the
 literature, please tell us whether the book describes it fairly:
 
 - **Comon's conjecture** (Chapter 6, exercises for §3, p. 50). The book reports counterexamples over ℂ claimed by Shitov (2024) and Lovitz (2026), both in preprints. It knows
-  Shitov's claim only through Lovitz's paper.
+  Shitov's claim only through Lovitz's paper. Claude read Lovitz's proof and found no gap, and `code/comon.py` checks the two decompositions and
+  Theorem 4.2 there. What a computation cannot replace is Theorem 3.2 of that paper, in particular Lemmas 3.5 and 3.7. A second reading would help.
 - **The exponent ω = 9/4** (Chapter 8, §8, p. 107). The book says that the upper bound has been proved again by other authors, and that it knows
-  no independent proof of the lower bound.
+  no independent proof of the lower bound. Here we relied on the introductions of the papers and did not check their proofs.
 
 ## What to send back
 
