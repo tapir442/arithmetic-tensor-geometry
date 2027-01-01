@@ -106,7 +106,7 @@ literature, please tell us whether the book describes it fairly:
 - **Comon's conjecture** (Chapter 6, exercises for §3, p. 50). The book reports counterexamples over ℂ claimed by Shitov (2024) and Lovitz (2026), both in preprints. It knows
   Shitov's claim only through Lovitz's paper. Claude read Lovitz's proof and found no gap, and `code/comon.py` checks the two decompositions and
   Theorem 4.2 there. What a computation cannot replace is Theorem 3.2 of that paper, in particular Lemmas 3.5 and 3.7. A second reading would help.
-- **The exponent ω = 9/4** (Chapter 8, §8, p. 107). The book says that the upper bound has been proved again by other authors, and that it knows
+- **The exponent ω = 9/4** (Chapter 8, §8, pp. 107–109). The book says that the upper bound has been proved again by other authors, and that it knows
   no independent proof of the lower bound. It also reports Sun's contrary claim ω = 2 (p. 109). Claude read Pass's proof and found no gap, and `code/packings.py` tests its building blocks in
   small cases. The book explains the idea on pp. 107–108. A second reading would help, above all of Lemmas 3.4 and 4.2 and Theorem 4.3 of that paper. We have not checked
   the proof of Doğan, Lysikov, Sakabe and Walter.
@@ -117,4 +117,4 @@ For each result: **correct**, **correct after a small repair**, **gap**, or **no
 example where it fails. Please also say which cited theorems you know to be quoted correctly. A short list is enough.
 
 Please open an [issue](https://github.com/tapir442/arithmetic-tensor-geometry/issues) in the repository, or write to the address on the
-copyright page of the book. Issues are public, so use email if you prefer a private reply. Please name the date or the number of pages of your PDF.
+copyright page of the book. Issues are public, so use email if you prefer a private reply. Please name the version of your PDF, which is on the cover.
