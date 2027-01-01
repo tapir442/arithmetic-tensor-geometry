@@ -188,7 +188,7 @@ book.
   \node[w] (edel) at (11.45,-14.25) {Edel\\2004};
   \node[w] (al) at (11.45,-15.14) {Alon--Lubetzky\\2006};
   \node[w] (bt) at (13.35,-15.14) {Bryant--Tupper\\2014};
-  \node[w] (clp) at (15.25,-13.36) {Croot--Lev--Pach\\2016};
+  \node[w] (clp) at (15.25,-13.46) {Croot--Lev--Pach\\2016};
   \node[w] (eg) at (15.25,-14.25) {Ellenberg--Gijswijt 2016};
   \node[w] (tao) at (15.25,-15.14) {Tao\\2016};
   \node[w] (tyr) at (17.15,-13.80) {Tyrrell\\2023};
@@ -262,7 +262,7 @@ book.
   \draw[e] (clp) -- (eg);
   \draw[e] (eg) -- (tao);
   \draw[e] (tao.east) -- (16.20,-15.08) -- (16.20,-7.14) -- ([xshift=-0.55cm]gow.south);
-  \draw[e] (edel) to[bend left=12.0] (tyr);
+  \draw[e] (edel.east) -- (14.20,-13.86) -- (16.14,-13.86) -- (tyr.west);
   \draw[e] (tyr) -- (frp);
   \draw[e] (frp) -- (lu);
   \draw[e] (hars) -- (krus);
@@ -292,8 +292,8 @@ book.
   \draw[e] (oatg) -- (eto);
   \draw[e] (oatg) -- (gao);
   \draw[e] (oeg.east) -- (19.97,-10.50) -- (19.97,-12.36) -- ([yshift=0.12cm]bt26.west);
-  \draw[e] (bt) to[bend left=8.7] (bt26);
-  \draw[e] ([yshift=-0.14cm]str91.east) -- (10.50,-9.22) -- (10.50,-9.95) -- (16.90,-13.12) -- ([yshift=0.15cm]cdf.west);
+  \draw[e] (bt.east) -- (14.30,-15.04) -- (14.30,-13.04) -- (19.88,-13.04) -- ([yshift=-0.14cm]bt26.west);
+  \draw[e] ([yshift=-0.14cm]str91.east) -- (10.50,-9.22) -- (10.50,-9.95) -- (17.20,-13.32) -- ([yshift=-0.05cm]cdf.west);
   \draw[e] (str91) -- (str94);
   \draw[e] (str91) to[bend left=9] ([xshift=-0.5cm]diao.north);
   \draw[e] (str94) to[bend left=17.7] (cglvw);
