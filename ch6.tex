@@ -441,6 +441,37 @@ cubic form $f$. Here the two ranks agree over every field in which $6\ne0$: both
 That they always agree over $\C$ is Comon's conjecture, which a preprint of 2026 claims to refute. It is the subject of the last exercise for \S3. (The table is checked by
 \texttt{code/check\_examples.py}.)
 
+\subsection*{When $2=0$}\index{Waring rank!over finite fields}\index{symmetric tensor!over $\F_2$}
+This chapter assumed that $6\ne0$. Over $\F_2$ we can no longer pass to the cubic form, but we can still ask for the least number of terms $v^{\ot3}$ with
+sum $S$. Two things change.
+
+First, there may be no such sum. Since $v_i^2=v_i$ in $\F_2$, every $v^{\ot3}$ has $v_iv_iv_j=v_iv_jv_j$, so a sum of them satisfies $t_{iij}=t_{ijj}$. The
+tensor $W$ has $t_{112}=1$ and $t_{122}=0$. It is symmetric, but it is not a sum of symmetric rank-one tensors over $\F_2$.
+
+Second, the two ranks can differ, already in format $3\times3\times3$.
+\begin{example}[Rank $5$, but seven symmetric terms]\label{ex:F2comon}
+Let $S$ have the entry $1$ at the six positions where $i,j,k$ are all different, and $0$ elsewhere. If $6\ne0$, its form is $6xyz$, and four cubes are enough:
+\[
+  24xyz=(x+y+z)^3+(x-y-z)^3+(-x+y-z)^3+(-x-y+z)^3.
+\]
+Over $\F_2$ we have
+\[
+  S=\sum_{v\in\F_2^3,\ v\ne0}v^{\ot3},
+\]
+because the number of $v$ with $v_i=v_j=v_k=1$ is $1$, $2$ or $4$ if $\{i,j,k\}$ has three, two or one elements. No shorter sum exists. Every
+function on $\F_2^3$ that vanishes at $0$ is a sum of products $v_i$, $v_iv_j$ and $v_1v_2v_3$, and these products are entries of $v^{\ot3}$. So the seven tensors
+$v^{\ot3}$ are linearly independent, and $S$ is a sum of them in only one way. Without symmetry, five terms do. With $u=e_1+e_2+e_3$,
+\[
+  S=e_3\ot e_2\ot e_1+e_2\ot e_3\ot u+u\ot e_1\ot e_2+e_1\ot u\ot e_3+(e_1+e_2)\ot(e_1+e_3)\ot(e_2+e_3),
+\]
+and an exhaustive search shows that four do not (\texttt{code/check\_examples.py}). So over $\F_2$ the answer to Comon's question is no, and a small tensor shows it.
+\end{example}
+
+Sums of this kind have a practical use. Some quantum circuits\index{quantum circuit} are described by a symmetric tensor over $\F_2$. In a standard model the least number of terms
+$v^{\ot3}$ is the number of ``T gates'' the circuit needs, and these gates are the expensive ones. For large tensors this minimum is rarely known. Luo and Yang (2026)
+\claim{} find it for a tensor of format $59\times59\times59$ from a collection of test problems: it is $95$. Their list of $95$ vectors is printed in the paper, and
+we checked that it gives the tensor. That $94$ do not suffice is the hard half. The authors report a proof in Lean, which we have not checked.
+
 \section*{Summary}
 \begin{itemize}
 \item Symmetric tensors correspond to forms, and symmetric rank to Waring rank: the
@@ -452,6 +483,8 @@ That they always agree over $\C$ is Comon's conjecture, which a preprint of 2026
   Over $\R$ the real roots matter: a form of degree $d$ with $d$ distinct real roots has real
   rank $d$, and a real cubic has rank $2$ or $3$ according to whether it has one or three real roots.
 \item Border rank of forms is read off from the ranks of catalecticants.
+\item Over $\F_2$ a symmetric tensor need not be a sum of symmetric rank-one tensors, and if it is, it may need more of them than its rank
+  (Example~\ref{ex:F2comon}).
 \end{itemize}
 \noindent\emph{Next.} For binary forms, and for $2\times2\times2$ tensors, we can compute the rank over every field we have met. Does this
 continue? Chapter~7 asks how rank can be \emph{computed} in general, and why this is hard.

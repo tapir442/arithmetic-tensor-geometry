@@ -3,12 +3,12 @@
 # Released under the MIT License; full text in the file LICENSE-CODE.
 
 """Checks the computable claims in the 'Examples and counterexamples' lists."""
-from collections.abc import Callable, Sequence
-from itertools import product, starmap
+from collections.abc import Callable, Iterable, Sequence
+from itertools import combinations, permutations, product, starmap
 from math import comb
 from typing import Any
 import numpy as np
-from sympy import Matrix, Rational, symbols
+from sympy import Matrix, Rational, expand, symbols
 from rank222 import rank222, hyperdet
 
 type Vector = Sequence[Any] | np.ndarray
@@ -192,4 +192,26 @@ def waring(f: Sequence[int], p: int) -> int:    # Waring rank over F_p of a cubi
     return 3 if any(minus(minus(f, g), h) in cubes for g in cubes for h in cubes) else 4
 check('table: Waring ranks over F_p', all(waring((0, 3, 0, 0), p) == 3
       and waring((1, 0, -3, 0), p) == (2 if p % 4 == 1 else 3) for p in (5, 7, 11, 13)))
+
+# Chapter 6, "When 2=0": tensors over F_2 as bit masks, so that addition is xor
+vecs = [v for v in product((0, 1), repeat=3) if any(v)]
+def mask(a: Sequence[int], b: Sequence[int], c: Sequence[int]) -> int:
+    return sum(1 << (9*i + 3*j + k) for i in range(3) for j in range(3) for k in range(3) if a[i] & b[j] & c[k])
+S2 = sum(1 << (9*i + 3*j + k) for i, j, k in permutations(range(3)))
+def total(masks: Iterable[int]) -> int:
+    t = 0
+    for m in masks: t ^= m
+    return t
+sym = [mask(v, v, v) for v in vecs]
+check('F_2: only the sum of all seven cubes gives S',
+      [n for n in range(8) for c in combinations(sym, n) if total(c) == S2] == [7])
+u, e1, e2, e3 = (1, 1, 1), (1, 0, 0), (0, 1, 0), (0, 0, 1)
+check('F_2: five terms give S', total(mask(*t) for t in ((e3, e2, e1), (e2, e3, u), (u, e1, e2), (e1, u, e3),
+      ((1, 1, 0), (1, 0, 1), (0, 1, 1)))) == S2)
+one2 = {mask(*t) for t in product(vecs, repeat=3)} | {0}
+two2 = {s ^ t for s in one2 for t in one2}
+check('F_2: four terms do not give S', len(one2) == 344 and not any(S2 ^ t in two2 for t in two2))
+check('F_2: W is not a sum of cubes', all(W[0, 0, 1] != W[0, 1, 1] and v[0]*v[0]*v[1] == v[0]*v[1]*v[1] for v in product((0, 1), repeat=2)))
+x6, y6, z6 = symbols('x6 y6 z6')
+check('24xyz is a sum of four cubes', expand((x6+y6+z6)**3 + (x6-y6-z6)**3 + (-x6+y6-z6)**3 + (-x6-y6+z6)**3 - 24*x6*y6*z6) == 0)
 print('all checks passed')
