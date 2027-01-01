@@ -1,6 +1,6 @@
 [project]
 name = "arithmetic-tensor-geometry"
-version = "0.9.1"
+version = "0.9.2"
 description = "Computations for the book Tensors, Fields, and Algorithms"
 readme = "README.md"
 license = "MIT"

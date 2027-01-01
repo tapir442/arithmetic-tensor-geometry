@@ -1,7 +1,7 @@
 # Guide for an independent reader: the proofs of Chapters 7 and 8
 
 *Tensors, Fields, and Algorithms.* Not part of the book. Theorem and page numbers are the printed ones
-in version 0.9.1+, the PDF of 1 January 2027 (162 pages); in version 0.9.1 itself (159 pages), Chapters 7 and 8 stand one page earlier. Page ranges include the proofs. If your PDF has a different number of pages,
+in version 0.9.2, the PDF of 1 January 2027 (162 pages); in versions 0.9 and 0.9.1 (159 pages), Chapters 7 and 8 stand one page earlier. Page ranges include the proofs. If your PDF has a different number of pages,
 go by the theorem numbers.
 
 **Where to find everything.** The [repository](https://github.com/tapir442/arithmetic-tensor-geometry) contains the
