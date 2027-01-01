@@ -2,7 +2,7 @@
 
 *An Introduction to Arithmetic Tensor Geometry for Undergraduates*
 
-**Work in progress, version 0.9 (January 2027).** Content and numbering may still change.
+**Work in progress, version 0.9.1 (January 2027).** Content and numbering may still change.
 
 A matrix has one rank, whatever field you compute it over. A tensor does
 not. The $2\times2\times2$ array with slices
@@ -18,6 +18,8 @@ The built PDF is committed as
 [`Arithmetic-Tensor-Geometry.pdf`](Arithmetic-Tensor-Geometry.pdf).
 It changes with the book. Numbered versions stay available on the
 [releases page](https://github.com/tapir442/arithmetic-tensor-geometry/releases).
+A plus sign after the number, as in 0.9.1+, marks a PDF that has changed
+since that version.
 
 ## Contents
 
