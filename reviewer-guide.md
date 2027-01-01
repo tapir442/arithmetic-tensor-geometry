@@ -1,7 +1,7 @@
 # Guide for an independent reader: the proofs of Chapters 7 and 8
 
 *Tensors, Fields, and Algorithms.* Not part of the book. Theorem and page numbers are the printed ones
-in the PDF of 31 December 2026.
+in the PDF of 1 January 2027 (156 pages). Page ranges include the proofs.
 
 Thank you for reading. This guide says which proofs matter most, what each one rests on, and at which step a mistake would do
 the most damage. If you have little time, read group A only.
@@ -16,15 +16,15 @@ no proved result uses them.
 
 | | Result | Page | Rests on | If the proof fails |
 |---|---|---|---|---|
-| **A1** | Prop. 7.3.1, Lemma 7.3.2, Thm. 7.3.3, Cor. 7.3.4: rank is as hard as solving equations | 54–57 | NP-completeness of 3-colouring (cited), for the corollary only | The theorem is published (Shitov; Schaefer–Štefankovič), so the result stands, but not our proof |
-| **A2** | Lemma 7.5.4, Thm. 7.5.5, Thm. 7.5.3: Kruskal by splitting | 60–62 | nothing beyond linear algebra | Same: Kruskal and Lovitz–Petrov are published. Cor. 7.5.6 on fields of definition uses it |
-| **A3** | Thm. 8.6.4: rank under two errors | 98 | nothing beyond linear algebra | **The source is an unrefereed preprint**, so our proof is the main support |
-| **A4** | Prop. 8.7.2: the matrix case of the adelic comparison | 102 | Smith normal form, Hadamard's inequality | **As for A3** |
-| **B1** | Lemma 8.4.3, Thm. 8.4.5: hashing and the laser method | 82–83 | Salem–Spencer (cited); Thm. 8.4.2 | Classical results; ω < 2.404 stands |
-| **B2** | Thms. 8.3.8, 8.4.2, 8.4.8: additivity, tau theorem, barrier | 79–85 | Strassen's duality theorem 8.3.2 (cited) | Published results |
-| **B3** | Props. 8.5.2–8.5.4: cut ranks and the geometric cost | 91–92 | nothing beyond basic probability | The comparison with cut ranks in §6 loses its basis |
-| **C** | Prop. 8.3.4, Cor. 8.3.5: moment polytopes | 76–77 | convexity of the moment polytope (cited) | Only the bounds for W and G are affected |
-| **C** | Prop. 8.4.13, Thm. 8.4.14: slice rank and cap sets | 87–88 | nothing | Classical result |
+| **A1** | Prop. 7.3.1, Lemma 7.3.2, Thm. 7.3.3, Cor. 7.3.4: rank is as hard as solving equations | 55–58 | NP-completeness of 3-colouring (cited), for the corollary only | The theorem is published (Shitov; Schaefer–Štefankovič), so the result stands, but not our proof |
+| **A2** | Lemma 7.5.4, Thm. 7.5.5, Thm. 7.5.3: Kruskal by splitting | 61–63 | nothing beyond linear algebra | Same: Kruskal and Lovitz–Petrov are published. Cor. 7.5.6 on fields of definition uses it |
+| **A3** | Thm. 8.6.4: rank under two errors | 100–101 | nothing beyond linear algebra | **The source is an unrefereed preprint**, so our proof is the main support |
+| **A4** | Prop. 8.7.2: the matrix case of the adelic comparison | 104–105 | Smith normal form, Hadamard's inequality | **As for A3** |
+| **B1** | Lemma 8.4.3, Thm. 8.4.5: hashing and the laser method | 84–85 | Salem–Spencer (cited); Thm. 8.4.2 | Classical results; ω < 2.404 stands |
+| **B2** | Thms. 8.3.8, 8.4.2, 8.4.8: additivity, tau theorem, barrier | 81–87 | Strassen's duality theorem 8.3.2 (cited) | Published results |
+| **B3** | Props. 8.5.2–8.5.4: cut ranks and the geometric cost | 93–95 | nothing beyond basic probability | The comparison with cut ranks in §6 loses its basis |
+| **C** | Prop. 8.3.4, Cor. 8.3.5: moment polytopes | 78–79 | convexity of the moment polytope (cited) | Only the bounds for W and G are affected |
+| **C** | Prop. 8.4.13, Thm. 8.4.14: slice rank and cap sets | 89–90 | nothing | Classical result |
 
 A3 and A4 come early although they are short, because no refereed paper stands behind them.
 
