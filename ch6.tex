@@ -394,6 +394,11 @@ In Chapter~7 we recover this cubic by elimination.
   quadratic factor splits exactly when $-3$ is a square. Which elements of $\F_5$ and of $\F_7$ are
   cubes, and is $-3$ a square there? Finally, count the cubics of each type.)
 \item \textbf{(E)} Apolarity turns the search for linear forms into a kernel computation followed by root finding. Explain which of the two steps depends on the field, and use this to explain the examples of \S3.
+\item\sol{ch6-F2span}(Uses ``When $2=0$'' at the end of the chapter.) Show that a symmetric $n\times n\times n$ tensor over $\F_2$ is a sum of tensors
+  $v^{\ot3}$ with $v\in\F_2^n$ exactly when $t_{iij}=t_{ijj}$ for all $i,j$. (\emph{Hint:} for a set $B$ of one, two or three indices, add up $v^{\ot3}$ over all
+  nonzero $v$ whose ones lie in $B$. Where are the entries $1$?)
+\item\sol{ch6-F2count}\textbf{(C)} For $n=3$ there are $128$ tensors as in the previous exercise. For each of them compare the least number of terms $v^{\ot3}$ with the rank
+  over $\F_2$. How often do they differ?
 \item \textbf{(R)} Comon's conjecture asks whether the rank of a symmetric tensor over $\C$ always equals its Waring rank. Shitov (2018) proposed a counterexample, but an erratum (2024) reports an error that Shitov found in the proof and that is not known to be correctable. Over $\R$ the answer is no: Wang and Seigal (2023) found a counterexample of order $6$. For cubics, Shitov (2024) claims in a preprint that counterexamples exist over every infinite field of characteristic other than $2$ and $3$, without giving their size; we know this claim only from the paper of Lovitz (2026). Lovitz claims an explicit symmetric $27\times27\times27$ tensor with rational entries that has rank $55$ and Waring rank $56$, both over $\Q$, over $\R$ and over $\C$. This is a preprint, not yet refereed; if it is right, the conjecture is false. The script \texttt{code/comon.py} rebuilds the tensor, confirms its decompositions into $55$ rank-one terms and into $56$ symmetric ones, and confirms the property on which the proof of the lower bounds rests (Theorem~4.2 there). Claude, one of the authors of this book, read that proof and found no gap; no mathematician has checked it for us. Two further preprints of 2026 settle special cases. Han, Ju, Kim, Kim and Sim prove the conjecture for the elementary symmetric polynomials, and find that the permanent tensor of $(\C^n)^{\ot n}$ has rank $2^{n-1}$. Jianze Li proves that for cubics the Waring rank equals the rank with summands $a\ot a\ot b$ on a dense open set. Find out the current status of the conjecture, and write a page on why lower bounds for the Waring rank are harder to prove than upper bounds.
 \end{exercises}
 
@@ -446,7 +451,8 @@ This chapter assumed that $6\ne0$. Over $\F_2$ we can no longer pass to the cubi
 sum $S$. Two things change.
 
 First, there may be no such sum. Since $v_i^2=v_i$ in $\F_2$, every $v^{\ot3}$ has $v_iv_iv_j=v_iv_jv_j$, so a sum of them satisfies $t_{iij}=t_{ijj}$. The
-tensor $W$ has $t_{112}=1$ and $t_{122}=0$. It is symmetric, but it is not a sum of symmetric rank-one tensors over $\F_2$.
+tensor $W$ has $t_{112}=1$ and $t_{122}=0$. It is symmetric, but it is not a sum of symmetric rank-one tensors over $\F_2$. This condition is the only one
+(Exercise~\ref{ex:ch6-F2span}).
 
 Second, the two ranks can differ, already in format $3\times3\times3$.
 \begin{example}[Rank $5$, but seven symmetric terms]\label{ex:F2comon}
@@ -465,6 +471,7 @@ $v^{\ot3}$ are linearly independent, and $S$ is a sum of them in only one way. W
   S=e_3\ot e_2\ot e_1+e_2\ot e_3\ot u+u\ot e_1\ot e_2+e_1\ot u\ot e_3+(e_1+e_2)\ot(e_1+e_3)\ot(e_2+e_3),
 \]
 and an exhaustive search shows that four do not (\texttt{code/check\_examples.py}). So over $\F_2$ the answer to Comon's question is no, and a small tensor shows it.
+Among the symmetric $3\times3\times3$ tensors it is the only one (Exercise~\ref{ex:ch6-F2count}).
 \end{example}
 
 Sums of this kind have a practical use. Some quantum circuits\index{quantum circuit} are described by a symmetric tensor over $\F_2$. In a standard model the least number of terms

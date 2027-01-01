@@ -395,6 +395,34 @@ def ch6() -> None:
                 ok &= expected[p][ftype(f)] == v
     check("6.3.7 the table of Example 6.3.3: ranks by type over F_5, F_7; (p+1 choose 2)(p-1)^2 cubics of rank 2", ok)
 
+    # Symmetric tensors over F_2, as bit masks: addition is xor.
+    def mask(a: Sequence[int], b: Sequence[int], c: Sequence[int]) -> int:
+        return sum(1 << (9*i + 3*j + k) for i, j, k in product(range(3), repeat=3) if a[i] & b[j] & c[k])
+    def xor(ms: Sequence[int]) -> int:
+        s = 0
+        for m in ms: s ^= m
+        return s
+    vecs = [v for v in product((0, 1), repeat=3) if any(v)]
+    cubes2 = [mask(v, v, v) for v in vecs]
+    sums = {xor(c): r for r in range(8) for c in combinations(cubes2, r)}
+    sets = [s for r in (1, 2, 3) for s in combinations(range(3), r)]
+    cond = {sum(1 << (9*i + 3*j + k) for i, j, k in product(range(3), repeat=3) if tuple(sorted({i, j, k})) in chosen)
+            for r in range(8) for chosen in combinations(sets, r)}
+    check("6.3.9 over F_2, n=3: the sums of cubes are exactly the 128 tensors with t_iij = t_ijj", len(cond) == 128 and set(sums) == cond)
+    one = {mask(*t) for t in product(vecs, repeat=3)} | {0}
+    two = {s ^ t for s in one for t in one}
+    def at_most(T: int, r: int) -> bool:    # rank over F_2 at most r, for 0 <= r <= 5
+        if r == 0: return T == 0
+        if r == 1: return T in one
+        if r == 2: return T in two
+        if r == 3: return any(T ^ s in two for s in one)
+        if r == 4: return any(T ^ s in two for s in two)
+        return any(T ^ s ^ t in two for s in one for t in two)
+    # Six cubes are enough to look at (fewer could be extended to six), and by symmetry one choice of six (see the solution).
+    six, seven = xor(cubes2[1:]), xor(cubes2)
+    check("6.3.10 over F_2, n=3: only the sum of all seven cubes has smaller rank, namely 5",
+          not at_most(six, 5) and at_most(seven, 5) and not at_most(seven, 4))
+
 
 # ---------- Chapter 7 ---------------------------------------------------------------------
 def krank(A: IntMatrix | Matrix) -> int:

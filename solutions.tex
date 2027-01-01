@@ -260,6 +260,26 @@ $\theta^5$ and $\theta^{25}$, because its coefficients lie in $\F_5$. A M\"obius
 three distinct fixed points is the identity, so the orbit of $\theta$ has $120$ elements and the
 action is transitive.
 
+\solution{ch6-F2span}
+The condition is necessary, as shown in the text. Conversely, for a nonempty set $B$ of indices let $S_B=\sum v^{\ot3}$, where $v$ runs over the nonzero vectors
+whose ones lie in $B$. The entry of $S_B$ at $(i,j,k)$ is the number of such $v$ with $v_i=v_j=v_k=1$, modulo $2$. If $\{i,j,k\}$ is not contained in $B$, there
+are none. Otherwise the other coordinates in $B$ are free, and the number is $2^{|B|-|\{i,j,k\}|}$. This is odd exactly when $\{i,j,k\}=B$. So for
+$|B|\le3$ the tensor $S_B$ has the entry $1$ exactly where the set of indices is $B$.
+
+Now let $T$ be symmetric with $t_{iij}=t_{ijj}$. Then $t_{ijk}$ depends only on the set $\{i,j,k\}$: by symmetry the order does not matter, and for two different indices
+the condition says that it does not matter which one is repeated. So $T$ is the sum of the $S_B$ over all sets $B$ on which its entry is $1$, and each
+$S_B$ is a sum of tensors $v^{\ot3}$.
+
+\solution{ch6-F2count}
+Only once, for the tensor $S$ of Example~\ref{ex:F2comon}. By the previous exercise there is one tensor for every choice of entries on the seven nonempty subsets of
+$\{1,2,3\}$, which gives $2^7=128$. By the example the seven tensors $v^{\ot3}$ with $v\ne0$ are linearly independent, so each of the $128$ tensors is a sum of them
+in exactly one way, and the number of terms is $m$ for $\binom7m$ of them. The rank is at most $m$.
+
+For $m\le6$ it equals $m$. If a sum of $m$ of the terms had smaller rank, we could add further terms until there are six, and the result would have rank at most $5$. So it
+suffices to look at $m=6$, that is, at $S$ without one term $v^{\ot3}$. Invertible matrices over $\F_2$ permute the seven vectors, so they fix $S$, and they can move any $v$
+to any other. So one of these tensors stands for all seven, and an exhaustive search shows that its rank is not $5$ or less. For $m=7$ the rank is $5$ by the example. So leaving out any one of the seven terms of $S$ gives a tensor of rank $6$, larger than the rank of $S$ itself.
+
+
 \section*{Chapter 7}
 
 \solution{ch7-np}
