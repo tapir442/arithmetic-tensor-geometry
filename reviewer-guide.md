@@ -51,8 +51,10 @@ Line-by-line checklists for A1, for the lemma in A2 and for the lemma in B1 are 
 1. **Step 1.** For v in ker B, Ev = v. Then dim ker B = ‖EΠ‖² ≤ ‖E‖². The matrix E need not be symmetric.
 2. **Step 2, the expansion.** Terms with more than R = rk Z rows from Z vanish. The others are integer multiples of 2^(q(s−j)−bj) with
    j ≤ R. The smallest exponent must be the one at j = R.
-3. **Step 3.** The submatrix of the identity has norm at most √s, also when its rows and columns have different indices.
-4. **Step 4.** Replacing r/s by 1/(1−ε²) and s by (1−ε²)r must both go in the right direction. The second needs a numerator ≥ 0.
+   *Steps 3 and 4 were sharpened on 1 January 2027, after Feng (2026). The PDF of 31 December has an older version.*
+3. **Step 3.** With P the projection onto the orthogonal complement of ker B, is ‖E‖² = (r−s) + ‖P−B‖²? Then ‖P−B‖² ≤ ε²s needs s ≤ r,
+   and passing from B to the submatrix must not increase the norm.
+4. **Step 4.** Replacing s by (1−ε²)r needs a positive numerator, which holds because q ≥ 1 and ε < 1.
 5. **The remark after the theorem** passes from the identity matrix to products of shared indices, in words only. Is that enough?
 
 ### A4. The matrix case of the adelic comparison

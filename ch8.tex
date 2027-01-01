@@ -2348,7 +2348,7 @@ with integers $b\ge0$, $q\ge1$, and $0\le\varepsilon<1$, where $\|\cdot\|_F$
 is the Frobenius (entrywise Euclidean) norm. Then
 \[
   \rk Z\ \ge\ (1-\varepsilon^2)\,r\cdot
-  \frac{q-\log_2\bigl(1+\varepsilon/\sqrt{1-\varepsilon^2}\bigr)}{q+b}.
+  \frac{q-\log_2(1+\varepsilon)}{q+b}.
 \]
 \end{theorem}
 
@@ -2376,24 +2376,29 @@ integer multiple of $2^{q(s-j)-bj}\in2^{q(s-R)-bR}\Z$. Since $D\ne0$,
   |D|\ge2^{q(s-R)-bR}.
 \]
 
-\emph{Step 3: the same minor is not large.} The submatrix is
-$\Iid'-E'$, where $\Iid'$ is the corresponding submatrix of $\Iid_r$, so
-$\|\Iid'\|_F\le\sqrt s$ and $\|E'\|_F\le\varepsilon\sqrt r$. If
-$\sigma_1,\dots,\sigma_s$ are its singular values, the
+\emph{Step 3: the same minor is not large.} Let $P=\Iid-\Pi$ be the
+orthogonal projection onto $(\ker B)^\perp$, and compute $\|E\|_F^2$ in an orthonormal
+basis adapted to $\ker B$ and $(\ker B)^\perp$. On $\ker B$ the matrix $E=\Iid-B$ is the
+identity and $P-B$ is $0$. On $(\ker B)^\perp$ the matrices $E$ and $P-B$ agree. So
+$\|E\|_F^2=(r-s)+\|P-B\|_F^2$, and
+\[
+  \|P-B\|_F^2\le\varepsilon^2r-(r-s)=s-(1-\varepsilon^2)r\le\varepsilon^2s,
+\]
+because $r\ge s$. Since $\|P\|_F=\sqrt s$, we get $\|B\|_F\le(1+\varepsilon)\sqrt s$, and the
+submatrix has no larger norm. If $\sigma_1,\dots,\sigma_s$ are its singular values, the
 arithmetic--geometric mean inequality gives
 \[
   |D|=\prod\sigma_i\le\Bigl(\tfrac1s\textstyle\sum\sigma_i^2\Bigr)^{s/2}
-  =\Bigl(\tfrac{\|\Iid'-E'\|_F}{\sqrt s}\Bigr)^s\le
-  \bigl(1+\varepsilon\sqrt{r/s}\bigr)^s.
+  \le(1+\varepsilon)^s.
 \]
 
 \emph{Step 4: compare.} Taking $\log_2$,
-$q(s-R)-bR\le s\log_2(1+\varepsilon\sqrt{r/s})$, that is,
+$q(s-R)-bR\le s\log_2(1+\varepsilon)$, that is,
 \[
-  R\ge s\,\frac{q-\log_2(1+\varepsilon\sqrt{r/s})}{q+b}.
+  R\ge s\,\frac{q-\log_2(1+\varepsilon)}{q+b}.
 \]
-Finally $r/s\le1/(1-\varepsilon^2)$ by Step 1, and $s\ge(1-\varepsilon^2)r$.
-If the numerator is negative, the bound is trivial.
+The numerator is positive, because $q\ge1>\log_2(1+\varepsilon)$. So we may
+replace $s$ by its lower bound $(1-\varepsilon^2)r$ from Step~1.
 \end{proof}
 
 \begin{remark}
@@ -2407,8 +2412,11 @@ For a product of shared indices on $S$, each flattening is,
 after deleting zero rows and columns, an all-ones matrix tensored with
 $\Iid_r$. So it consists of disjoint copies of $\Iid_r$. On at least one
 of these blocks the relative error is at most the average one, and the
-theorem applies to that block. This gives the version of the preprint
-(Theorem~2.1 there).
+theorem applies to that block. This is the setting of the preprint
+(Theorem~2.1 there). The preprint compares the submatrix in Step~3 with a submatrix of $\Iid_r$ and
+obtains $\log_2(1+\varepsilon/\sqrt{1-\varepsilon^2})$ in place of $\log_2(1+\varepsilon)$. For $q=1$
+that bound says nothing when $\varepsilon\ge1/\sqrt2$. The comparison with the projection $P$,
+and with it the sharper bound, is due to Feng (2026, \S4.3).
 \end{remark}
 
 The ratio $b/q$ really matters (Exercise~2). Gao (2026) turns the question
@@ -2476,6 +2484,12 @@ of wire capacity in some summand}, even when we allow both kinds of
 error. The cut ranks alone would only give $n-o(n)$. The cut
 $\{a\}\mid\{b,c\}$ forces some summand to carry about $n$ bits on the two
 wires at $a$, but the other two cuts may be served by other summands.
+
+The number $3n/2$ is the right one, and this half needs no claim. Three wires of dimension
+$2^k$ around the triangle form $M_{\langle2\rangle}^{\ot k}$ and cost $3k$ bits. By Strassen's theorem
+$\widetilde{\operatorname Q}(M_{\langle2\rangle})=4$ (\S4), they restrict to a shared index of
+$2k-o(k)$ bits. So $3n/2+o(n)$ bits of wire are enough to share $n$ bits exactly. Feng (2026, \S3.5)
+explains how the three points do it, with the progression-free sets of Salem and Spencer.
 
 \begin{exercises}
 \item Deduce from Theorem~\ref{thm:tworank} that if $Z\in\Z^{r\times
@@ -2780,7 +2794,8 @@ chapter (checked 1 January 2027). All of it consists of preprints, none refereed
 \item \emph{A reformulation.} Bryant and Tupper (2026) restate the Euclidean theory with
   diversities (\S5).
 \item \emph{Rank under two errors.} Gao (2026) studies the approximation
-  problem behind Theorem~\ref{thm:tworank} (\S6).
+  problem behind Theorem~\ref{thm:tworank} (\S6). Feng (2026), a long introduction to the framework that
+  starts from three people who share a bit, sharpens the bound of that theorem.
 \item \emph{Conditional uses.} Some preprints already build on the
   claims. Jin and Vassilevska Williams (2026) state the running time of
   an algorithm as $n^{9/4+o(1)}$, taking $\omega=9/4$ from the preprints.
@@ -2840,7 +2855,7 @@ Here & Source & Number there\\
 \midrule
 Theorem~\ref{thm:planar} & ATG, building on EG & ATG, Thm.~1.1; EG, Thms.~1.1, 5.3\\
 Theorem~\ref{thm:twoerror} & ATG & ATG, Thm.~1.1\\
-Theorem~\ref{thm:tworank} & ATG & ATG, Thm.~2.1\\
+Theorem~\ref{thm:tworank} & ATG; Feng (2026), v1 & ATG, Thm.~2.1; Feng, \S4.3\\
 Field extension, \S2 & Strassen 1988; ATG & Thm.~3.10; Prop.~3.1\\
 Transfer theorems, \S7 & ATG & ATG, Thms.~16.4, 16.7\\
 Adelic comparison, \S7 & AC; SAC & AC, Thms.~A.1, H.1; SAC, Thm.~1.3\\

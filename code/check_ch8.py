@@ -89,6 +89,20 @@ for q in (1, 3, 8):
     E = eye(2) - Z - G
     print('q=%d rank Z=%d, |E|_F=%s' % (q, Z.rank(), sqrt(sum(x**2 for x in E))))
 
+#    Random instances of the theorem: the rank of Z is never below (1-e^2) r (q-log2(1+e))/(q+b).
+rng = np.random.default_rng(1)
+cases = violations = 0
+for _ in range(5000):
+    r, q, b = int(rng.integers(1, 7)), int(rng.integers(1, 4)), int(rng.integers(0, 4))
+    k = int(rng.integers(0, r + 1))
+    Zn = rng.integers(-2, 3, (r, k)) @ rng.integers(-4, 5, (k, r)) / 2**b
+    Gn = 2**q * np.round((np.eye(r) - Zn) / 2**q)
+    eps = np.linalg.norm(np.eye(r) - Zn - Gn) / sqrt(r)
+    if eps < 1:
+        cases += 1
+        violations += np.linalg.matrix_rank(Zn) < (1 - eps**2) * r * (q - log2(1 + eps)) / (q + b) - 1e-9
+print('rank under two errors: %d random cases, %d violations' % (cases, violations))
+
 # 7. Numerical evidence: W (x) W (Kronecker, 4x4x4) has a real 7-term decomposition
 #    with bounded factors, while 6 terms only give approximations (border rank 4).
 def als(T: np.ndarray, r: int, seed: int, it: int = 3000) -> tuple[float, float]:
