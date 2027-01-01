@@ -2,7 +2,7 @@
 
 *An Introduction to Arithmetic Tensor Geometry for Undergraduates*
 
-**Work in progress.** Content and numbering may still change.
+**Work in progress, version 0.9 (January 2027).** Content and numbering may still change.
 
 A matrix has one rank, whatever field you compute it over. A tensor does
 not. The $2\times2\times2$ array with slices
@@ -143,7 +143,8 @@ and 8 that matter most, with the steps to watch.
 [`proof-checklists.md`](proof-checklists.md) has line-by-line checklists
 for three of them. Please report errors, large or small, as an
 [issue](https://github.com/tapir442/arithmetic-tensor-geometry/issues),
-or write to the address on the copyright page of the book.
+or write to the address on the copyright page of the book. Please name the
+version, which is on the cover.
 
 ## Authors and license
 

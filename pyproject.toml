@@ -1,6 +1,6 @@
 [project]
 name = "arithmetic-tensor-geometry"
-version = "0.1.0"
+version = "0.9.0"
 description = "Computations for the book Tensors, Fields, and Algorithms"
 readme = "README.md"
 requires-python = ">=3.12"

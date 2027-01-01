@@ -2831,6 +2831,12 @@ The paper looks at a \emph{tripod} instead, three arms of length $1$ that meet i
 that $D$ is at least $3-\frac13=\frac83$. If $D=\frac83$ occurs, we get $\omega\ge6/\frac83=\frac94$. Its main work is to show
 that $\omega<9/4$ leads to a contradiction when no such tripod exists.
 
+The exponent also measures how well wires can share a bit. By the end of \S6, three wires of $k$ bits each make a shared index of $2k-o(k)$ bits, so
+$D\le p/2$ for every spectral point. By Strassen's duality (Theorem~\ref{thm:duality}), $\omega$ is the largest value of $p/D$. So the shared bit costs as much as the
+cheapest wires that make it, $D=p/2$ for all spectral points, exactly when $\omega=2$. In general the largest relative gap between $D$ and $p/2$ is
+$1-\frac2\omega$, and for $\omega=\frac94$ this is $\frac19$. According to OpenAI's paper the tripod attains it: there the wires cost $3$ and the shared bit $\frac83$.
+This way of putting it is due to Torrente-Luj\'an (2026). Only the value $\frac94$ and the tripod are claims here; the rest follows from Strassen's theorems.
+
 How far can this be trusted? The paper has $111$ pages and uses results of two more unrefereed preprints of OpenAI, one of them the
 paper on Euclidean geometry from the timeline above. Claude read the deduction of the theorem from its two main estimates and the computation with the tripod, and found no gap there. We have not
 checked the long proof of the compression or the results taken from the other preprints. The repository also contains a proof in Lean whose final statement is
