@@ -2771,8 +2771,8 @@ these proofs ourselves. Second, specialists have begun to use the results. Vrana
 and Zuiddam, in the preprint behind Theorem~\ref{thm:connected}, cite the
 upper bound $\omega\le9/4$ as a result of 2026. Others have proved this half again, starting from the same
 identities for the multiplication of polynomials. Pass (2026) constructs explicit algorithms, and Do\u{g}an, Lysikov, Sakabe
-and Walter (2026) work over every field and add their own formal proof in Lean. Both are preprints. The lower bound
-$\omega\ge9/4$ rests on the Euclidean theory of \S\S5--6, and we know of no independent proof. Some formalizations
+and Walter (2026) work over every field and add their own formal proof in Lean. Both are preprints. For the lower bound
+$\omega\ge9/4$ we know of no independent proof; more on it below. Some formalizations
 have also been replayed by independent mathematicians. Those who did so
 cautioned that a proof that compiles does not establish that the formal
 statements match the claims in the papers. None of this replaces a
@@ -2801,11 +2801,44 @@ a scheme like Strassen's. Recursion then gives, for every $c\ge2$,
   \omega\le\frac32\cdot\frac{\log(1+\frac3{c-1})}{\log(1+\frac2c)},\qquad\text{and the right side tends to}\quad
   \frac32\cdot\frac32=\frac94\quad\text{as }c\to\infty.
 \]
-For $c=100$ it is already below $2.262$. The matrices for which such a scheme wins are far too large for any computer.
+For $c=100$ it is already below $2.262$.
 
-What has been checked? The script \texttt{code/packings.py} tests the identity above, its use in two variables and the interpolation step in small cases. Claude,
-one of the authors of this book, read the whole proof and found no gap. No mathematician has checked it for us, and it remains an unrefereed preprint.
-It covers fields of characteristic $0$.
+What has been checked? Claude, one of the authors of this book, read the whole proof and found no gap. No mathematician has checked it for us, and it
+remains an unrefereed preprint. It covers fields of characteristic $0$. The script \texttt{code/packings.py} tests the identity above, its use in two
+variables and the interpolation step. It is worth saying what such a script can and cannot show.
+\begin{itemize}
+\item \emph{It tests small cases only.} The lengths $a$ and $b$ are at most $4$, and there are at most two variables. The proof needs every length and a large
+  number of variables. That the steps hold in general follows from the argument, not from the tests.
+\item \emph{It tests random inputs.} The arithmetic is exact, and both sides are bilinear in the inputs. So a false identity would almost surely be noticed,
+  but this is strong evidence and not a proof. As a control, the script also breaks the condition on $c$, and then every test fails, as it should.
+\item \emph{It does not test the last steps.} The tensor product over the three matrix dimensions, the recursion and the removal of $\varepsilon$ are checked
+  by reading only. For the exponent the script just evaluates the formula above.
+\item \emph{It multiplies no matrices.} It could not: to get below the exponent $2.371$ with the estimates of this proof, the size of the matrices must be a number
+  with more than $8000$ digits. The result is about the exponent and not about practice.
+\item \emph{It says nothing about the lower bound.} If every test passes, $\omega$ could still be $2$. The claim $\omega\ge9/4$ needs a different proof,
+  to which we turn next.
+\end{itemize}
+
+\subsection*{The lower bound $\omega\ge9/4$}\index{matrix multiplication!exponent}\index{tripod}
+This half \claim{} has a paper of its own, \emph{The matrix multiplication exponent is nine fourths} (OpenAI, November 2026). It argues by contradiction. If
+$\omega<9/4$, then tensor networks could be compressed again and again. A simple task, to test for many lists at once whether the entries of each list are
+distinct, would become cheaper than a separate lower bound allows.
+
+Where does $9/4$ come from? Place the three factors of $M_{\langle n\rangle}$ at three points. By a rank decomposition with $r$ terms, $M_{\langle n\rangle}$ is a
+restriction of $\langle r\rangle$. Suppose that a price as in \S5 gives the three wires lengths with sum $p$ and a shared bit the cost $D$. Then
+$p\log_2n\le D\log_2r$, so $\omega\ge p/D$. In the plane a shared bit on a triangle costs half the perimeter, and this gives only $\omega\ge2$.
+The paper looks at a \emph{tripod} instead, three arms of length $1$ that meet in one point, with distances measured along the arms. There $p=6$. The paper shows
+that $D$ is at least $3-\frac13=\frac83$. If $D=\frac83$ occurs, we get $\omega\ge6/\frac83=\frac94$. Its main work is to show
+that $\omega<9/4$ leads to a contradiction when no such tripod exists.
+
+How far can this be trusted? The paper has $111$ pages and uses results of two more unrefereed preprints of OpenAI, one of them the
+paper on Euclidean geometry from the timeline above. Claude read the deduction of the theorem from its two main estimates and the computation with the tripod, and found no gap there. We have not
+checked the long proof of the compression or the results taken from the other preprints. The repository also contains a proof in Lean whose final statement is
+$\omega=9/4$ over every field. That statement says what it should, as far as we can see. The proof is spread over almost $600$ files with more than $250\,000$
+lines. We searched them for gaps and added axioms and found none, but we have not compiled them, and the repository lists the review as ``unchecked''.
+
+There is also a contrary claim. Sun (2026) \claim{} announces border rank at most $2^{2n+1}$ for $M_{\langle2^n\rangle}$ and every $n\ge5$, which would give
+$\omega=2$. The two claims cannot both be right. We have not checked Sun's proof.
 
 \subsection*{Independent work, December 2026}\index{Alp\"oge, L.}\index{Eto, T.}
 Others have begun to analyse the preprints. Here is what bears on this

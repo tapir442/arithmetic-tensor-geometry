@@ -49,7 +49,8 @@ to OpenAI, as in Chapter~8, \S8. They form a chain, each building on the one abo
 EG, then ATG, then AC, then SAC. ``Curve'' is OpenAI's series \emph{The arithmetic tensor curve},
 which builds on EG, ATG and SAC; we draw only the arrow from SAC.
 Anand and Zhou share a box, and the box of Bhargava and Burungale stands for both of their preprints.
-``OpenAI (H10)'' is the preprint on Hilbert's tenth problem.
+``OpenAI (H10)'' is the preprint on Hilbert's tenth problem, and ``OpenAI (9/4)'' the one on the lower bound
+$\omega\ge9/4$. The latter builds on EG, an arrow we leave out for lack of space. It shares a box with Sun's preprint, which claims the opposite.
 
 Three paths through the map correspond to the three histories told in this
 book.
@@ -154,8 +155,8 @@ book.
   \node[w] (cw) at (9.55,-5.33) {Coppersmith--Winograd 1987};
   \node[w] (cvz21) at (17.15,-5.00) {Christandl--Vrana--Zuiddam 2021};
   \node[w] (alman) at (17.15,-5.66) {Alman et al.\\2025};
-  \node[w] (dup) at (19.05,-5.00) {Dupont et al.\\2026};
-  \node[w] (zad) at (19.05,-5.66) {Zadeh\\2026};
+  \node[w] (nf) at (19.05,-5.00) {OpenAI (9/4);\\Sun 2026};
+  \node[w] (dup) at (19.05,-5.66) {Dupont et al.;\\Zadeh 2026};
   \node[w] (pass) at (19.05,-4.34) {Do\u{g}an et al.; Pass 2026};
   \node[w] (str73) at (5.75,-7.00) {Strassen\\1973};
   \node[w] (jt) at (7.65,-6.34) {Ja'Ja'--Takche\\1986};
@@ -240,7 +241,6 @@ book.
   \draw[e] (ss42) to[bend left=7.6] (cw);
   \draw[e] (cw) to[bend left=9.0] (alman);
   \draw[e] (alman) -- (dup);
-  \draw[e] (alman) -- (zad);
   \draw[e] (cvz18) -- (cvz21);
   \draw[e] (str73) -- (jt);
   \draw[e] (str73) to[bend left=7.2] (shi19);

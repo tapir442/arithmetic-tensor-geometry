@@ -67,6 +67,8 @@ def test_packings() -> None:
     assert 'control, shift t too small: 0 of 67 cases correct' in out
     assert '(c + 2)^2 results from c^2 products: 4 of 4 cases correct' in out
     assert out.count('sources, correct: True') == 4 and 'correct: False' not in out
+    digits = re.search(r'below 2.371, the matrix size has at least (\d+) digits', out)
+    assert digits and int(digits[1]) > 8000
     assert '2.2613 (c=100)' in out and '2.2500 (c=1000000)' in out
 
 

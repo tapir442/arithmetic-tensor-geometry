@@ -16,7 +16,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from itertools import product
-from math import log1p, prod
+from math import log, log1p, prod
 from random import Random
 
 type Laurent = dict[int, Fraction]                  # in eps: exponent -> coefficient
@@ -214,6 +214,26 @@ def exponent(c: int) -> float:
     return 1.5 * log1p(3 / (c - 1)) / log1p(2 / c)
 
 
+def digits_needed(tau: float) -> tuple[int, int, int]:
+    """Decimal digits of w^2, a lower bound for the matrix size in the proof of Theorem 4.3.
+
+    The proof needs 64 rho^(6d) < Lambda^tau with rho = 1 + 3/(c-1) and Lambda about (w/u)^2,
+    where w = (c+2)^(2d)/(d+1) and u = c^(2d). Returns the digits, c and d for the best c.
+    """
+    def margin(c: int, d: int) -> float:         # convex in d and negative at 0: one sign change
+        return tau * 2 * (2 * d * log1p(2 / c) - log(d + 1)) - log(64) - 6 * d * log1p(3 / (c - 1))
+
+    def digits(c: int) -> tuple[int, int, int]:
+        low, d = 0, 1
+        while margin(c, d) <= 0:
+            low, d = d, 2 * d
+        while d - low > 1:
+            m = (low + d) // 2
+            low, d = (low, m) if margin(c, m) > 0 else (m, d)
+        return int(2 * (2 * d * log(c + 2) - log(d + 1)) / log(10)) + 1, c, d
+    return min(digits(c) for c in range(2, 1000) if exponent(c) < tau)
+
+
 def least_shift(a: int, b: int, c: int) -> int:
     return -(-(a + 2 * b - 1) // c)
 
@@ -238,3 +258,4 @@ if __name__ == '__main__':
     print(f'the same in two variables: {len(balanced)} targets, {2 * len(balanced) - 1} sources, correct:',
           independent_left_correct([p, p.dual()], balanced))
     print('omega <=', ', '.join(f'{exponent(c):.4f} (c={c})' for c in (10, 100, 1000, 10 ** 6)))
+    print('to get below 2.371, the matrix size has at least %d digits (c=%d, d=%d)' % digits_needed(2.371))
