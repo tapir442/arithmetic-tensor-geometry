@@ -39,7 +39,8 @@ became known: Coppersmith and Winograd (1987, journal 1990),
 Comon and Ottaviani (2009, journal 2012), Conner et al.\ (2018, journal 2021), Landsberg (2004, journal 2006),
 Shitov's counterexample to Comon's conjecture (2017, journal 2018), and Croot, Lev and Pach and
 Ellenberg and Gijswijt (2016, journal 2017). Shitov's box is shown although an erratum (2024)
-reports an error in it that is not known to be correctable, so that Comon's conjecture is open again. The four textbooks (Cox,
+reports an error in it that is not known to be correctable. Lovitz (2026) uses the method of that paper for a new
+counterexample, in a preprint. The four textbooks (Cox,
 Little and O'Shea; Landsberg 2012; Sturmfels; B\"urgisser, Clausen and
 Shokrollahi) are not shown, and neither is the Wikipedia article. We have also left out
 works on applications and numerical methods, on the physics of the GHZ state, on the Weil conjectures, those cited for a single fact or
@@ -114,6 +115,7 @@ book.
   \draw[black!25] (1.00,-10.00)--(21.90,-10.00);
   \node[font=\scriptsize,align=right,anchor=east] at (0.95,-14.25) {Combinatorics};
   \draw[black!25] (1.00,-12.90)--(21.90,-12.90);
+  \node[w] (lovz) at (19.05,-1.66) {Lovitz\\2026};
   \node[w] (cayley) at (1.95,-0.67) {Cayley\\1845};
   \node[w] (sylv) at (1.95,-1.33) {Sylvester\\1851};
   \node[w] (str83) at (7.65,-1.66) {Strassen\\1983};
@@ -152,8 +154,9 @@ book.
   \node[w] (cw) at (9.55,-5.33) {Coppersmith--Winograd 1987};
   \node[w] (cvz21) at (17.15,-5.00) {Christandl--Vrana--Zuiddam 2021};
   \node[w] (alman) at (17.15,-5.66) {Alman et al.\\2025};
-  \node[w] (dup) at (19.05,-4.67) {Dupont et al.\\2026};
-  \node[w] (zad) at (19.05,-5.33) {Zadeh\\2026};
+  \node[w] (dup) at (19.05,-5.00) {Dupont et al.\\2026};
+  \node[w] (zad) at (19.05,-5.66) {Zadeh\\2026};
+  \node[w] (pass) at (19.05,-4.34) {Do\u{g}an et al.; Pass 2026};
   \node[w] (str73) at (5.75,-7.00) {Strassen\\1973};
   \node[w] (jt) at (7.65,-6.34) {Ja'Ja'--Takche\\1986};
   \node[w] (chit) at (11.45,-6.34) {Chitambar et al.; Yu et al.\\2008--10};
@@ -281,6 +284,7 @@ book.
   \draw[e] (win) to[bend left=12.0] (land);
   \draw[e] (str69) to[bend left=6.0] (faw);
   \draw[e] (cglm) to[bend left=17.9] (shic);
+  \draw[e] (shic) -- (lovz);
   \draw[e] (liou) to[bend left=4.0] (oatg);
   \draw[e] (oeg) -- (oatg);
   \draw[e] (oatg) -- (oac);

@@ -394,7 +394,7 @@ In Chapter~7 we recover this cubic by elimination.
   quadratic factor splits exactly when $-3$ is a square. Which elements of $\F_5$ and of $\F_7$ are
   cubes, and is $-3$ a square there? Finally, count the cubics of each type.)
 \item \textbf{(E)} Apolarity turns the search for linear forms into a kernel computation followed by root finding. Explain which of the two steps depends on the field, and use this to explain the examples of \S3.
-\item \textbf{(R)} Comon's conjecture asks whether the rank of a symmetric tensor over $\C$ always equals its Waring rank. Shitov (2018) proposed a counterexample, but an erratum (2024) reports an error that Shitov found in the proof and that is not known to be correctable. Two preprints of 2026 settle special cases. Han, Ju, Kim, Kim and Sim prove the conjecture for the elementary symmetric polynomials, and find that the permanent tensor of $(\C^n)^{\ot n}$ has rank $2^{n-1}$. Jianze Li proves that for cubics the Waring rank equals the rank with summands $a\ot a\ot b$ on a dense open set. Find out the current status of the conjecture, and write a page on why lower bounds for the Waring rank are harder to prove than upper bounds.
+\item \textbf{(R)} Comon's conjecture asks whether the rank of a symmetric tensor over $\C$ always equals its Waring rank. Shitov (2018) proposed a counterexample, but an erratum (2024) reports an error that Shitov found in the proof and that is not known to be correctable. Over $\R$ the answer is no: Wang and Seigal (2023) found a counterexample of order $6$. For cubics, Shitov (2024) claims in a preprint that counterexamples exist over every infinite field of characteristic other than $2$ and $3$, without giving their size; we know this claim only from the paper of Lovitz (2026). Lovitz claims an explicit symmetric $27\times27\times27$ tensor with rational entries that has rank $55$ and Waring rank $56$, both over $\Q$, over $\R$ and over $\C$. This is a preprint, not yet refereed; if it is right, the conjecture is false. Two further preprints of 2026 settle special cases. Han, Ju, Kim, Kim and Sim prove the conjecture for the elementary symmetric polynomials, and find that the permanent tensor of $(\C^n)^{\ot n}$ has rank $2^{n-1}$. Jianze Li proves that for cubics the Waring rank equals the rank with summands $a\ot a\ot b$ on a dense open set. Find out the current status of the conjecture, and write a page on why lower bounds for the Waring rank are harder to prove than upper bounds.
 \end{exercises}
 
 \section*{The Arithmetic Perspective}
@@ -438,7 +438,7 @@ and holds over every field, while the Waring decomposition needs $\frac12$.
 
 A Waring decomposition is a decomposition into symmetric terms, so $\rk_kS\le\rk^{\mathrm W}_kf$ for every symmetric tensor $S$ with
 cubic form $f$. Here the two ranks agree over every field in which $6\ne0$: both are $2$ if $-1$ is a square in $k$, and both are $3$ if not.
-Whether they always agree over $\C$ is Comon's conjecture, the subject of the last exercise for \S3. (The table is checked by
+That they always agree over $\C$ is Comon's conjecture, which a preprint of 2026 claims to refute. It is the subject of the last exercise for \S3. (The table is checked by
 \texttt{code/check\_examples.py}.)
 
 \section*{Summary}
