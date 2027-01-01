@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Run every script in code/ and check the claims it prints.
 
 The scripts are the book's computational evidence. Each test runs one

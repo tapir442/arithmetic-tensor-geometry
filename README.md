@@ -154,4 +154,7 @@ By Martin Mayerhofer-Schöpf and Claude (an AI model made by Anthropic). This is
 an experimental attempt to understand arithmetic tensor geometry. It has not
 been peer reviewed and may contain errors.
 
-License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+License: the book and its LaTeX source are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (file
+[`LICENSE`](LICENSE)). The Python scripts in `code/` and `tests/` are under
+the MIT License (file [`LICENSE-CODE`](LICENSE-CODE)).

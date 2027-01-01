@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Computer checks of the solutions in Appendix D.
 
 Each check tests the claims of one solution: exactly where the claim is finite (small fields,

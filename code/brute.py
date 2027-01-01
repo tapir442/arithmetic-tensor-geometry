@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 from itertools import product
 import numpy as np
 

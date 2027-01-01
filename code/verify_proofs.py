@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Independent checks of three proofs that the preface singles out.
 
 1. Lemma 7.5.4 (connected families of rank one tensors span a space of

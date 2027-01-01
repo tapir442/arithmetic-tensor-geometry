@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Checks for (C) exercises that no other script covers.
 
 1. Chapter 1: multilinear ranks of all 256 tensors in F_2^(2x2x2).

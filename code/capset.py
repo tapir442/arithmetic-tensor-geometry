@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """The cap set bound by slice rank (Chapter 8, Section 4)."""
 from collections.abc import Iterable
 from functools import reduce

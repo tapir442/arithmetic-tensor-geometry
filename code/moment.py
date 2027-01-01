@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Moment polytopes of the W and GHZ tensors (Chapter 8, Section 3)."""
 from collections.abc import Sequence
 from typing import Any

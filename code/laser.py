@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """The laser method in the simplest case (Chapter 8, Section 4)."""
 import random
 from collections.abc import Sequence, Set

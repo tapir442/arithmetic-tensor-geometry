@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Flattenings and cut ranks of tensors with any number of factors (Chapter 8, Section 5).
 
 A tensor with m factors is a NumPy array with m axes. A cut is a set A of

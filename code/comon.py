@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Lovitz's claimed counterexample to Comon's conjecture (Chapter 6, exercises for Section 3).
 
 Rebuilds the symmetric 27 x 27 x 27 tensor T of arXiv:2609.28292v1, Section 4,

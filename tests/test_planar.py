@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Exact checks of the planar geometry of Chapter 8, Section 5."""
 from math import sqrt, log2, isclose
 

@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Independence numbers behind the Shannon capacity (Chapter 8, Section 4).
 
 Exact computations: the maximum independent sets are found by exhaustive

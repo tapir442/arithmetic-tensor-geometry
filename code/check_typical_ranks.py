@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Real binary cubics: Sylvester rank 2 or 3 versus the number of real roots (Chapter 6)."""
 import numpy as np
 from sympy import symbols, discriminant, Poly, binomial

@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Checks for the computations of Chapter 8."""
 from collections.abc import Callable, Sequence
 from functools import reduce

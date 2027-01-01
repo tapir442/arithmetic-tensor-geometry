@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Polynomial packings and the bound omega <= 9/4, after Pass (Chapter 8, Section 8).
 
 Checks the building blocks of arXiv:2610.28627v2 for small sizes, in exact

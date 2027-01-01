@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Why tensor rank is hard (Chapter 7, Section 3): from polynomial equations to
 rank three matrix completions to tensor rank."""
 from collections.abc import Iterable, Mapping, Sequence

@@ -1,3 +1,7 @@
+# Copyright (c) 2027 Martin Mayerhofer-Schöpf
+# SPDX-License-Identifier: MIT
+# Released under the MIT License; full text in the file LICENSE-CODE.
+
 """Kruskal's theorem and Jennrich's algorithm (Chapter 7, Section 5)."""
 from collections import Counter
 from collections.abc import Iterator, Sequence
