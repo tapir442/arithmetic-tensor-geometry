@@ -83,11 +83,11 @@ proved here, and what is only claimed.
 3 & Strassen's asymptotic spectrum & Classical and recent theorems; one claim
   (Theorem~\ref{thm:connected}).\\
 4 & The spectrum at work & Classical and recent theorems, several proved here; claims in passing (Lu's
-  cap set bound; $\omega=9/4$ and Nie's exponent for tight tensors).\\
+  cap set bound; $\omega=9/4$; the exponents of Nie and Zhou).\\
 \midrule
 5 & Tensors in the plane & Elementary, with complete proofs.\\
 6 & Planar functionals and the two-error bound & Two claims (Theorems~\ref{thm:planar}
-  and~\ref{thm:twoerror}) and Eto's value in Example~\ref{ex:square};
+  and~\ref{thm:twoerror}) and, in passing, results of Eto and Anand;
   Theorem~\ref{thm:tworank} proved here.\\
 7 & Field traces & Liouville's theorem classical; the matrix case proved here; the transfer
   theorems claimed.\\
@@ -1675,7 +1675,9 @@ to have $\widetilde\rk(T)>n$, and Wigderson and Zuiddam call it a major
 challenge to decide whether one exists. If $\widetilde\rk(T)\le n$ held
 for all $T$, then $M_{\langle2\rangle}$, with $n=4$, would give
 $2^\omega\le4$ and $\omega=2$. Note that the unrefereed claim $\omega=9/4$
-mentioned in \S8 would answer the question in the other direction.
+mentioned in \S8 would answer the question in the other direction. Zhou (2026, Theorem~1.7) \claim{} builds on
+the same preprints and bounds the smallest exponent $\sigma$ with $\widetilde\rk(T)\le n^\sigma$ for all $n\ge2$ and all such $T$:
+$2/\sqrt3\le\sigma<1.195$, where $2/\sqrt3\approx1.155$ is also Nie's exponent for tight tensors.
 \end{remark}
 
 Support functionals reach beyond cap sets. Sets $A_1,\dots,A_k$ form a
@@ -2220,6 +2222,12 @@ d^4$. \emph{On products of wires, the planar functionals never beat the
 cut ranks.} They can only help on tensors that are not products of wires,
 above all on \emph{sums} of them, and that is how the rest of this
 section uses them.
+
+Other spectral points may do better. The pentagram is a cycle of five wires, with its points placed in an unusual
+order, and $\widetilde\rk$ does not depend on the placement. Anand (2026, Theorem~1.3) \claim{} finds
+$\widetilde\rk(Y)=d^{49/12}$ for a $5$-cycle $Y$ of wires of dimension $d$, slightly more than $d^4$, since $49/12\approx4.083$. By
+Theorem~\ref{thm:duality} some spectral point would then exceed every cut rank of $Y$. By the inequality
+above it is not planar. The proof uses the curvature theorem and the matrix multiplication exponents of the 2026 preprints.
 
 \begin{remark}
 For three points the theorem is consistent with Section~3. On a
@@ -2803,7 +2811,8 @@ chapter (checked 1 January 2027). All of it consists of preprints, none refereed
   assuming two comparison results of the framework, and Jia Li (2026)
   deduces the Chowla--Milnor conjecture from one of its theorems on
   $L$-values. Nie (2026) uses the Euclidean theory to find the largest possible asymptotic rank of
-  tight tensors (\S4). Such results stand or fall with the claims they use.
+  tight tensors (\S4). Zhou (2026) bounds the asymptotic rank of all tensors (\S4), and Anand (2026) determines
+  it for cycles of five wires (\S6). Such results stand or fall with the claims they use.
 \item \emph{Related results.} Yan and Gan (2026) find the growth rate of
   the slice rank needed to approximate tensor powers, modulo prime powers
   and in norm. Methawisal (2026) shows that a tensor of large slice rank
@@ -2870,6 +2879,8 @@ Rank $14$ of $M_{\langle2\rangle}\oplus M_{\langle2\rangle}$, \S2 &
   Rupniewski (2022) & Thm.~1.0.3(iii), over $\C$\\
 Generic additivity, \S2 & Jianze Li (2026), v1 & Thms.~1.1, 1.2\\
 Tight tensors, \S4 & Nie (2026), version~1.0 & Thm.~1.1\\
+Largest asymptotic rank, \S4 & Zhou (2026), v3 & Thm.~1.7\\
+Cycle of five wires, \S6 & Anand (2026), v1 & Thm.~1.3\\
 \bottomrule
 \end{tabular}
 \end{center}

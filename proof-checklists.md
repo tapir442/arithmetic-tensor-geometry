@@ -1,7 +1,7 @@
 # Checklists for the three proofs
 
 Working notes for an independent check of the three proofs that the preface singles out.
-Not part of the book. Numbers are those of the PDF of 1 January 2027 (156 pages).
+Not part of the book. Numbers are those of the PDF of 1 January 2027 (157 pages).
 
 How to use them: read the proof first and mark where you hesitate. Then go through the list. Each item says
 what to verify; "Trap" says what would go wrong if the step were false. The points under
