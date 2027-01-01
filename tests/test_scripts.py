@@ -60,6 +60,16 @@ def test_comon() -> None:
     assert 'control, T0 = a_1^3, which is such a tensor: True' in out
 
 
+def test_packings() -> None:
+    # Chapter 8, Section 8: the idea behind omega <= 9/4 (Pass 2026).
+    out = run('packings.py')
+    assert 'and the dual: 320 of 320 cases correct' in out
+    assert 'control, shift t too small: 0 of 67 cases correct' in out
+    assert '(c + 2)^2 results from c^2 products: 4 of 4 cases correct' in out
+    assert out.count('sources, correct: True') == 4 and 'correct: False' not in out
+    assert '2.2613 (c=100)' in out and '2.2500 (c=1000000)' in out
+
+
 def test_check_ch8() -> None:
     out = run('check_ch8.py')
     assert 'T(x)T equivalent to T(+)T over R: True' in out

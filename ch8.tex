@@ -2778,6 +2778,35 @@ cautioned that a proof that compiles does not establish that the formal
 statements match the claims in the papers. None of this replaces a
 referee, and reactions range from enthusiasm to reserve.
 
+\subsection*{The idea behind $\omega\le9/4$}\index{matrix multiplication!exponent}\index{polynomial packing}
+Pass's proof \claim{} uses only polynomials and recursion, so we can show where the saving comes from. Let $A$ be a polynomial with $a$
+coefficients, $P_1,\dots,P_{c+1}$ polynomials with $b$ coefficients, and $Q=\sum_jq_jz^j$ one with $a+b-1$, where $c\ge a+2b-1$. Put
+\[
+  E_j=P_j-zP_{j+1}+\varepsilon z^b\,q_{j-1}\qquad(1\le j\le c),
+\]
+where $q_j=0$ for $j\ge a+b-1$.
+Each $E_j$ has only $b+1$ coefficients. The $c$ products $AE_j$ telescope:
+\[
+  \sum_{j=1}^cz^{j-1}AE_j=AP_1-z^cAP_{c+1}+\varepsilon z^bAQ.
+\]
+The first and the second term on the right leave a gap between them, because $c\ge a+2b-1$. In the gap we read off $b$ coefficients of $AQ$, those of
+$z^{a-1},\dots,z^{a+b-2}$. Modulo $\varepsilon$ the lowest $a+b-1$ coefficients give $AP_1$, and then $AE_1$ gives $AP_2$, $AE_2$ gives $AP_3$, and so
+on. So $c$ products yield $c+2$ results, and one factor has become longer by a single coefficient. As in the theory of border rank,
+$\varepsilon$ can be removed at the end at a negligible cost.
+
+Used in many variables at once, the gain $1+\frac2c$ is multiplied many times, and so is the cost of the extra length, which is about $1+\frac3c$ when
+$a=b$ and $c$ is as small as allowed. Two more steps, an interpolation that makes the left factors independent and a tensor product that treats the three matrix dimensions alike, lead to
+a scheme like Strassen's. Recursion then gives, for every $c\ge2$,
+\[
+  \omega\le\frac32\cdot\frac{\log(1+\frac3{c-1})}{\log(1+\frac2c)},\qquad\text{and the right side tends to}\quad
+  \frac32\cdot\frac32=\frac94\quad\text{as }c\to\infty.
+\]
+For $c=100$ it is already below $2.262$. The matrices for which such a scheme wins are far too large for any computer.
+
+What has been checked? The script \texttt{code/packings.py} tests the identity above, its use in two variables and the interpolation step in small cases. Claude,
+one of the authors of this book, read the whole proof and found no gap. No mathematician has checked it for us, and it remains an unrefereed preprint.
+It covers fields of characteristic $0$.
+
 \subsection*{Independent work, December 2026}\index{Alp\"oge, L.}\index{Eto, T.}
 Others have begun to analyse the preprints. Here is what bears on this
 chapter (checked 1 January 2027). All of it consists of preprints, none refereed.

@@ -126,6 +126,7 @@ the same way and run `.venv/bin/python -m pytest`.
 | `graphs.py` | independence numbers behind the Shannon capacity (Ch. 8, §4) |
 | `capset.py` | small cap sets and the constant in the cap set bound (Ch. 8, §4) |
 | `laser.py` | the laser method for the small Coppersmith–Winograd tensors (Ch. 8, §4) |
+| `packings.py` | the polynomial packings behind the claimed bound ω ≤ 9/4 (Ch. 8, §8) |
 
 All random choices use fixed seeds.
 
