@@ -45,7 +45,8 @@ Shokrollahi) are not shown, and neither is the Wikipedia article. We have also l
 works on applications and numerical methods, on the physics of the GHZ state, on the Weil conjectures, those cited for a single fact or
 exercise, such as Pellegrino's on caps, and preprints that apply the 2026 claims to questions outside these threads. ``EG'', ``ATG'', ``AC'' and ``SAC'' are the 2026 preprints attributed
 to OpenAI, as in Chapter~8, \S8. They form a chain, each building on the one above it:
-EG, then ATG, then AC, then SAC.
+EG, then ATG, then AC, then SAC. ``Curve'' is OpenAI's series \emph{The arithmetic tensor curve},
+which builds on EG, ATG and SAC; we draw only the arrow from SAC.
 ``OpenAI (H10)'' is the preprint on Hilbert's tenth problem.
 
 Three paths through the map correspond to the three histories told in this
@@ -198,10 +199,11 @@ book.
   \node[w] (jzli2) at (20.95,-7.00) {Jianze Li\\(sums) 2026};
   \node[w] (diao) at (20.95,-8.34) {Diao\\2026};
   \node[w] (nie) at (20.95,-9.00) {Nie\\2026};
-  \node[w] (alp) at (20.95,-10.36) {Alp\"oge et al.\\(Lean), 2026};
-  \node[w,minimum height=0.36cm] (eto) at (20.95,-11.12) {Eto 2026};
-  \node[w,minimum height=0.36cm] (gao) at (20.95,-11.78) {Gao 2026};
-  \node[w] (bt26) at (20.95,-12.50) {Bryant--Tupper 2026};
+  \node[w] (alp) at (20.95,-10.32) {Alp\"oge et al.\\(Lean), 2026};
+  \node[w,minimum height=0.36cm] (eto) at (20.95,-10.92) {Eto 2026};
+  \node[w,minimum height=0.36cm] (gao) at (20.95,-11.42) {Gao 2026};
+  \node[w,minimum height=0.36cm] (curve) at (20.95,-11.92) {Curve, Dec.~2026};
+  \node[w] (bt26) at (20.95,-12.52) {Bryant--Tupper 2026};
   \node[w] (cdf) at (20.95,-13.27) {Costa--Della Fiore 2026};
   \node[w] (meth) at (20.95,-13.97) {Methawisal 2026};
   \node[w] (yan) at (20.95,-14.60) {Yan--Gan 2026};
@@ -281,6 +283,7 @@ book.
   \draw[e] (oeg) -- (oatg);
   \draw[e] (oatg) -- (oac);
   \draw[e] (oac) -- (osac);
+  \draw[e] (osac) -- (curve.west);
   \draw[e] (str88) to[bend left=7.1] (oeg);
   \draw[e] (str91) to[bend left=7.2] (oeg);
   \draw[e] (cglm) to[bend left=7.2] (han);
@@ -288,7 +291,7 @@ book.
   \draw[e] (alp) -- (eto);
   \draw[e] (oatg) -- (eto);
   \draw[e] (oatg) -- (gao);
-  \draw[e] (oeg) -- (bt26);
+  \draw[e] (oeg.east) -- (19.97,-10.50) -- (19.97,-12.36) -- ([yshift=0.12cm]bt26.west);
   \draw[e] (bt) to[bend left=8.7] (bt26);
   \draw[e] (str91) to[bend left=5.7] (cdf);
   \draw[e] (str91) -- (str94);
