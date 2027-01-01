@@ -16,7 +16,7 @@ planar/arithmetic framework (Chapter 8).
 
 The built PDF is committed as
 [`Arithmetic-Tensor-Geometry.pdf`](Arithmetic-Tensor-Geometry.pdf).
-It changes with the book. Numbered versions stay available on the
+It changes with the book. The latest numbered version is on the
 [releases page](https://github.com/tapir442/arithmetic-tensor-geometry/releases).
 A plus sign after the number, as in 0.9.2+, marks a PDF that has changed
 since that version.
