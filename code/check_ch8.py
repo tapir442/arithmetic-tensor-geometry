@@ -170,3 +170,13 @@ def least_error(z: tuple[Any, ...]) -> Any:
     return sum(min((x - 2 * k) ** 2 for k in range(-6, 7)) for x in eye(2) - Matrix(2, 2, z))
 best = min(least_error(z) for z in product(vals, repeat=4) if z[0] * z[3] == z[1] * z[2])
 print('q=1, rank Z <= 1: least |E|_F^2 over the search = %s (2^-2q = %s)' % (best, Rational(1, 4 ** q)))
+
+# 10. Section 7, the case of Q(sqrt 2): if a+b*sqrt2 is close to 1 and a-b*sqrt2 is close to an integer v, then v is odd.
+near = [(a, b) for a, b in product(range(-300, 301), repeat=2)
+        if abs(a + b * sqrt(2) - 1) < 0.2 and abs(a - b * sqrt(2) - round(a - b * sqrt(2))) < 0.2]
+print('Q(sqrt2): %d cases, all v odd: %s' % (len(near), all(round(a - b * sqrt(2)) % 2 == 1 for a, b in near)))
+print('Q(sqrt2): %.5f and %.5f' % (1 + (1 - sqrt(2)) ** 10, 1 + (1 + sqrt(2)) ** 10))
+#     Rounding the entries of the rank-one matrix (1,s)(1,s)^T, s = sqrt 2, gives rank 2; rounding s first keeps rank 1.
+rounded = [Rational(round(sqrt(2) * 2 ** h), 2 ** h) for h in range(1, 31)]
+print('rounding entries: rank 2, rounding factors: rank 1:',
+      all(Matrix([[1, x], [x, 2]]).rank() == 2 and Matrix([[1, x], [x, x ** 2]]).rank() == 1 for x in rounded))

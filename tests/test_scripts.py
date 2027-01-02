@@ -86,6 +86,10 @@ def test_check_ch8() -> None:
     assert re.search(r'7 terms: best error \d\.\de-1[0-9]', out)    # exact up to rounding
     m = re.search(r'rank under two errors: (\d+) random cases, (\d+) violations', out)
     assert m and int(m[1]) > 100 and m[2] == '0'
+    m = re.search(r'Q\(sqrt2\): (\d+) cases, all v odd: True', out)
+    assert m and int(m[1]) > 50
+    assert 'Q(sqrt2): 1.00015 and 6726.99985' in out
+    assert 'rounding entries: rank 2, rounding factors: rank 1: True' in out
     assert 'square: T_C1 and T_C-1 congruent mod 2: True' in out
     assert "square cut {a,a'}: ranks 1 2, made by a line: False" in out
     assert len(re.findall(r'square cut \{[^}]*\}: ranks (\d) \1, made by a line: True', out)) == 6

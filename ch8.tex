@@ -2622,7 +2622,35 @@ bounds at one embedding fight upper bounds at the others.
   for the multiplier $\xi$ below.
 \end{egs}
 
-For tensors, the preprint applies the same idea entrywise. What follows sketches its strategy. It is not a proof, and we have not
+\subsection*{The smallest case: $\Q(\sqrt2)$}
+\index{field trace!over $\Q(\sqrt2)$}For numbers the idea is this. Let $A$ and $B$ be integers such that $A+B\sqrt2$ is close to $1$ and its conjugate $A-B\sqrt2$ is
+close to an integer $v$. Then $v$ is odd, because $1+v$ is close to the trace $2A$, and two integers that are close are equal. For instance,
+$1+(1-\sqrt2)^{10}\approx1.00015$ has the conjugate $1+(1+\sqrt2)^{10}\approx6726.99985$, close to $6727$. The conjugate may be very large, but it
+cannot be close to an even number.
+
+The same works for tensors, if we assume the two-error bound (the introduction by @perelman020306 (2026, Chapter~11) begins in this way). Let $Y$ be a product of
+shared indices on $S$, and put $Y_n=Y^{\ot n}$. Let $A_n$ and $B_n$ be integer tensors, and let $T_n^\pm=A_n\pm\sqrt2\,B_n$ be the two
+conjugates of a tensor over $\Q(\sqrt2)$. Suppose that $T_n^+$ is close to $Y_n$, and $T_n^-$ to an integer tensor $V_n$:
+\[
+  \|T_n^+-Y_n\|_F=o(\|Y_n\|_F),\qquad\|T_n^--V_n\|_F=o(\|Y_n\|_F).
+\]
+Then, \emph{assuming Theorem~\ref{thm:twoerror}}, $\liminf\mathrm P(V_n)/n\ge w(Y)$. Indeed $T_n^++T_n^-=2A_n$, so
+\[
+  Y_n=\underbrace{-V_n}_{Z}+\underbrace{2A_n}_{G}+\underbrace{(Y_n-T_n^+)+(V_n-T_n^-)}_{L}.
+\]
+Here $b=0$ and $q=1$, so $\beta=0$, and $\alpha\to0$. Also $\mathrm P(-V_n)=\mathrm P(V_n)$, because each of the two tensors is a restriction of
+the other. The theorem gives
+\[
+  (1-\alpha)\,n\,w(Y)-\mathrm P(V_n)\le\alpha\,n\operatorname{diam}(S)\log_2D_Y+\Delta(S)\log_23,
+\]
+and we divide by $n$. If both approximations are exact, then $Y+V=2A$, and Corollary~\ref{cor:parity} gives $\mathrm P(V)\ge w(Y)$ at once.
+
+So a tensor over $\Q(\sqrt2)$ that is close to $Y_n$ at one embedding cannot be close to a cheap integer tensor at the other. The entries of
+$V_n$ may be enormous, since only the error is measured against $\|Y_n\|_F$. Three things are special here. The trace is even without any help, there is only one
+other embedding, and the approximation $V_n$ is integral. In general none of this holds.
+
+\subsection*{The general strategy}
+For tensors over any number field, the preprint applies the same idea entrywise. What follows sketches its strategy. It is not a proof, and we have not
 checked the details. Let $T$ be a
 tensor over a number field $K$ such that $\iota(T)$ is extremely close to a
 product of shared indices $Y$ at one embedding $\iota$. The entrywise
@@ -2656,6 +2684,21 @@ lets one move the parameters to control dyadic denominators without
 losing the bound. The precise hypotheses are long; we refer to the
 preprint.
 \end{claimshade}
+
+\emph{Why certificates?}\index{polynomial certificate} In the two-error bound $Z$ must have entries in $2^{-b}\Z$, so the approximations have to be rounded, and
+rounding can destroy the structure that makes a tensor cheap. Take the matrix
+\[
+  \begin{pmatrix}1\\\sqrt2\end{pmatrix}\begin{pmatrix}1&\sqrt2\end{pmatrix}=\begin{pmatrix}1&\sqrt2\\\sqrt2&2\end{pmatrix}
+\]
+of rank $1$. If we round its entries, $\sqrt2$ becomes a rational number $\rho$, and the determinant $2-\rho^2$ is not $0$. So the rank is $2$, however
+finely we round. If we round the two factors instead, we get $\begin{pmatrix}1&\rho\\\rho&\rho^2\end{pmatrix}$, of rank $1$. The
+entries of the factors are the parameters, the entries of the matrix are polynomials in them, and the rank is at most $1$ at every value of the
+parameters. In the same way, a wire network with an independent variable for every entry of its local maps costs at most its weighted wire length, whatever the values
+of the variables. This is the uniform bound that a certificate demands.
+
+The price is paid in denominators. If a polynomial with integer coefficients has degree $D$ and its variables are multiples of $2^{-h}$, then its
+value is a multiple of $2^{-Dh}$ (above, $D=2$ and $\rho^2\in2^{-2h}\Z$). So finer rounding makes $L$ smaller but allows $b$ to grow up to $Dh$, and
+$\alpha$ and $\beta$ must be kept small together.
 
 \begin{statusbox}
 \stline{Source} \emph{Arithmetic tensor geometry} (OpenAI, December 2026),
@@ -2723,6 +2766,30 @@ entries have no common factor. \texttt{code/adelic.py} tests the proposition on 
 integer matrices. For tensors with three or more indices there is no Smith normal form. The
 preprints replace $\log r$ by a geometric functional $H$, which is defined on tensors placed in the
 plane, as in \S\S5--6, and the denominator by random \emph{local} functionals at each prime.
+
+\begin{claimshade}
+\noindent\emph{The comparison in symbols}\index{adelic comparison} (first preprint, Theorem~A.1, in part; \claim). Let $K$ be a totally imaginary number field. For a place $v$ of $K$ above the
+place $v_0$ of $\Q$ let $n_v=[K_v:\Q_{v_0}]/[K:\Q]$, so that the weights above each $v_0$ add up to $1$. Let $F_v(T)$ be the
+Frobenius norm of $T$ if $v$ is infinite, and the largest $|T_i|_v$ of an entry if $v$ is finite. There is one functional $H$, and for every $\lambda>0$
+there are random functionals $P_v$, one law for each $v$, such that for all tensors $T\ne0$ over $K$
+\[
+  P_v(T)\le H(T)+\lambda\log F_v(T)\quad\text{for every }v,\qquad
+  \sum_vn_v\bigl(\mathbb E\,P_v(T)-H(T)\bigr)\ge0 .
+\]
+On scalars $H(c)=0$ and $P_v(c)=\lambda\log|c|_v$, so the sum is $0$ by the product formula for $K$.
+
+Call $H(T)+\lambda\log F_v(T)-P_v(T)\ge0$ the \emph{gap} at $v$. Subtracting the two displays gives
+\[
+  \sum_vn_v\,\mathbb E\,\text{gap}_v(T)\le\lambda\sum_vn_v\log F_v(T).
+\]
+The sum on the right is the \emph{height} of $T$. It does not change when $T$ is multiplied by a scalar. So a tensor of small height cannot look much
+simpler than it is at many places.
+\end{claimshade}
+
+For an integer matrix of rank $r$ whose two indices lie at distance $1$, the rules for direct sums give $H(T)=\log r$ and
+$P_v(T)=\log\sum_j|d_j|_p^\lambda$ for $v$ above $p$. Then the last inequality, over $K=\Q(i)$, contains
+Proposition~\ref{prop:smithcomparison}: leave out the infinite places, where the gaps are at least $0$, and cancel the terms $\lambda\log F_v(T)$ at the finite
+ones. The proposition itself needs no claim, since we have proved it directly.
 
 \begin{statusbox}
 \stline{Source} \emph{Adelic comparison for tensors and Hodge filtrations} (OpenAI, dated
