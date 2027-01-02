@@ -13,7 +13,7 @@ import random
 from collections.abc import Sequence
 from fractions import Fraction
 from itertools import product, combinations, permutations, takewhile
-from math import prod
+from math import log2, prod, sqrt
 from typing import Any, Protocol
 
 import numpy as np
@@ -501,6 +501,23 @@ def ch8() -> None:
             D[i, i * n + i] = 1
         ok &= np.array_equal(np.einsum('ai,bj,ck,ijk->abc', D, D, D, matmul(n)), unit(n))
     check("8.1.4 (D,D,D) . M_<n> = <n> (n = 2, 3, 4)", ok)
+
+    # 8.6.2: I_m = Z + G + E with rk Z = 1 and b = q(m-1); exact arithmetic for the matrices.
+    ok = True
+    for m in range(2, 7):
+        gaps = []
+        for q in (1, 2, 5, 20):
+            Z = Matrix(m, m, lambda i, j: Rational(2)**(q * (i - j)))
+            G = Matrix(m, m, lambda i, j: -Z[i, j] if i > j else 0)
+            E = Matrix.eye(m) - Z - G
+            e2 = sum(x**2 for x in E)
+            ok &= Z.rank() == 1 and all((2**(q * (m - 1)) * x).is_integer for x in Z)
+            ok &= all((x / 2**q).is_integer for x in G) and all(E[i, j] == 0 for i in range(m) for j in range(i + 1))
+            ok &= bool(e2 < Rational(m, 4**q - 1))
+            eps2 = float(e2) / m
+            gaps.append(1 - (1 - eps2) * m * (q - log2(1 + sqrt(eps2))) / (q * m))
+        ok &= all(x > y >= -1e-12 for x, y in zip(gaps, gaps[1:])) and gaps[-1] < 1e-6
+    check("8.6.2 rank-one Z with b/q = m-1: errors as stated, bound tends to 1 (m = 2..6)", ok)
 
 
 if __name__ == '__main__':

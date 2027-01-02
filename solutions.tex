@@ -339,3 +339,24 @@ of a matrix. By \eqref{eq:equivariant},
 \]
 A term is nonzero only if $i=j$, $j=l$ and $l=i$, so the sum is $\sum_ie_i\ot e_i\ot
 e_i=\langle n\rangle$.
+
+\solution{ch8-ratio}
+\emph{The $2\times2$ matrix.} The second row of $Z$ is $-2^{-q}$ times the first, so $\rk Z=1$. Also
+$E=\Iid_2-Z-G=\begin{pmatrix}0&0\\2^{-q}&0\end{pmatrix}$, and $\|E\|_F=2^{-q}$. For even $r$ take $r/2$ diagonal blocks equal to
+$Z$, and the same for $G$ and $E$. Then the rank is $r/2$ and $\|E\|_F=2^{-q}\sqrt{r/2}$, so $\varepsilon=2^{-q}/\sqrt2$. With $b=q$ the
+bound of the theorem is $(1-\varepsilon^2)\,r\,\frac{q-\log_2(1+\varepsilon)}{2q}$, which tends to $r/2$ for $q\to\infty$. So no
+constant factor larger than $1$ can be put in front of it.
+
+\emph{The least error for $r=2$.} Let $\rk Z\le1$. All entries of $2^qE=2^q(\Iid_2-Z-G)$ are integers. If $E=0$, then $Z=\Iid_2-G$ is integral
+and congruent to $\Iid_2$ modulo $2$, so $\rk Z=2$ by Exercise~8.6.1, a contradiction. So $2^qE$ has a nonzero integer entry, and $\|E\|_F\ge2^{-q}$.
+
+\emph{Other ratios.} Since $2^{q(i-j)}=2^{qi}\cdot2^{-qj}$, $Z$ is a column times a row and has rank $1$. The smallest exponent is
+$q(1-m)$, so $Z\in2^{-q(m-1)}\Z$. The diagonal of $Z$ is that of $\Iid_m$. Let $-G$ be the part of $Z$ below the diagonal, whose
+entries $2^{q(i-j)}$ with $i>j$ are divisible by $2^q$, and let $-E$ be the part above it. There are $m-k$ entries with $j-i=k$, so
+\[
+  \|E\|_F^2=\sum_{k=1}^{m-1}(m-k)4^{-qk}<m\sum_{k\ge1}4^{-qk}=\frac m{4^q-1}.
+\]
+Thus $\varepsilon^2<1/(4^q-1)$, whatever $m$ is. With $b=q(m-1)$ and $r=m$ the bound is
+$(1-\varepsilon^2)\,m\,\frac{q-\log_2(1+\varepsilon)}{qm}$, which tends to $1=\rk Z$ for $q\to\infty$. Here $b/q=m-1$ is any integer
+$\ge1$, and diagonal blocks give the same for every multiple $r$ of $m$. (The matrix is taken from the discussion after
+Theorem~6.1 in \emph{Arithmetic tensor geometry}; @perelman020306 (2026, Chapter~8) works it out.)

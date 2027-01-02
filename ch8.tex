@@ -2195,7 +2195,7 @@ the values lie between the cut ranks, which are proved spectral points
 (Proposition~\ref{prop:average} and \texttt{code/planar\_geometry.py}).
 Such checks can refute the theorem, but they cannot prove it.
 \stline{What depends on it} The two-error bound (Theorem~\ref{thm:twoerror}), the
-lower bound per copy (Corollary~\ref{cor:percopy}) and the transfer theorems of \S7. If
+lower bound per copy (Corollary~\ref{cor:percopy}), Corollary~\ref{cor:parity} and the transfer theorems of \S7. If
 the theorem fails, these lose their proofs. The proved results of \S\S5--7 do not depend on it.
 \end{statusbox}
 
@@ -2468,6 +2468,34 @@ divisibility by $2^q$ of $G$. The proof of Theorem~\ref{thm:tworank}, which is c
 $2^q$, and each row from $Z$ can cancel at most $2^b$. For $\varepsilon=0$ the balance gives $\rk Z\ge\frac{q}{b+q}\,r=(1-\beta)r$.
 Theorem~\ref{thm:twoerror} claims the same kind of loss, by the factor $1-\alpha-\beta$, for $\mathrm P$ in place of the rank, with two further terms on the right.
 
+\emph{Where $\alpha$ and $\beta$ come from.}\index{two-error bound!in tensor powers} The exact form of both numbers, with the $3$ in $\alpha$, appears when we
+take tensor powers and discard what is negligible. This step is elementary, and we prove it. It is the choice of cutoffs in
+\S8.2 of the preprint; the introduction by @perelman020306 (2026, Chapter~10) also isolates it. Let $Y=Z+G+L$ be as in the theorem, put
+$\varepsilon=\|L\|_F/\|Y\|_F$, and choose real numbers $\ell>\alpha$ and $u>\beta$.
+\begin{itemize}
+\item \emph{Many factors $L$: small norm.} Expand $Y^{\ot n}=\bigl((Y-L)+L\bigr)^{\ot n}$. Since
+  $\|Y-L\|_F\le(1+\varepsilon)\|Y\|_F$ and the norm is multiplicative under $\ot$, the terms with more than $\ell n$ factors $L$
+  have together a norm of at most $\|Y\|_F^n$ times
+  \[
+    \sum_{j>\ell n}\binom nj\varepsilon^j(1+\varepsilon)^{n-j}\le
+    2^{-\ell n}\sum_{j=0}^n\binom nj(2\varepsilon)^j(1+\varepsilon)^{n-j}=\bigl(2^{-\ell}(1+3\varepsilon)\bigr)^n.
+  \]
+  The inequality holds because $2^{j-\ell n}\ge1$ for $j>\ell n$. The right side tends to $0$ exponentially, because $\ell>\log_2(1+3\varepsilon)=\alpha$.
+\item \emph{Many factors $G$: high divisibility.} In the other terms expand $Y-L=Z+G$. As $Y$ is integral, $L=Y-Z-G$ has entries in
+  $2^{-b}\Z$, like $Z$. So a term with $j$ factors $G$ has entries in $2^{qj-b(n-j)}\Z$. For $j>un$ the exponent
+  $(q+b)j-bn$ is larger than $\bigl((q+b)u-b\bigr)n$, which grows linearly, because $u>b/(b+q)=\beta$.
+\item \emph{The rest.} Every remaining term has at most $\ell n$ factors $L$ and at most $un$ factors $G$, so at least
+  $(1-\ell-u)n$ factors $Z$. We can choose $\ell+u<1$ exactly when $\alpha+\beta<1$, the hypothesis of the theorem.
+\end{itemize}
+The order matters. Had we split off $Z$ and $G$ at once, the first estimate would contain $\|Z\|_F$ and $\|G\|_F$, which can be enormous even when
+$Z+G$ is close to $Y$. The $3$ is $1+2$, where the $2$ is the base of the power $2^{j-\ell n}$.
+
+The other terms of the theorem can now be recognized, though this is not a proof. There are at most $3^n$ remaining terms, which accounts for $\Delta(S)\log_23$
+per copy, and the positions not filled by $Z$ account for $(\alpha+\beta)\operatorname{diam}(S)\log_2D_Y$. The hard part is
+missing: one must show that the remaining sum still costs about $n\,w(Y)$, although it is only close to $Y^{\ot n}$. For this the preprint
+does not use plain tensor powers. It joins the copies into a large box, with far fewer free indices than copies, so that the errors become
+very small compared with the boundary. That part we have not checked.
+
 \begin{corollary}[Lower bound per copy; \statustag{proved here, assuming Theorem~\ref{thm:twoerror}}]\label{cor:percopy}
 Fix $Y$ and write $Y^{\ot n}=Z_n+G_n+L_n$ as above, with $b_n/q_n\to0$
 and $\|L_n\|_F/\|Y\|_F^n\to0$. If $Z_n$ is a sum of $2^{o(n)}$
@@ -2499,11 +2527,29 @@ $\widetilde{\operatorname Q}(M_{\langle2\rangle})=4$ (\S4), they restrict to a s
 $2k-o(k)$ bits. So $3n/2+o(n)$ bits of wire are enough to share $n$ bits exactly. Feng (2026, \S3.5)
 explains how the three points do it, with the progression-free sets of Salem and Spencer.
 
+For exact congruences the additive loss $\Delta(S)\log_23$ disappears. This is the planar analogue of Exercise~1.
+
+\begin{corollary}[Congruence modulo $2$; \statustag{proved here, assuming Theorem~\ref{thm:twoerror}}]\label{cor:parity}
+Let $Y$ be a product of shared indices on $S$, and let $Z$ be an integer tensor of the same format with $Z\equiv Y\pmod2$. Then
+$\mathrm P(Z)\ge w(Y)$.
+\end{corollary}
+
+\begin{proof}[Proof from Theorem~\ref{thm:twoerror}]
+For every $k\ge1$ the tensors $Z^{\ot k}$ and $Y^{\ot k}$ are integral and congruent modulo $2$. So the theorem applies to
+$Y^{\ot k}=Z^{\ot k}+G_k$ with $b=0$, $q=1$ and $L=0$, where $\alpha=\beta=0$, and gives
+$\mathrm P(Y^{\ot k})-\mathrm P(Z^{\ot k})\le\Delta(S)\log_23$. Every $H$ is additive under $\ot$, and therefore so is the supremum on powers of one tensor:
+$\mathrm P(Z^{\ot k})=k\,\mathrm P(Z)$ and $\mathrm P(Y^{\ot k})=k\,w(Y)$. Divide by $k$ and let $k\to\infty$.
+\end{proof}
+
+The preprint states this as part of its Theorem~8.1. In Example~\ref{ex:square} we have $T_{C_{-1}}\equiv T_{C_1}\pmod2$, so the corollary gives
+$\mathrm P(T_{C_{-1}})\ge4$, in agreement with Eto's value $4$. The argument fails when $L\ne0$, because the relative error can grow
+exponentially in tensor powers: for $Z=(1+\eta)Y$ with $\eta>0$ it is $(1+\eta)^k-1$.
+
 \begin{exercises}
 \item Deduce from Theorem~\ref{thm:tworank} that if $Z\in\Z^{r\times
   r}$ satisfies $Z\equiv\Iid\pmod{2}$, then $\rk_\Q Z=r$, and give a
   direct proof.
-\item Show that the hypothesis on $b/q$ cannot be dropped. Let
+\item\sol{ch8-ratio}Show that the hypothesis on $b/q$ cannot be dropped. Let
   $Z=\begin{pmatrix}1&-2^q\\-2^{-q}&1\end{pmatrix}$ and
   $G=\begin{pmatrix}0&2^q\\0&0\end{pmatrix}$. Show that $\rk Z=1$, that
   $Z\in2^{-q}\Z$ and $G\in2^q\Z$, and that $E=\Iid_2-Z-G$ has
@@ -2513,6 +2559,9 @@ explains how the three points do it, with the progression-free sets of Salem and
   Finally, show that for $r=2$ the error cannot be smaller: if $\rk Z\le1$,
   then $\|E\|_F\ge2^{-q}$. (\emph{Hint:} $2^qE$ is integral, and $E=0$
   contradicts Exercise~1.)
+  Other ratios $b/q$: for $m\ge2$ let $Z$ be the $m\times m$ matrix with entries $2^{q(i-j)}$. Show that $\rk Z=1$ and
+  $Z\in2^{-q(m-1)}\Z$, and that $\Iid_m=Z+G+E$ with $G\in2^q\Z$ and $\|E\|_F^2<m/(4^q-1)$. Conclude that for every
+  integer $b/q\ge1$ the bound of the theorem cannot be improved by a constant factor.
 \item Prove the inequality $\prod\sigma_i\le(\frac1s\sum\sigma_i^2)^{s/2}$
   used in Step~3. (\emph{Hint:} apply the inequality between the
   arithmetic and geometric means to $\sigma_1^2,\dots,\sigma_s^2$.)
@@ -2913,7 +2962,7 @@ follows.
   (Example~\ref{ex:triangle}).
 \item \claim: Theorems~\ref{thm:connected}, \ref{thm:planar}
   and~\ref{thm:twoerror}, the transfer theorems, the adelic comparison theorems, and everything deduced
-  from them, such as Corollary~\ref{cor:percopy}.
+  from them, such as Corollaries~\ref{cor:percopy} and~\ref{cor:parity}.
 \item Outside the scope of this book: the claimed consequences for
   $\omega$ and for classical conjectures. We make no claims about them.
 \end{enumerate}
@@ -2935,6 +2984,7 @@ Here & Source & Number there\\
 \midrule
 Theorem~\ref{thm:planar} & ATG, building on EG & ATG, Thm.~1.1; EG, Thms.~1.1, 5.3\\
 Theorem~\ref{thm:twoerror} & ATG & ATG, Thm.~1.1\\
+Corollary~\ref{cor:parity} & ATG & ATG, Thm.~8.1\\
 Theorem~\ref{thm:tworank} & ATG; Feng (2026), v1 & ATG, Thm.~2.1; Feng, \S4.3\\
 Field extension, \S2 & Strassen 1988; ATG & Thm.~3.10; Prop.~3.1\\
 Transfer theorems, \S7 & ATG & ATG, Thms.~16.4, 16.7\\
