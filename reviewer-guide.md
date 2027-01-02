@@ -1,7 +1,7 @@
 # Guide for an independent reader: the proofs of Chapters 7 and 8
 
 *Tensors, Fields, and Algorithms.* Not part of the book. Theorem and page numbers are the printed ones
-in version 0.9.2, the PDF of 1 January 2027 (162 pages). Page ranges include the proofs. If your PDF has a different number of pages,
+in version 0.9.3, the PDF of 2 January 2027 (165 pages). Page ranges include the proofs. If your PDF has a different number of pages,
 go by the theorem numbers.
 
 **Where to find everything.** The [repository](https://github.com/tapir442/arithmetic-tensor-geometry) contains the
@@ -24,7 +24,7 @@ no proved result uses them.
 | **A1** | Prop. 7.3.1, Lemma 7.3.2, Thm. 7.3.3, Cor. 7.3.4: rank is as hard as solving equations | 56–59 | NP-completeness of 3-colouring (cited), for the corollary only | The theorem is published (Shitov; Schaefer–Štefankovič), so the result stands, but not our proof |
 | **A2** | Lemma 7.5.4, Thm. 7.5.5, Thm. 7.5.3: Kruskal by splitting | 63–64 | nothing beyond linear algebra | Same: Kruskal and Lovitz–Petrov are published. Cor. 7.5.6 on fields of definition uses it |
 | **A3** | Thm. 8.6.4: rank under two errors | 101–102 | nothing beyond linear algebra | **The source is an unrefereed preprint**, so our proof is the main support |
-| **A4** | Prop. 8.7.2: the matrix case of the adelic comparison | 106 | Smith normal form, Hadamard's inequality | **As for A3** |
+| **A4** | Prop. 8.7.2: the matrix case of the adelic comparison | 108 | Smith normal form, Hadamard's inequality | **As for A3** |
 | **B1** | Lemma 8.4.3, Thm. 8.4.5: hashing and the laser method | 85–86 | Salem–Spencer (cited); Thm. 8.4.2 | Classical results; ω < 2.404 stands |
 | **B2** | Thms. 8.3.8, 8.4.2, 8.4.8: additivity, tau theorem, barrier | 82–88 | Strassen's duality theorem 8.3.2 (cited) | Published results |
 | **B3** | Props. 8.5.2–8.5.4: cut ranks and the geometric cost | 94–96 | nothing beyond basic probability | The comparison with cut ranks in §6 loses its basis |
@@ -61,8 +61,11 @@ Line-by-line checklists for A1, for the lemma in A2 and for the lemma in B1 are 
    and passing from B to the submatrix must not increase the norm.
 4. **Step 4.** Replacing s by (1−ε²)r needs a positive numerator, which holds because q ≥ 1 and ε < 1.
 5. **The remark after the theorem** passes from the identity matrix to products of shared indices, in words only. Is that enough?
-6. **After Cor. 8.6.6 (p. 103),** the text says that 3n/2 + o(n) bits of wire are enough. This is new since 31 December. It uses only
+6. **After Cor. 8.6.6 (p. 104),** the text says that 3n/2 + o(n) bits of wire are enough. This is new since 31 December. It uses only
    Strassen's theorem that M_⟨2⟩ has asymptotic subrank 4 (cited), not the unproved Thm. 8.6.5.
+7. **After Thm. 8.6.5 (p. 103),** the paragraph "Where α and β come from" proves the two cutoffs in tensor powers. This is new in version 0.9.3.
+   Check that the terms with many factors L are split off *before* Z and G are separated, and that the entries of L lie in 2^(−b)ℤ.
+   The paragraph after it only explains the other terms of the theorem and is marked as not a proof.
 
 ### A4. The matrix case of the adelic comparison
 1. **Jensen's inequality.** The direction, and that the average is over all r invariants, including those not divisible by p.
@@ -94,7 +97,7 @@ Line-by-line checklists for A1, for the lemma in A2 and for the lemma in B1 are 
 ## Research claims: check only that nothing proved depends on them
 
 The book does not prove these: Thm. 8.3.6 (connectedness), Thm. 8.6.1 (planar spectral functionals), Thm. 8.6.5 (two-error bound), and the
-transfer and adelic comparison theorems of §7. Cor. 8.6.6 is proved, but only *assuming* Thm. 8.6.5. The picture
+transfer and adelic comparison theorems of §7. Cors. 8.6.6 and 8.6.7 and the case of ℚ(√2) in §7 (p. 106) are proved, but only *assuming* Thm. 8.6.5. The picture
 "What depends on what" at the start of Chapter 8 shows the dependencies. Please tell us if
 
 - a result marked "proved here" uses one of them, or
@@ -106,9 +109,9 @@ literature, please tell us whether the book describes it fairly:
 - **Comon's conjecture** (Chapter 6, exercises for §3, pp. 50–51). The book reports counterexamples over ℂ claimed by Shitov (2024) and Lovitz (2026), both in preprints. It knows
   Shitov's claim only through Lovitz's paper. Claude read Lovitz's proof and found no gap, and `code/comon.py` checks the two decompositions and
   Theorem 4.2 there. What a computation cannot replace is Theorem 3.2 of that paper, in particular Lemmas 3.5 and 3.7. A second reading would help.
-- **The exponent ω = 9/4** (Chapter 8, §8, pp. 108–110). The book says that the upper bound has been proved again by other authors, and that it knows
-  no independent proof of the lower bound. It also reports Sun's contrary claim ω = 2 (p. 110). Claude read Pass's proof and found no gap, and `code/packings.py` tests its building blocks in
-  small cases. The book explains the idea on pp. 108–109. A second reading would help, above all of Lemmas 3.4 and 4.2 and Theorem 4.3 of that paper. We have not checked
+- **The exponent ω = 9/4** (Chapter 8, §8, pp. 111–113). The book says that the upper bound has been proved again by other authors, and that it knows
+  no independent proof of the lower bound. It also reports Sun's contrary claim ω = 2 (p. 113). Claude read Pass's proof and found no gap, and `code/packings.py` tests its building blocks in
+  small cases. The book explains the idea on p. 111. A second reading would help, above all of Lemmas 3.4 and 4.2 and Theorem 4.3 of that paper. We have not checked
   the proof of Doğan, Lysikov, Sakabe and Walter.
 
 ## What to send back
